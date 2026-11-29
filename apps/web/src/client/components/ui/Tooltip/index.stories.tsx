@@ -50,10 +50,14 @@ export const Open: Story = {
   ),
 };
 
-// 4 つの向きを並べる見本なので、向きは 1 つずつ書き、操作で替えさせない。
+// 4 つの向きを並べる見本なので、向きと字は 1 つずつ書き、操作で替えさせない。
 // ツールチップは 1 つ開くとほかを閉じるので、開いたままにする（open）
 export const Sides: Story = {
-  argTypes: { side: { control: false } },
+  argTypes: {
+    side: { control: false },
+    align: { control: false },
+    children: { control: false },
+  },
   render: () => (
     <div
       style={{
