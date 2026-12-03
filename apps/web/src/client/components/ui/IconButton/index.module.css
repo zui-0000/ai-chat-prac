@@ -62,16 +62,17 @@
 }
 
 .iconButton[data-variant="primary"] {
-  background-color: var(--color-ai-chat-primary);
-  color: var(--color-ai-chat-primary-foreground);
+  border-color: var(--color-frame);
+  background-color: var(--color-ai-chat-primary-fill);
+  color: var(--color-ai-chat-primary-fill-foreground);
 
   &:active:not([data-disabled]) {
-    background-color: var(--color-ai-chat-primary-hover);
+    background-color: var(--color-ai-chat-primary-fill-hover);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: var(--color-ai-chat-primary-hover);
+      background-color: var(--color-ai-chat-primary-fill-hover);
     }
   }
 }

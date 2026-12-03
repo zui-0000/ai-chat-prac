@@ -1,0 +1,110 @@
+/* 返事をもらうまで後ろを操作できないことを、後ろを暗く覆って見せる */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  min-block-size: 100dvh;
+  background-color: var(--color-backdrop);
+  transition: opacity 150ms ease-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* iOS 26 以降の Safari では、fixed だと透けたツールバーの裏まで覆わないので、Base UI の文書に合わせて absolute にする */
+  @supports (-webkit-touch-callout: none) {
+    position: absolute;
+  }
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-16);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 重なりは影でなく、重なる面の色と線で見せる。赤い線で囲む面は増やさないので、フォームの入力欄と同じ灰色の線にする */
+.popup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  inline-size: 100%;
+  max-inline-size: var(--size-dialog);
+  padding: var(--spacing-24);
+  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-popover);
+  color: var(--color-popover-foreground);
+  transition: opacity 150ms ease-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  /* 動きを減らす設定では、弾ませずに、フォーカスの輪を一瞬出す */
+  &[data-nudging] {
+    animation: nudgeRing 400ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 150ms ease-out,
+      scale 150ms ease-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: 0.95;
+    }
+
+    &[data-nudging] {
+      animation: nudge 300ms ease-out;
+    }
+  }
+}
+
+@keyframes nudge {
+  40% {
+    scale: 1.03;
+  }
+
+  70% {
+    scale: 0.99;
+  }
+}
+
+@keyframes nudgeRing {
+  from,
+  to {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+}
+
+/* 暗い面の上の太字は、にじんで実際より太く見えるので、ほかの見出しより一段細くする */
+.title {
+  font-size: var(--font-size-18);
+  font-weight: var(--font-weight-600);
+  line-height: var(--line-height-150);
+}
+
+.description {
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-body);
+}
+
+/* ボタンの幅は、アイコンの有無で変わる。並べたときにそろって見えるよう、広いほうに合わせる */
+.actions {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--spacing-12);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block-start: var(--spacing-12);
+  margin-inline-start: auto;
+}

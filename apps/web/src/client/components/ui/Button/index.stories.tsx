@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PlusIcon, SendIcon } from "lucide-react";
+import { PlusIcon, SendIcon, Trash2Icon } from "lucide-react";
 
 import { Button } from "./index";
 
@@ -22,6 +22,19 @@ export const Primary: Story = {
     variant: "primary",
     children: "送る",
   },
+};
+
+export const Destructive: Story = {
+  args: {
+    variant: "destructive",
+  },
+  argTypes: { children: { control: false } },
+  render: (args) => (
+    <Button {...args}>
+      <Trash2Icon />
+      消す
+    </Button>
+  ),
 };
 
 export const WithIcon: Story = {
@@ -47,6 +60,10 @@ export const Disabled: Story = {
       </Button>
       <Button {...args} disabled>
         保存する
+      </Button>
+      <Button {...args} variant="destructive" disabled>
+        <Trash2Icon />
+        消す
       </Button>
     </div>
   ),
