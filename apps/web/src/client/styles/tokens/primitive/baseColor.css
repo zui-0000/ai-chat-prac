@@ -3,9 +3,11 @@
   --color-primitive-white: #ffffff;
 
   /* 赤みのある灰色。暗い側は、面の重なりを明るさの差で見せるので、細かく刻む */
+  --color-primitive-gray-25: #fbf9f8;
   --color-primitive-gray-50: #f6f2f0;
   --color-primitive-gray-100: #f3eeec;
   --color-primitive-gray-200: #e3d9d6;
+  --color-primitive-gray-300: #d4cdcb;
   --color-primitive-gray-400: #a8a09f;
   --color-primitive-gray-600: #6b6160;
   --color-primitive-gray-800: #3a2e30;
@@ -15,11 +17,13 @@
   --color-primitive-gray-950: #111014;
 
   --color-primitive-red-50: #fbe9e7;
+  --color-primitive-red-100: #f4c8c6;
+  --color-primitive-red-200: #f1bbb9;
   --color-primitive-red-400: #f05046;
   --color-primitive-red-500: #e0312b;
   --color-primitive-red-600: #d42a24;
-  --color-primitive-red-700: #c62722;
   --color-primitive-red-800: #b81f1a;
+  --color-primitive-red-900: #9a1814;
   --color-primitive-red-950: #2a1617;
 
   --color-primitive-orange-400: #ff963c;

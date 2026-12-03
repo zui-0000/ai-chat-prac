@@ -5,12 +5,12 @@
   justify-content: center;
   min-inline-size: var(--size-touch-target);
   min-block-size: var(--size-touch-target);
-  padding-inline: var(--spacing-16);
+  padding-inline: var(--spacing-20);
   /* 強制配色のモードでは塗りが消えるので、透明の線を引き、見える線に替えてもらう */
   border: var(--border-width-frame) solid transparent;
   border-radius: var(--border-radius-8);
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-700);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-600);
   line-height: var(--line-height-body);
   cursor: pointer;
   transition: background-color 150ms ease-out;
@@ -43,33 +43,55 @@
   }
 }
 
-/* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
+/* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .button[data-variant="primary"] {
-  background-color: var(--color-ai-chat-primary);
-  color: var(--color-ai-chat-primary-foreground);
+  border-color: var(--color-frame);
+  background-color: var(--color-ai-chat-primary-fill);
+  color: var(--color-ai-chat-primary-fill-foreground);
 
   &:active:not([data-disabled]) {
-    background-color: var(--color-ai-chat-primary-hover);
+    background-color: var(--color-ai-chat-primary-fill-hover);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: var(--color-ai-chat-primary-hover);
+      background-color: var(--color-ai-chat-primary-fill-hover);
     }
   }
 }
 
+/* 控えめな面の色は、土台にも面にも近く、どちらの配色でもボタンの形が見えない。
+   置いた面の字の色を受け継ぎ、それを薄く重ねた面と線で、置いた面の色によらず同じくらい浮かせる */
 .button[data-variant="default"] {
-  background-color: var(--color-muted);
-  color: var(--color-foreground);
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
 
   &:active:not([data-disabled]) {
-    background-color: color-mix(in srgb, var(--color-muted), var(--color-foreground) 10%);
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: color-mix(in srgb, var(--color-muted), var(--color-foreground) 10%);
+      background-color: color-mix(in srgb, currentColor 18%, transparent);
+    }
+  }
+}
+
+/* 面に赤を使うのは主な操作だけなので、取り消せない操作は塗らずに赤い線と赤い字にする。
+   マウスを乗せたときの面は、選ばれている状態の色と見分けるため、このサイトの赤を薄めて作る */
+.button[data-variant="destructive"] {
+  border-color: var(--color-frame);
+  background-color: transparent;
+  color: var(--color-ai-chat-primary-text);
+
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
+  }
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled]) {
+      background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
     }
   }
 }
