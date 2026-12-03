@@ -40,6 +40,8 @@ const config: StorybookConfig = {
     docgenServer: false,
     // addon-mcp が、部品とドキュメントの一覧をここから作る
     componentsManifest: true,
+    sidebarOnboardingChecklist: false,
+    menuOnboardingChecklist: false,
   },
   viteFinal: (viteConfig) => ({
     ...viteConfig,
