@@ -24,7 +24,7 @@ const ConfirmDelete = ({ description, ...args }: RootArgs & { description: strin
         <AlertDialog.Close render={<Button>やめる</Button>} />
         <AlertDialog.Close
           render={
-            <Button variant="destructive">
+            <Button variant="primary">
               <Trash2Icon />
               消す
             </Button>
