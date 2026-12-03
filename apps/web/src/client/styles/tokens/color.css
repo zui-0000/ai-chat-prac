@@ -14,11 +14,13 @@
     var(--color-primitive-red-600),
     var(--color-primitive-red-500)
   );
-  /* 主な操作のボタンの塗りと、その上の文字。明るい配色で赤く塗ると、明るい面の上で目立ちすぎるので、薄い赤の面に暗い赤の字にする */
+  /* 主な操作のボタンの塗りと、その上の文字と、囲む線。明るい配色で赤く塗ると、明るい面の上で目立ちすぎるので、
+   薄い赤の面に暗い赤の字にし、薄い面だけでは形が弱いので、線の赤で囲む */
   --color-ai-chat-primary-fill: light-dark(
     var(--color-primitive-red-100),
     var(--color-primitive-red-500)
   );
+  --color-ai-chat-primary-fill-border: light-dark(var(--color-primitive-red-600), transparent);
   --color-ai-chat-primary-fill-foreground: light-dark(
     var(--color-primitive-red-900),
     var(--color-primitive-white)

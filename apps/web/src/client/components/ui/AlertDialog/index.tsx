@@ -1,5 +1,6 @@
 import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
-import type { ComponentProps, ReactElement } from "react";
+import { useState } from "react";
+import type { ComponentProps, PointerEvent, ReactElement } from "react";
 
 import styles from "./index.module.css";
 
@@ -16,14 +17,30 @@ type TriggerProps = Without<ComponentProps<typeof BaseAlertDialog.Trigger>> & {
 
 export const Trigger = (props: TriggerProps) => <BaseAlertDialog.Trigger {...props} />;
 
-export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup>>) => (
-  <BaseAlertDialog.Portal>
-    <BaseAlertDialog.Backdrop className={styles.backdrop} />
-    <BaseAlertDialog.Viewport className={styles.viewport}>
-      <BaseAlertDialog.Popup {...props} className={styles.popup} />
-    </BaseAlertDialog.Viewport>
-  </BaseAlertDialog.Portal>
-);
+// 外を押しても閉じないので、ボタンで答えてほしいことを、ダイアログを弾ませて伝える。
+// Base UI は外を押したことを data 属性で知らせないので、自分で付ける
+export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup>>) => {
+  const [nudging, setNudging] = useState(false);
+
+  // Viewport は画面全体を覆い、ダイアログの外を押すと、ここに届く
+  const nudgeOnOutsidePress = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.target === event.currentTarget) setNudging(true);
+  };
+
+  return (
+    <BaseAlertDialog.Portal>
+      <BaseAlertDialog.Backdrop className={styles.backdrop} />
+      <BaseAlertDialog.Viewport className={styles.viewport} onPointerDown={nudgeOnOutsidePress}>
+        <BaseAlertDialog.Popup
+          {...props}
+          className={styles.popup}
+          data-nudging={nudging || undefined}
+          onAnimationEnd={() => setNudging(false)}
+        />
+      </BaseAlertDialog.Viewport>
+    </BaseAlertDialog.Portal>
+  );
+};
 
 export const Title = (props: Without<ComponentProps<typeof BaseAlertDialog.Title>>) => (
   <BaseAlertDialog.Title {...props} className={styles.title} />
