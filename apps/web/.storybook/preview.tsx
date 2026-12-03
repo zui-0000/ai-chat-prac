@@ -51,30 +51,6 @@ const preview: Preview = {
     docs: {
       theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? themes.dark : themes.light,
     },
-    options: {
-      // サイドバーの並び。はじめのページ、いちばん探される部品の順にし、トークンは main.css が読み込む順、部品から使わない材料を最後にする
-      storySort: {
-        order: [
-          "AI Chat - UI Component Library",
-          "UI",
-          "Chat",
-          "DesignTokens",
-          [
-            "Color",
-            "Font",
-            "LineHeight",
-            "LetterSpacing",
-            "Spacing",
-            "Size",
-            "BorderWidth",
-            "BorderRadius",
-            "Elevation",
-            "Primitive",
-          ],
-          "Guidelines",
-        ],
-      },
-    },
   },
 };
 
