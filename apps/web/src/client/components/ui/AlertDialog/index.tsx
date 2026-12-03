@@ -44,7 +44,7 @@ export const Actions = ({ children }: ActionsProps) => (
 
 // Trigger と同じく、ボタンが入れ子にならないよう、押す部品を render で必ず渡させる
 type CloseProps = Without<ComponentProps<typeof BaseAlertDialog.Close>> & {
-  /** ダイアログを閉じる `Button` を 1 つ。取り消せない操作は `variant="destructive"` にする */
+  /** ダイアログを閉じる `Button` を 1 つ。確かめるボタンは、ダイアログの中の主な操作なので `variant="primary"` にする */
   render: ReactElement;
 };
 
