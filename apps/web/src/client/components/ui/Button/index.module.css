@@ -43,7 +43,7 @@
   }
 }
 
-/* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
+/* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .button[data-variant="primary"] {
   background-color: var(--color-ai-chat-primary);
   color: var(--color-ai-chat-primary-foreground);
@@ -70,6 +70,24 @@
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
       background-color: color-mix(in srgb, var(--color-muted), var(--color-foreground) 10%);
+    }
+  }
+}
+
+/* 赤く塗るのは主な操作だけなので、取り消せない操作は塗らずに赤い線と赤い字にする。
+   マウスを乗せたときの面は、選ばれている状態の色と見分けるため、このサイトの赤を薄めて作る */
+.button[data-variant="destructive"] {
+  border-color: var(--color-frame);
+  background-color: transparent;
+  color: var(--color-ai-chat-primary-text);
+
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
+  }
+
+  @media (hover: hover) {
+    &:hover:not([data-disabled]) {
+      background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
     }
   }
 }

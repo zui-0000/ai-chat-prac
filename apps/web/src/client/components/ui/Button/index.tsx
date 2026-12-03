@@ -8,8 +8,8 @@ type ButtonProps = Omit<
   ComponentProps<typeof BaseButton>,
   "className" | "style" | "render" | "nativeButton"
 > & {
-  /** `primary` は主な操作。1 つの領域に 1 つだけ置く */
-  variant?: "primary" | "default";
+  /** `primary` は主な操作。1 つの領域に 1 つだけ置く。`destructive` は取り消せない操作で、アイコンと動詞を添える */
+  variant?: "primary" | "default" | "destructive";
 };
 
 export const Button = ({ variant = "default", ...props }: ButtonProps) => (
