@@ -85,9 +85,10 @@
   }
 }
 
+/* 暗い面の上の太字は、にじんで実際より太く見えるので、ほかの見出しより一段細くする */
 .title {
   font-size: var(--font-size-18);
-  font-weight: var(--font-weight-700);
+  font-weight: var(--font-weight-600);
   line-height: var(--line-height-150);
 }
 
