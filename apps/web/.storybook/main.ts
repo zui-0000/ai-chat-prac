@@ -7,6 +7,29 @@ const APP_ONLY_PLUGIN_PREFIXES = ["void:", "vite-plugin-cloudflare", "tanstack",
 
 const config: StorybookConfig = {
   stories: ["./index.mdx", "../src/client/**/*.mdx", "../src/client/**/*.stories.tsx"],
+  storySorts: [
+    {
+      order: [
+        "AI Chat - UI Component Library",
+        "UI",
+        "Chat",
+        "DesignTokens",
+        [
+          "Color",
+          "Font",
+          "LineHeight",
+          "LetterSpacing",
+          "Spacing",
+          "Size",
+          "BorderWidth",
+          "BorderRadius",
+          "Elevation",
+          "Primitive",
+        ],
+        "Guidelines",
+      ],
+    },
+  ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y", "@storybook/addon-mcp"],
   framework: "@storybook/react-vite",
   core: {
