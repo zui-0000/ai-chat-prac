@@ -62,6 +62,7 @@
 }
 
 .iconButton[data-variant="primary"] {
+  border-color: var(--color-ai-chat-primary-fill-border);
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
 
