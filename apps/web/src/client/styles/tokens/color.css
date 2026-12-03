@@ -14,23 +14,21 @@
     var(--color-primitive-red-600),
     var(--color-primitive-red-500)
   );
-  /* 主な操作のボタンの塗りと、その上の文字と、囲む線。明るい配色で赤く塗ると、明るい面の上で目立ちすぎるので、
-   薄い赤の面に暗い赤の字にし、薄い面だけでは形が弱いので、線の赤で囲む */
+  /* 主な操作のボタンの塗りと、その上の文字。赤く塗ると、どちらの配色でも面の上で目立ちすぎるので、
+   赤を薄めた面に読める赤の字をのせ、線の赤（--color-frame）で囲んで形を見せる。
+   部品の CSS で混ぜると、置いた面によって字との差が 4.5:1 を割るので、混ぜた色をここに持つ */
   --color-ai-chat-primary-fill: light-dark(
     var(--color-primitive-red-100),
-    var(--color-primitive-red-500)
+    color-mix(in srgb, var(--color-primitive-red-500) 28%, var(--color-primitive-gray-850))
   );
-  --color-ai-chat-primary-fill-border: light-dark(var(--color-primitive-red-600), transparent);
   --color-ai-chat-primary-fill-foreground: light-dark(
     var(--color-primitive-red-900),
-    var(--color-primitive-white)
+    var(--color-primitive-red-200)
   );
-  /* マウスを乗せたときと押している間は、ふだんの塗りより暗くする。
-   部品の CSS で混ぜると、置いた面や配色によって字との差が 4.5:1 を割るので、ここに持つ。
-   暗い配色で暗くしすぎると、ボタンの形が背景に沈む（3:1 を割る）ので、沈まない明るさにとどめる */
+  /* マウスを乗せたときと押している間は、ふだんの塗りより赤を濃くする */
   --color-ai-chat-primary-fill-hover: light-dark(
     var(--color-primitive-red-200),
-    var(--color-primitive-red-700)
+    color-mix(in srgb, var(--color-primitive-red-500) 36%, var(--color-primitive-gray-850))
   );
   /* 赤を文字に使うときは、こちら。上の赤は、暗い面の上で文字として読めない */
   --color-ai-chat-primary-text: light-dark(
@@ -57,6 +55,14 @@
 
   --color-card: light-dark(var(--color-primitive-white), var(--color-primitive-gray-925));
   --color-card-foreground: var(--color-foreground);
+
+  /* ダイアログのように、ほかの面の上に重なる面。暗い配色では、重なるほど明るくして浮かせ、
+   字は、明るい面との差が大きすぎてにじまないよう、少し落とす */
+  --color-popover: light-dark(var(--color-primitive-white), var(--color-primitive-gray-850));
+  --color-popover-foreground: light-dark(
+    var(--color-primitive-gray-900),
+    var(--color-primitive-gray-200)
+  );
 
   --color-muted: light-dark(var(--color-primitive-gray-100), var(--color-primitive-gray-850));
   --color-muted-foreground: light-dark(
