@@ -36,6 +36,8 @@ const config: StorybookConfig = {
     disableTelemetry: true,
   },
   features: {
+    // TODO: TypeScript を 7.1 に上げたら外す。7.0 では型を読めず、警告が TypeScript 6 を入れる案内になるので、前の作り方を明示して選ぶ
+    docgenServer: false,
     // addon-mcp が、部品とドキュメントの一覧をここから作る
     componentsManifest: true,
   },
