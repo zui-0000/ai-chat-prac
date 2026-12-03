@@ -39,6 +39,7 @@ const meta = {
   title: "UI/AlertDialog",
   tags: ["autodocs"],
   component: AlertDialog.Root,
+  argTypes: { open: { control: false }, onOpenChange: { control: false } },
   parameters: {
     layout: "centered",
     // 開くと画面全体を覆い、後ろを操作できなくするので、文書のページでは見本ごとに枠の中で描く

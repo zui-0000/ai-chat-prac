@@ -24,6 +24,7 @@
   place-items: center;
   padding: var(--spacing-16);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 /* 重なりは影でなく線で見せる。赤い線で囲む面は増やさないので、フォームの入力欄と同じ灰色の線にする */
@@ -38,7 +39,6 @@
   border-radius: var(--border-radius-12);
   background-color: var(--color-card);
   color: var(--color-card-foreground);
-  overscroll-behavior: contain;
   transition: opacity 150ms ease-out;
 
   &[data-starting-style],
