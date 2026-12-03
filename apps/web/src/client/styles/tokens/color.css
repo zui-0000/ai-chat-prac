@@ -56,9 +56,9 @@
   --color-card: light-dark(var(--color-primitive-white), var(--color-primitive-gray-925));
   --color-card-foreground: var(--color-foreground);
 
-  /* ダイアログのように、ほかの面の上に重なる面。暗い配色では、重なるほど明るくして浮かせ、
-   字は、明るい面との差が大きすぎてにじまないよう、赤みを抑えて少し落とす */
-  --color-popover: light-dark(var(--color-primitive-white), var(--color-primitive-gray-850));
+  /* ダイアログのように、ほかの面の上に重なる面。明るい配色では、覆いの灰色の上で白がまぶしく浮くので、少し温かい色に落とす。
+   暗い配色では、重なるほど明るくして浮かせ、字は、明るい面との差が大きすぎてにじまないよう、赤みを抑えて少し落とす */
+  --color-popover: light-dark(var(--color-primitive-gray-25), var(--color-primitive-gray-850));
   --color-popover-foreground: light-dark(
     var(--color-primitive-gray-900),
     var(--color-primitive-gray-300)
