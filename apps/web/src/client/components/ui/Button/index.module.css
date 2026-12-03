@@ -61,18 +61,18 @@
 }
 
 /* 控えめな面の色は、土台にも面にも近く、どちらの配色でもボタンの形が見えない。
-   文字の色を薄く重ねて、置いた面の色によらず同じくらい浮かせる */
+   置いた面の字の色を受け継ぎ、それを薄く重ねて、置いた面の色によらず同じくらい浮かせる */
 .button[data-variant="default"] {
-  background-color: color-mix(in srgb, var(--color-foreground) 10%, transparent);
-  color: var(--color-foreground);
+  background-color: color-mix(in srgb, currentColor 10%, transparent);
+  color: inherit;
 
   &:active:not([data-disabled]) {
-    background-color: color-mix(in srgb, var(--color-foreground) 18%, transparent);
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: color-mix(in srgb, var(--color-foreground) 18%, transparent);
+      background-color: color-mix(in srgb, currentColor 18%, transparent);
     }
   }
 }

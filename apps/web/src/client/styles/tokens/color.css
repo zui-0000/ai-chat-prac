@@ -57,11 +57,11 @@
   --color-card-foreground: var(--color-foreground);
 
   /* ダイアログのように、ほかの面の上に重なる面。暗い配色では、重なるほど明るくして浮かせ、
-   字は、明るい面との差が大きすぎてにじまないよう、少し落とす */
+   字は、明るい面との差が大きすぎてにじまないよう、赤みを抑えて少し落とす */
   --color-popover: light-dark(var(--color-primitive-white), var(--color-primitive-gray-850));
   --color-popover-foreground: light-dark(
     var(--color-primitive-gray-900),
-    var(--color-primitive-gray-200)
+    var(--color-primitive-gray-300)
   );
 
   --color-muted: light-dark(var(--color-primitive-gray-100), var(--color-primitive-gray-850));
