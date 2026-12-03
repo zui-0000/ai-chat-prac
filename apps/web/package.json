@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vp dev",
     "preview": "vp preview",
-    "storybook": "storybook dev -p 6006 --exact-port --no-open",
+    "storybook": "storybook dev -p 6006 --exact-port",
     "db:generate": "void db generate",
     "postinstall": "void prepare"
   },
@@ -40,6 +40,7 @@
     "jsdom": "catalog:",
     "msw": "catalog:",
     "oxc-transform-react": "catalog:",
+    "react-docgen": "catalog:",
     "storybook": "catalog:",
     "stylelint": "catalog:",
     "stylelint-value-no-unknown-custom-properties": "catalog:",
