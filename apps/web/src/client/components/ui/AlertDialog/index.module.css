@@ -1,9 +1,9 @@
-/* 影を付けずに浮かせるため、後ろの画面を土台の色で覆って薄める */
+/* 返事をもらうまで後ろを操作できないことを、後ろを暗く覆って見せる */
 .backdrop {
   position: fixed;
   inset: 0;
   min-block-size: 100dvh;
-  background-color: color-mix(in srgb, var(--color-background) 80%, transparent);
+  background-color: var(--color-backdrop);
   transition: opacity 150ms ease-out;
 
   &[data-starting-style],
@@ -72,7 +72,7 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-8);
+  gap: var(--spacing-12);
   justify-content: flex-end;
   margin-block-start: var(--spacing-12);
 }

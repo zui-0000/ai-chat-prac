@@ -45,16 +45,16 @@
 
 /* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .button[data-variant="primary"] {
-  background-color: var(--color-ai-chat-primary);
-  color: var(--color-ai-chat-primary-foreground);
+  background-color: var(--color-ai-chat-primary-fill);
+  color: var(--color-ai-chat-primary-fill-foreground);
 
   &:active:not([data-disabled]) {
-    background-color: var(--color-ai-chat-primary-hover);
+    background-color: var(--color-ai-chat-primary-fill-hover);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: var(--color-ai-chat-primary-hover);
+      background-color: var(--color-ai-chat-primary-fill-hover);
     }
   }
 }
