@@ -3,6 +3,7 @@
   --color-primitive-white: #ffffff;
 
   /* 赤みのある灰色。暗い側は、面の重なりを明るさの差で見せるので、細かく刻む */
+  --color-primitive-gray-25: #fbf9f8;
   --color-primitive-gray-50: #f6f2f0;
   --color-primitive-gray-100: #f3eeec;
   --color-primitive-gray-200: #e3d9d6;

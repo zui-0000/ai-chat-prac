@@ -61,8 +61,9 @@
 }
 
 /* 控えめな面の色は、土台にも面にも近く、どちらの配色でもボタンの形が見えない。
-   置いた面の字の色を受け継ぎ、それを薄く重ねて、置いた面の色によらず同じくらい浮かせる */
+   置いた面の字の色を受け継ぎ、それを薄く重ねた面と線で、置いた面の色によらず同じくらい浮かせる */
 .button[data-variant="default"] {
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
   background-color: color-mix(in srgb, currentColor 10%, transparent);
   color: inherit;
 
