@@ -45,7 +45,7 @@
 
 /* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .button[data-variant="primary"] {
-  border-color: var(--color-ai-chat-primary-fill-border);
+  border-color: var(--color-frame);
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
 
@@ -77,7 +77,7 @@
   }
 }
 
-/* 赤く塗るのは主な操作だけなので、取り消せない操作は塗らずに赤い線と赤い字にする。
+/* 面に赤を使うのは主な操作だけなので、取り消せない操作は塗らずに赤い線と赤い字にする。
    マウスを乗せたときの面は、選ばれている状態の色と見分けるため、このサイトの赤を薄めて作る */
 .button[data-variant="destructive"] {
   border-color: var(--color-frame);
