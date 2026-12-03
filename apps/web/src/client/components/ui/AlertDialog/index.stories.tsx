@@ -78,6 +78,53 @@ export const LongText: Story = {
   ),
 };
 
+const BACKGROUND_LINES = [
+  "来週の打ち合わせまでに、資料の目次を決めておきたい。",
+  "目次は、背景・課題・案・費用・進め方の順がよさそうです。",
+  "費用の節には、今年と来年の見積もりを並べてください。",
+  "進め方には、月ごとの区切りと、決める人を書いておきます。",
+  "最後に、決めてほしいことを 3 つにまとめましょう。",
+  "表紙には、日付と、資料の版を入れておきます。",
+];
+
+// はみ出しを隠す箱や、z-index を持つ要素があっても、ダイアログは #root の外に描くので、切れずに上に出る。後ろが覆いでどれだけ薄まるかも見る
+export const InScrollContainer: Story = {
+  args: { defaultOpen: true },
+  render: (args) => (
+    <div
+      style={{
+        inlineSize: "36rem",
+        blockSize: "16rem",
+        overflow: "auto",
+        border: "var(--border-width-frame) solid var(--color-border)",
+      }}
+    >
+      <div
+        style={{
+          position: "sticky",
+          insetBlockStart: 0,
+          zIndex: 100,
+          padding: "var(--spacing-12) var(--spacing-16)",
+          backgroundColor: "var(--color-card)",
+          borderBlockEnd: "var(--border-width-frame) solid var(--color-border)",
+        }}
+      >
+        <ConfirmDelete
+          {...args}
+          description="「資料の目次」と、その中の発言がすべて消えます。消したあとは戻せません。"
+        />
+      </div>
+      <div style={{ padding: "var(--spacing-16)" }}>
+        {BACKGROUND_LINES.map((line) => (
+          <p key={line} style={{ marginBlockEnd: "var(--spacing-16)" }}>
+            {line}
+          </p>
+        ))}
+      </div>
+    </div>
+  ),
+};
+
 export const Narrow: Story = {
   args: { defaultOpen: true },
   globals: { viewport: { value: "mobile1", isRotated: false } },
