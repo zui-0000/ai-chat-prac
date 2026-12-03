@@ -1,0 +1,4 @@
+/* Storybook はストーリーを #root でなく #storybook-root に描くので、main.css の #root と同じ重なりの区切りを作る */
+#storybook-root {
+  isolation: isolate;
+}
