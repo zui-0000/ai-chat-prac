@@ -32,7 +32,17 @@ export default {
     "csstools/value-no-unknown-custom-properties": [
       true,
       {
-        importFrom: [tokenEntry],
+        importFrom: [
+          tokenEntry,
+          // Base UI がポップアップの位置を決めるときに、実行時に配る変数
+          {
+            customProperties: {
+              "--transform-origin": "center",
+              "--available-width": "100vw",
+              "--available-height": "100vh",
+            },
+          },
+        ],
         message: (name) =>
           `${name} は定義されていない CSS 変数です。打ち間違いがないか、src/client/styles/tokens/ のトークンの名前を確かめてください`,
       },

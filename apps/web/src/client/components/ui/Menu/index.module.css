@@ -1,0 +1,113 @@
+/* 押す部品がスクロールで見えなくなったら、どこの操作かわからないので隠す */
+.positioner[data-anchor-hidden] {
+  visibility: hidden;
+}
+
+/* 重なりは影でなく、重なる面の色と線で見せる。ダイアログと同じ面と線にする */
+.popup {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: var(--size-menu);
+  max-inline-size: var(--available-width);
+  /* 低い画面で入りきらないときも、下の項目まで届くよう、画面の中に収めてスクロールさせる */
+  max-block-size: var(--available-height);
+  overflow-y: auto;
+  padding: var(--spacing-4);
+  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-popover);
+  color: var(--color-popover-foreground);
+  transform-origin: var(--transform-origin);
+  transition: opacity 150ms ease-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 150ms ease-out,
+      scale 150ms ease-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: 0.95;
+    }
+  }
+}
+
+.item {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  min-block-size: var(--size-touch-target);
+  padding-inline: var(--spacing-12);
+  border-radius: var(--border-radius-4);
+  color: inherit;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-160);
+  text-decoration: none;
+  cursor: default;
+  outline: none;
+  user-select: none;
+
+  & svg {
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+  }
+
+  /* キーボードで動かしても、マウスを乗せても付くので、hover と分けずにこれだけで書く。
+     どの面の上でも同じくらい浮くよう、ふつうのボタンと同じく字の色を薄く重ねる */
+  &[data-highlighted] {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* 押したことを、色に加えて少し縮めて返す。動きを減らす設定では、色だけにする */
+  @media (prefers-reduced-motion: no-preference) {
+    transition: scale 150ms ease-out;
+
+    &:active:not([data-disabled]) {
+      scale: 0.97;
+    }
+  }
+
+  /* 強制配色のモードでは面の色が消えるので、カーソルの行を線で囲んで見せる */
+  @media (forced-colors: active) {
+    &[data-highlighted] {
+      outline: var(--border-width-frame) solid;
+      outline-offset: calc(var(--border-width-frame) * -1);
+    }
+  }
+
+  /* キーボードで動かしたときは、ほかの押せる部品と同じ輪も出す。メニューの内側の余白に収まる */
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+}
+
+/* 面に赤を使うのは主な操作だけなので、取り消せない操作は字を赤くし、アイコンと動詞で伝える。
+   重なる面は土台より明るいので、赤い字のままでは暗い配色で差が足りない。面の字の色を少し混ぜて差を広げる */
+.item[data-variant="destructive"] {
+  color: color-mix(in srgb, var(--color-ai-chat-primary-text) 70%, var(--color-popover-foreground));
+}
+
+/* 面の色で引くと、低い画面で縮んで消え、強制配色のモードでも面に溶けるので、線で引く。
+   面の色によらず見えるよう、字の色を薄める */
+.separator {
+  flex: none;
+  margin-block: var(--spacing-4);
+  border-block-start: var(--border-width-frame) solid
+    color-mix(in srgb, currentColor 20%, transparent);
+}
