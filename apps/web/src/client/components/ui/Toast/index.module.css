@@ -1,0 +1,20 @@
+/* 空いたところは後ろの画面を押せるようにし、トーストの上だけで受ける */
+.viewport {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-index-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  inline-size: 100%;
+  max-inline-size: calc(var(--size-toast) + var(--spacing-16) * 2);
+  padding: var(--spacing-16);
+  pointer-events: none;
+
+  /* F6 で通知へ飛んだとき */
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: calc(var(--border-width-ring) * -1);
+  }
+}
