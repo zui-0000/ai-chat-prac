@@ -1,0 +1,95 @@
+/* 重なりは影でなく、AlertDialog と同じ重なる面の色と線で見せる */
+.toast {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: flex-start;
+  padding: var(--spacing-16);
+  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-popover);
+  color: var(--color-popover-foreground);
+  pointer-events: auto;
+  /* 払っている間は、Base UI が style の transform で指に付いてこさせるので、translate でなく transform で書く */
+  transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--toast-swipe-movement-y));
+  transition: opacity 150ms ease-out;
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+
+  &[data-limited] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+
+    &[data-starting-style] {
+      transform: translateY(calc(var(--spacing-16) * -1));
+    }
+
+    &[data-ending-style][data-swipe-direction="right"] {
+      transform: translateX(calc(var(--toast-swipe-movement-x) + 100%))
+        translateY(var(--toast-swipe-movement-y));
+    }
+
+    &[data-ending-style][data-swipe-direction="up"] {
+      transform: translateX(var(--toast-swipe-movement-x))
+        translateY(calc(var(--toast-swipe-movement-y) - 100%));
+    }
+  }
+}
+
+/* アイコンと閉じるボタンは、見出しの 1 行目の真ん中にそろえる */
+.icon,
+.close {
+  flex: none;
+  font-size: var(--font-size-15);
+  line-height: var(--line-height-150);
+}
+
+.icon {
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+  margin-block-start: calc((1lh - var(--size-icon)) / 2);
+  color: var(--color-error);
+}
+
+/* 押せる範囲は 44px のまま、はみ出す分を負の余白で打ち消し、トーストを高くしない */
+.close {
+  margin-block: calc((1lh - var(--size-touch-target)) / 2);
+  margin-inline-start: var(--spacing-4);
+  margin-inline-end: calc(var(--spacing-8) * -1);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-600);
+  line-height: var(--line-height-150);
+}
+
+.description {
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-body);
+}
+
+.action {
+  margin-block-start: var(--spacing-8);
+}

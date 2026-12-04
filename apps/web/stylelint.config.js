@@ -40,6 +40,9 @@ export default {
               "--transform-origin": "center",
               "--available-width": "100vw",
               "--available-height": "100vh",
+              // Base UI がトーストを払うときに、実行時に配る変数
+              "--toast-swipe-movement-x": "0px",
+              "--toast-swipe-movement-y": "0px",
             },
           },
         ],

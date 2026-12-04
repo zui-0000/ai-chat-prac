@@ -94,6 +94,15 @@
       }
     },
     {
+      "name": "hooks-utils-pure",
+      "comment": "hooks/utils から、hooks/utils・utils・constants のほかのフォルダか、React とその仲間のライブラリを読んでいます。hooks/utils には純粋な関数だけを置いてください",
+      "severity": "error",
+      "from": { "path": "^src/client/hooks/utils/", "pathNot": "/__tests__/" },
+      "to": {
+        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|zustand|lucide-react)/)"
+      }
+    },
+    {
       "name": "constants-pure",
       "comment": "constants からほかのフォルダか、React とその仲間のライブラリを読んでいます。constants には値だけを置いてください",
       "severity": "error",
@@ -114,10 +123,34 @@
     // 部品の向き: routes → pages・layouts → features → ui。下から上は読まない
     {
       "name": "ui-not-to-upper",
-      "comment": "components/ui から features・layouts・pages を読んでいます。ui には、特定の機能や契約を知らない見た目の部品だけを置いてください",
+      "comment": "components/ui から providers・features・layouts・pages を読んでいます。ui には、特定の機能や契約を知らない見た目の部品だけを置いてください",
       "severity": "error",
       "from": { "path": "^src/client/components/ui/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/client/components/(providers|features|layouts|pages)/" }
+    },
+    {
+      "name": "providers-only-to-ui",
+      "comment": "components/providers から features・layouts・pages を読んでいます。providers は ui の部品を組み立てるだけにしてください",
+      "severity": "error",
+      "from": { "path": "^src/client/components/providers/", "pathNot": "/__tests__/" },
       "to": { "path": "^src/client/components/(features|layouts|pages)/" }
+    },
+    {
+      "name": "providers-only-from-app",
+      "comment": "components/providers を読んでいます。アプリ全体に 1 つだけ置くものなので、読んでよいのは App.tsx だけです",
+      "severity": "error",
+      "from": {
+        "path": "^src/client/",
+        "pathNot": "(^src/client/App\\.tsx$|^src/client/components/providers/|/__tests__/)"
+      },
+      "to": { "path": "^src/client/components/providers/" }
+    },
+    {
+      "name": "app-not-to-ui",
+      "comment": "App.tsx から components/ui を直に読んでいます。アプリ全体に置くものは components/providers で組み立ててください",
+      "severity": "error",
+      "from": { "path": "^src/client/App\\.tsx$" },
+      "to": { "path": "^src/client/components/ui/" }
     },
     {
       // API の形が変わっても、見た目の部品を直さずに済むように。

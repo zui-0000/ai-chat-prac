@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import tokenCss from "#/client/styles/tokens/zIndex.css?raw";
+
+import { ScaleTokens } from "./blocks/ScaleTokens/index";
+
+<Meta title="DesignTokens/ZIndex" />
+
+# 重なり
+
+`src/client/styles/tokens/zIndex.css` のトークン。
+
+- 重なりは、まず DOM の順で決める。ダイアログ・メニュー・ツールチップは、`body` の直下に開いた順に描かれるので、z-index を付けない
+- z-index を使うのは、DOM の順では決まらないときだけ
+  - `body` の直下にあって、ポップアップより先に描くのに上に出したいもの（トースト）
+  - `#root` の中で重なるもの（固定のヘッダー、スクロールの上に浮くボタンなど）。`#root` は重なりを区切っているので、ポップアップは越えない
+- トークンは役割の名前にし、使う部品ができたときに足す
+- 値は 10 刻みにし、画面で上に出るものほど大きくする
+
+<ScaleTokens css={tokenCss} prefix="--z-index-" kind="zIndex" />
