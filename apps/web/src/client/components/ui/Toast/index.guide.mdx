@@ -20,7 +20,7 @@ import * as ToastStories from "./index.stories";
 
 ## 使い方
 
-- 出したいところで、`hooks/useToast.ts` の `useToast()` の `add` を呼ぶ。`close` に `add` が返した id を渡すと、閉じる
+- 出したいところで、`src/client/hooks/useToast.ts` の `useToast()` の `add` を呼ぶ。`close` に `add` が返した id を渡すと、閉じる
 - `type: "error"` は、閉じるまで残し、読み上げで割り込んで伝える。消えるまでの時間と読み上げ方は、使う側で変えない
 - 同じことを続けて知らせるとき（やり直すたびに失敗する、など）は、同じ `id` を渡す。増やさずに、中身を差し替える
 - 一度に見せるのは 3 つまで。それより多いと、古いものから隠れ、前のものを閉じると出てくる

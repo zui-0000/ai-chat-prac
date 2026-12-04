@@ -1,11 +1,12 @@
 import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect } from "react";
 
+import { useToast } from "#/client/hooks/useToast.ts";
+import type { ToastOptions } from "#/client/utils/toToastOptions.ts";
+
 import * as AlertDialog from "../AlertDialog";
 import { Button } from "../Button";
-import { useToast } from "./hooks/useToast";
 import * as Toast from "./index";
-import type { ToastOptions } from "./utils/toToastOptions";
 
 const withViewportBeforeStory: Decorator = (Story, { args }) => (
   <Toast.Provider {...args}>
