@@ -1,7 +1,7 @@
+import { Toast as BaseToast } from "@base-ui/react/toast";
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 
-import { useToastList } from "#/client/components/ui/Toast/hooks/useToastList.ts";
 import * as Toast from "#/client/components/ui/Toast/index.tsx";
 
 import { useToast } from "../useToast";
@@ -12,9 +12,12 @@ const wrapper = ({ children }: { children: ReactNode }) => (
 
 describe("useToast", () => {
   test("同じ id で出し直した場合、前の値を残さずに差し替えること", () => {
-    const { result } = renderHook(() => ({ toasts: useToastList(), toast: useToast() }), {
-      wrapper,
-    });
+    const { result } = renderHook(
+      () => ({ toasts: BaseToast.useToastManager().toasts, toast: useToast() }),
+      {
+        wrapper,
+      },
+    );
 
     act(() => {
       result.current.toast.add({

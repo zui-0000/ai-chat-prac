@@ -1,6 +1,5 @@
 import { Toast as BaseToast } from "@base-ui/react/toast";
 
-import { useToastList } from "./hooks/useToastList";
 import { ToastItem } from "./ToastItem";
 
 import styles from "./index.module.css";
@@ -8,7 +7,7 @@ import styles from "./index.module.css";
 export const Provider = BaseToast.Provider;
 
 export const Viewport = () => {
-  const toasts = useToastList();
+  const { toasts } = BaseToast.useToastManager();
 
   return (
     <BaseToast.Portal>
