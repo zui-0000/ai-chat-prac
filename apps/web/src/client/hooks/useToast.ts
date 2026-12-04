@@ -1,6 +1,6 @@
 import { Toast as BaseToast } from "@base-ui/react/toast";
 
-import { type ToastOptions, toToastOptions } from "../utils/toToastOptions";
+import { type ToastOptions, toToastOptions } from "./utils/toToastOptions";
 
 export const useToast = () => {
   const { add, close } = BaseToast.useToastManager();
