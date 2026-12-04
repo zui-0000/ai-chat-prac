@@ -33,6 +33,21 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+// 開いたメニューまで含めて真ん中に来るよう、押す部品を右上の角に寄せ、メニューが開く分の場所を取っておく
+const withMenuSpace: Decorator = (Story) => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "flex-start",
+      justifyContent: "flex-end",
+      inlineSize: "var(--size-menu)",
+      blockSize: "11rem",
+    }}
+  >
+    <Story />
+  </div>
+);
+
 export const Default: Story = {
   render: (args) => (
     <Menu.Root {...args}>
@@ -59,11 +74,13 @@ export const Default: Story = {
 
 export const Open: Story = {
   args: { defaultOpen: true },
+  decorators: [withMenuSpace],
   render: Default.render,
 };
 
 export const Destructive: Story = {
   args: { defaultOpen: true },
+  decorators: [withMenuSpace],
   render: (args) => (
     <Menu.Root {...args}>
       <Menu.Trigger
@@ -94,6 +111,7 @@ export const Destructive: Story = {
 
 export const Disabled: Story = {
   args: { defaultOpen: true },
+  decorators: [withMenuSpace],
   render: (args) => (
     <Menu.Root {...args}>
       <Menu.Trigger
@@ -129,7 +147,7 @@ const withRouter: Decorator = (Story) => (
 
 export const LinkItem: Story = {
   args: { defaultOpen: true },
-  decorators: [withRouter],
+  decorators: [withMenuSpace, withRouter],
   render: (args) => (
     <Menu.Root {...args}>
       <Menu.Trigger
