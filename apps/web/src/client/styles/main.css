@@ -13,6 +13,7 @@
 @import "./tokens/borderWidth.css" layer(tokens);
 @import "./tokens/borderRadius.css" layer(tokens);
 @import "./tokens/elevation.css" layer(tokens);
+@import "./tokens/zIndex.css" layer(tokens);
 
 @import "./reset.css" layer(reset);
 

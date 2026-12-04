@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import tokenCss from "#/client/styles/tokens/zIndex.css?raw";
+
+import { ScaleTokens } from "./blocks/ScaleTokens/index";
+
+<Meta title="DesignTokens/ZIndex" />
+
+# 重なり
+
+`src/client/styles/tokens/zIndex.css` のトークン。ダイアログ・メニュー・ツールチップは、開いた順に重なるので使わない。アプリを開いたときから置いてあり、あとから開くものより上に出したいもの（トースト）だけに使う。
+
+<ScaleTokens css={tokenCss} prefix="--z-index-" kind="zIndex" />
