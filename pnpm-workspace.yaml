@@ -29,10 +29,10 @@ catalog:
   "@orpc/contract": 1.17.3
   "@orpc/server": 1.17.3
   "@orpc/tanstack-query": 1.17.3
-  "@storybook/addon-a11y": 11.0.0
-  "@storybook/addon-docs": 11.0.0
-  "@storybook/addon-mcp": 11.0.0
-  "@storybook/react-vite": 11.0.0
+  "@storybook/addon-a11y": 11.0.2
+  "@storybook/addon-docs": 11.0.2
+  "@storybook/addon-mcp": 11.0.2
+  "@storybook/react-vite": 11.0.2
   "@swc/core": 1.16.22
   "@tanstack/react-query": 5.108.4
   "@tanstack/react-router": 1.170.46
@@ -41,28 +41,28 @@ catalog:
   "@types/node": 26.6.11
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
-  "@vitejs/plugin-react": 6.3.0
+  "@vitejs/plugin-react": 6.3.1
   dependency-cruiser: 18.9.0
   jsdom: 31.0.1
-  lucide-react: 1.85.0
+  lucide-react: 1.87.0
   msw: 3.0.8
   oxc-transform-react: 0.156.0
   react: 19.3.1
   # TODO: TypeScript を 7.1 に上げたら外す。Storybook が TypeScript 7.0 から型を読めず、props の表に要る
   react-docgen: 8.0.4
   react-dom: 19.3.1
-  storybook: 11.0.0
-  stylelint: 18.1.0
+  storybook: 11.0.2
+  stylelint: 18.2.0
   stylelint-value-no-unknown-custom-properties: 6.1.1
   # Vite+ が持つ tsrs と同じ版にそろえる（npm view vite-plus@<版> dependencies.tsrs）
-  tsrs: 7.1.0-beta.tsrs4
+  tsrs: 7.1.0-beta.tsrs7
   typescript: 7.0.2
   valibot: 1.5.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
-  void: 1.12.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+  void: 1.13.0
 
-# vite を Vite+ の vite-plus-core に置き換える。core の版は中の Vite の版を表す（8.3.8000 は Vite 8.3.8）ので、
+# vite を Vite+ の vite-plus-core に置き換える。core の版は中の Vite の版に合わせてある（8.4.0 は Vite 8.4.0）ので、
 # プラグインの vite の peer の範囲をそのまま満たし、検査を緩めなくてよい
 overrides:
   vite@*: "catalog:"
@@ -91,7 +91,7 @@ trustPolicy: no-downgrade
 #   あとから CI で出した版がどれも、証明が弱くなった（乗っ取りの疑い）と見なされて止まる。
 #   provenance が github.com/oxc-project/tsrs の main の release.yml であることを確かめて許可した
 trustPolicyExclude:
-  - "tsrs@7.1.0-beta.tsrs4"
+  - "tsrs@7.1.0-beta.tsrs7"
 
 # 依存が配るエージェント向けのスキル（.claude/skills/ にリンクされる）は入れない。
 # エージェントに読ませる決まりは、このリポジトリの外でまとめて管理しているので、依存の決まりと混ぜない
