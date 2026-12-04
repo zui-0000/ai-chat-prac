@@ -94,6 +94,15 @@
       }
     },
     {
+      "name": "hooks-utils-pure",
+      "comment": "hooks/utils から、hooks/utils・utils・constants のほかのフォルダか、React とその仲間のライブラリを読んでいます。hooks/utils には純粋な関数だけを置いてください",
+      "severity": "error",
+      "from": { "path": "^src/client/hooks/utils/", "pathNot": "/__tests__/" },
+      "to": {
+        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|zustand|lucide-react)/)"
+      }
+    },
+    {
       "name": "constants-pure",
       "comment": "constants からほかのフォルダか、React とその仲間のライブラリを読んでいます。constants には値だけを置いてください",
       "severity": "error",
