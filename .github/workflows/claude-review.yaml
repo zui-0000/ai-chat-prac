@@ -42,12 +42,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # レビューの手順は、既定のブランチを手元のブランチの名前で引く
-      - name: 既定のブランチを手元に作る
-        env:
-          DEFAULT: ${{ github.event.repository.default_branch }}
-        run: git branch "$DEFAULT" "origin/$DEFAULT"
-
       # レビューの手順は非公開のリポジトリにある。そのリポジトリだけを、読むだけで取ってくる
       - id: skills-token
         uses: actions/create-github-app-token@v3.4.0
