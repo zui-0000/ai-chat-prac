@@ -1,0 +1,169 @@
+name: Claude Mention
+
+on:
+  pull_request_review_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  ack:
+    name: ack
+    # 公開のリポジトリでだれでもコメントできるので絞る。名前は変えられ、空いた名前をほかの人が取れるので、ID で比べる。
+    # フォークの PR は、answer の checkout が claude-code-action の断りより前に動くので、ここで外す
+    if: >-
+      github.event.comment.user.id == github.repository_owner_id &&
+      contains(github.event.comment.body, '@claude') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+    steps:
+      - name: 呼んだコメントに印を付ける
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ID: ${{ github.event.comment.id }}
+        run: gh api "repos/$REPO/pulls/comments/$ID/reactions" -f content=eyes --silent
+
+  answer:
+    name: answer
+    if: >-
+      github.event.comment.user.id == github.repository_owner_id &&
+      contains(github.event.comment.body, '@claude') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      claude: ${{ steps.claude.outcome }}
+      result: ${{ steps.result.outputs.result }}
+    steps:
+      # ワークフローは PR の先頭ではなく、向き先と合わせたコミットから読まれる。
+      # スクリプトと指示もそこから取らないと、前に切ったブランチの PR で、ワークフローとスクリプトの版がずれる
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: claude-mention-scripts
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/claude-mention
+            .github/claude-review
+
+      # 作業フォルダの中に置くと、次の checkout で消える
+      - name: スクリプトを作業フォルダの外に移す
+        run: mv claude-mention-scripts/.github "$RUNNER_TEMP/scripts" && rm -rf claude-mention-scripts
+
+      # PR の向き先との差分を取るので、ほかのブランチも含めて履歴を全部取ってくる
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: skills-token
+        name: 決まりのリポジトリを読むトークンを作る
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
+          repositories: ${{ secrets.SKILLS_REPO }}
+          permission-contents: read
+
+      # create-github-app-token はジョブの終わりまで取り消さないので、Claude が動く前に取り消す
+      - name: 決まりを取ってくる
+        env:
+          GH_TOKEN: ${{ steps.skills-token.outputs.token }}
+          SKILLS: ${{ github.repository_owner }}/${{ secrets.SKILLS_REPO }}
+        run: |
+          trap 'gh api -X DELETE installation/token --silent' EXIT
+          gh repo clone "$SKILLS" "$RUNNER_TEMP/skills" -- --depth 1 --quiet
+
+      # Claude に gh を使わせると、ほかの人のコメントも読めてしまう
+      - name: 会話を集める
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+          REVIEWER_BOT: ${{ steps.skills-token.outputs.app-slug }}[bot]
+          OUT: claude-mention-conversation.json
+        run: bash "$RUNNER_TEMP/scripts/claude-mention/collect-conversation.sh"
+
+      # git を使わせると --output でファイルを書けるので、差分は先に書き出して Read で読ませる
+      - name: PR の差分を書き出す
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: git diff "origin/$BASE...HEAD" >claude-mention-diff.patch
+
+      # 既定の auto モードは、allowedTools に無い道具も安全の確かめが通れば動かすので、default にして一覧のとおりに絞る
+      - id: claude
+        uses: anthropics/claude-code-action@v1.0.290
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          plugin_marketplaces: ${{ runner.temp }}/skills
+          plugins: |
+            ai-chat-prac@${{ secrets.SKILLS_MARKETPLACE }}
+          prompt: |
+            PR の行へのコメントで質問されました。答えてください。
+
+            - 質問は `claude-mention-conversation.json` の `question` にあります。`history` は同じスレッドのそれまでのやりとり、`pull_request` は PR の情報です
+            - 作業フォルダは PR の最新のコミットです。PR の差分は `claude-mention-diff.patch` にあります
+          claude_args: |
+            --model opus
+            --permission-mode default
+            --append-system-prompt-file ${{ runner.temp }}/scripts/claude-mention/instructions.md
+            --allowedTools "Read,Grep,Glob"
+            --disallowedTools Bash Edit Write NotebookEdit
+            --json-schema '{"type":"object","properties":{"body":{"type":"string"}},"required":["body"]}'
+
+      # 秘密の値を含む outputs は GitHub が落とすので、名前を伏せてから渡す
+      - id: result
+        name: 答えを渡す
+        if: ${{ steps.claude.outcome == 'success' }}
+        env:
+          RESULT: ${{ steps.claude.outputs.structured_output }}
+          HIDE_REPO: ${{ secrets.SKILLS_REPO }}
+          HIDE_MARKETPLACE: ${{ secrets.SKILLS_MARKETPLACE }}
+        run: |
+          delimiter="EOF_$(openssl rand -hex 16)"
+          {
+            echo "result<<$delimiter"
+            jq -c -L "$RUNNER_TEMP/scripts/claude-review" --arg repo "$HIDE_REPO" --arg marketplace "$HIDE_MARKETPLACE" \
+              'include "hide-names"; hide_answer([$repo, $marketplace])' <<<"$RESULT"
+            echo "$delimiter"
+          } >>"$GITHUB_OUTPUT"
+
+  # 書き込めるトークンは、Claude が動いたランナーでは使わず、新しいランナーのこのジョブで使う
+  answer-post:
+    name: answer-post
+    needs: answer
+    if: ${{ always() && needs.answer.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: .github/claude-mention
+
+      # GitHub は返事への返事を作らないので、スレッドの先頭のコメントに返す
+      - name: 答えを PR に出す
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          ROOT_ID: ${{ github.event.comment.in_reply_to_id || github.event.comment.id }}
+          CLAUDE: ${{ needs.answer.outputs.claude }}
+          RESULT: ${{ needs.answer.outputs.result }}
+        run: bash .github/claude-mention/post-answer.sh
