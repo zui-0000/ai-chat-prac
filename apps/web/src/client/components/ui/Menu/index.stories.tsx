@@ -189,3 +189,48 @@ export const AtEdge: Story = {
     </div>
   ),
 };
+
+// はみ出しを隠す箱や、z-index を持つ要素があっても、メニューは #root の外に描くので、切れずに上に出る
+export const InScrollContainer: Story = {
+  args: { defaultOpen: true },
+  render: (args) => (
+    <div
+      style={{
+        inlineSize: "20rem",
+        blockSize: "6rem",
+        overflow: "auto",
+        border: "var(--border-width-frame) solid var(--color-border)",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "flex-end", padding: "var(--spacing-8)" }}>
+        <Menu.Root {...args}>
+          <Menu.Trigger
+            render={
+              <IconButton aria-label="会話の操作">
+                <EllipsisIcon />
+              </IconButton>
+            }
+          />
+          <Menu.Popup>
+            <Menu.Item>
+              <PencilIcon />
+              名前を変える
+            </Menu.Item>
+            <Menu.Item>
+              <PinIcon />
+              ピン留めする
+            </Menu.Item>
+          </Menu.Popup>
+        </Menu.Root>
+      </div>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 100,
+          blockSize: "20rem",
+          backgroundColor: "var(--color-card)",
+        }}
+      />
+    </div>
+  ),
+};
