@@ -15,6 +15,7 @@ describe("toScalePreview", () => {
     ${"borderWidth"}   | ${"box"}        | ${"borderWidth"}
     ${"radius"}        | ${"box"}        | ${"borderRadius"}
     ${"elevation"}     | ${"box"}        | ${"boxShadow"}
+    ${"zIndex"}        | ${"text"}       | ${"zIndex"}
   `(
     "$kind の場合、$shape の見本の $property に値を当てること",
     ({ kind, shape, property }: PreviewCase) => {
