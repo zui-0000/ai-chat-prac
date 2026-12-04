@@ -21,6 +21,9 @@ def hide_review($names):
        else . end)
      else . end);
 
+def hide_answer($names):
+  if has("body") then .body |= hide_if_string($names) else . end;
+
 # id は集めたスレッドと突き合わせるので書き換えない
 def hide_re_review($names):
   (if has("summary") then .summary |= hide_if_string($names) else . end)
