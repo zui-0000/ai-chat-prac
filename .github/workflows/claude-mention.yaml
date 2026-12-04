@@ -10,7 +10,7 @@ jobs:
   ack:
     name: ack
     # 公開のリポジトリでだれでもコメントできるので絞る。名前は変えられ、空いた名前をほかの人が取れるので、ID で比べる。
-    # フォークの PR は、answer の checkout が claude-code-action の断りより前に動くので、ここで外す
+    # claude-code-action はフォークの PR を断るが、その前に answer の checkout がフォークのコードを取ってくるので、ここで外す
     if: >-
       github.event.comment.user.id == github.repository_owner_id &&
       contains(github.event.comment.body, '@claude') &&
@@ -30,6 +30,7 @@ jobs:
 
   answer:
     name: answer
+    # 条件は ack と同じ
     if: >-
       github.event.comment.user.id == github.repository_owner_id &&
       contains(github.event.comment.body, '@claude') &&
@@ -140,10 +141,12 @@ jobs:
             echo "$delimiter"
           } >>"$GITHUB_OUTPUT"
 
+  # Claude の道具は絞っているが、絞り漏れがあっても PR に書き込めないように、
   # 書き込めるトークンは、Claude が動いたランナーでは使わず、新しいランナーのこのジョブで使う
   answer-post:
     name: answer-post
     needs: answer
+    # 失敗・取り消しのときも、答えられなかったことを返すために動かす
     if: ${{ always() && needs.answer.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
