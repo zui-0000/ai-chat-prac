@@ -48,6 +48,19 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    a11y: {
+      config: {
+        rules: [
+          // Base UI は、ポップアップの前後に、フォーカスを受けてすぐ正しい場所へ移す見えない span を置く。
+          // わざと tabIndex を 0 にして aria-hidden を付けているので、この検査からだけ外す。
+          // selector は検査の既定の対象を置き換えるので、既定の [aria-hidden="true"] も書く
+          {
+            id: "aria-hidden-focus",
+            selector: '[aria-hidden="true"]:not([data-base-ui-focus-guard])',
+          },
+        ],
+      },
+    },
     // 文書のページは、Storybook の画面と同じく OS の設定に合わせる。テーマは読み込むときに決まるので、ツールバーの「配色」とは連動しない
     docs: {
       theme: window.matchMedia("(prefers-color-scheme: dark)").matches ? themes.dark : themes.light,
