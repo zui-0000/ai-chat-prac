@@ -1,8 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 
+import { useToastList } from "#/client/components/ui/Toast/hooks/useToastList.ts";
 import * as Toast from "#/client/components/ui/Toast/index.tsx";
-import { useToastList } from "#/client/components/ui/Toast/ToastList/hooks/useToastList.ts";
 
 import { useToast } from "../useToast";
 
