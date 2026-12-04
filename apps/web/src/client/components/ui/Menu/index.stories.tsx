@@ -26,7 +26,7 @@ const meta = {
   parameters: {
     layout: "centered",
     // 開くと外の操作を止めるので、文書のページでは見本ごとに枠の中で描く。下に開く場所を空けておく
-    docs: { story: { inline: false, iframeHeight: 320 } },
+    docs: { story: { inline: false, iframeHeight: 400 } },
   },
 } satisfies Meta<typeof Menu.Root>;
 
