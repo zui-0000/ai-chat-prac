@@ -62,7 +62,7 @@ catalog:
   vite-plus: 1.9.0
   void: 1.13.0
 
-# vite を Vite+ の vite-plus-core に置き換える。core の版は中の Vite の版を表す（8.3.8000 は Vite 8.3.8）ので、
+# vite を Vite+ の vite-plus-core に置き換える。core の版は中の Vite の版に合わせてある（8.4.0 は Vite 8.4.0）ので、
 # プラグインの vite の peer の範囲をそのまま満たし、検査を緩めなくてよい
 overrides:
   vite@*: "catalog:"
