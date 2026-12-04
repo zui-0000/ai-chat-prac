@@ -72,7 +72,7 @@ const ERROR_TOASTS: ToastOptions[] = [
   {
     id: "error",
     type: "error",
-    title: "送れませんでした",
+    title: "送信できませんでした",
     description: "通信が切れました。つながってから、もう一度送ってください。",
   },
 ];
@@ -116,7 +116,7 @@ const STACK_TOASTS: ToastOptions[] = [
   {
     id: "stack-3",
     type: "error",
-    title: "送れませんでした",
+    title: "送信できませんでした",
     description: "通信が切れました。つながってから、もう一度送ってください。",
   },
 ];

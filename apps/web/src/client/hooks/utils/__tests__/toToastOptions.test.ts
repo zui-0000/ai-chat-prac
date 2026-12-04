@@ -8,13 +8,13 @@ describe("toToastOptions", () => {
   });
 
   test("error の場合、閉じるまで残し、読み上げで割り込ませること", () => {
-    const options = toToastOptions({ type: "error", title: "送れませんでした" }, vi.fn());
+    const options = toToastOptions({ type: "error", title: "送信できませんでした" }, vi.fn());
 
     expect(options).toMatchObject({ type: "error", priority: "high", timeout: 0 });
   });
 
   test("省いた値も、出し直したときに前の値を消せるよう、キーを持たせること", () => {
-    const options = toToastOptions({ title: "送れました" }, vi.fn());
+    const options = toToastOptions({ title: "送信しました" }, vi.fn());
 
     expect(Object.keys(options)).toEqual(
       expect.arrayContaining(["description", "priority", "timeout", "actionProps"]),

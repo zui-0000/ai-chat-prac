@@ -23,17 +23,17 @@ describe("useToast", () => {
       result.current.toast.add({
         id: "send",
         type: "error",
-        title: "送れませんでした",
+        title: "送信できませんでした",
         description: "通信が切れました。",
       });
     });
     act(() => {
-      result.current.toast.add({ id: "send", title: "送れました" });
+      result.current.toast.add({ id: "send", title: "送信しました" });
     });
 
     expect(result.current.toasts).toHaveLength(1);
     expect(result.current.toasts[0]).toMatchObject({
-      title: "送れました",
+      title: "送信しました",
       description: undefined,
       priority: undefined,
       timeout: undefined,
