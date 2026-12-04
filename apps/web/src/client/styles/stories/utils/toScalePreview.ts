@@ -10,7 +10,8 @@ export type ScaleKind =
   | "size"
   | "borderWidth"
   | "radius"
-  | "elevation";
+  | "elevation"
+  | "zIndex";
 
 /** 見本の形。ScaleTokens の CSS のクラスの名前と同じ */
 type PreviewShape = "text" | "lineHeight" | "bar" | "box";
@@ -36,6 +37,8 @@ export const toScalePreview = (
       borderWidth: { shape: "box", style: { borderWidth: value } },
       radius: { shape: "box", style: { borderRadius: value } },
       elevation: { shape: "box", style: { boxShadow: value } },
+      // 重なりの順番は、1 つだけ描いても見えないので、名前と値だけを見せる
+      zIndex: { shape: "text", style: { zIndex: value } },
     };
   return previews[kind];
 };

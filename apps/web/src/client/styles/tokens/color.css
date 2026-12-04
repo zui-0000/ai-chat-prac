@@ -61,7 +61,7 @@
   --color-popover: light-dark(var(--color-primitive-gray-25), var(--color-primitive-gray-850));
   --color-popover-foreground: light-dark(
     var(--color-primitive-gray-900),
-    var(--color-primitive-gray-300)
+    var(--color-primitive-gray-350)
   );
 
   --color-muted: light-dark(var(--color-primitive-gray-100), var(--color-primitive-gray-850));

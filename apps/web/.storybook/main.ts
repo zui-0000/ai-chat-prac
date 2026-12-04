@@ -24,6 +24,7 @@ const config: StorybookConfig = {
           "BorderWidth",
           "BorderRadius",
           "Elevation",
+          "ZIndex",
           "Primitive",
         ],
         "Guidelines",
