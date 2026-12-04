@@ -2,7 +2,7 @@ import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect } from "react";
 
 import { useToast } from "#/client/hooks/useToast.ts";
-import type { ToastOptions } from "#/client/utils/toToastOptions.ts";
+import type { ToastOptions } from "#/client/hooks/utils/toToastOptions.ts";
 
 import * as AlertDialog from "../AlertDialog";
 import { Button } from "../Button";
