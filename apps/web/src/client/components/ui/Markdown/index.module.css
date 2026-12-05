@@ -6,19 +6,35 @@
   line-break: strict;
   /* 長い URL や英数字の続きで、列からはみ出さないようにする */
   overflow-wrap: anywhere;
+  /* 表・引用・区切りの飾りの線。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
+  --rule-color: color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
 
   & > :global(*) + :global(*) {
     margin-block-start: var(--spacing-12);
   }
 
-  /* 見出しは返答の中の区切りなので、本文寄りの大きさに抑え、前を広くあけてまとまりを分ける */
+  /* 見出しは返答の中の区切りなので、ページの題ほど大きくせず、文字サイズの目盛りを 1 段ずつ上げるだけにする。
+     前を広くあけてまとまりを分ける */
   & :global(:is(h1, h2, h3, h4, h5, h6)) {
     font-size: var(--font-size-15);
     font-weight: var(--font-weight-700);
     line-height: var(--line-height-body);
   }
 
+  /* 本文の行の高さのままだと、大きい字の上下が空きすぎる */
   & :global(:is(h1, h2)) {
+    line-height: var(--line-height-150);
+  }
+
+  & :global(h1) {
+    font-size: var(--font-size-20);
+  }
+
+  & :global(h2) {
+    font-size: var(--font-size-18);
+  }
+
+  & :global(h3) {
     font-size: var(--font-size-16);
   }
 
@@ -48,6 +64,46 @@
     list-style-type: "";
   }
 
+  /* タスクの印は押せないチェックボックスで、ブラウザの見た目のままだと灰色に薄まって見えない。
+     黒丸と同じく箇条書きの左の余白に浮かせ、折り返した行も字の頭をそろえる。高さは 1 行目の真ん中に置く */
+  & :global(input[type="checkbox"]) {
+    display: grid;
+    place-content: center;
+    float: inline-start;
+    inline-size: var(--size-icon);
+    aspect-ratio: 1;
+    margin-block-start: calc((1lh - var(--size-icon)) / 2);
+    margin-inline: calc(var(--spacing-24) * -1) calc(var(--spacing-24) - var(--size-icon));
+    border: var(--border-width-frame) solid var(--color-muted-foreground);
+    border-radius: var(--border-radius-4);
+    appearance: none;
+
+    &::before {
+      content: "";
+      inline-size: calc(var(--size-icon) * 0.75);
+      aspect-ratio: 1;
+      background-color: currentcolor;
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>")
+        no-repeat center / contain;
+      scale: 0;
+
+      /* 強制配色のモードでは面の色が消えるので、印を字の色で描く */
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
+    }
+
+    &:checked {
+      border-color: var(--color-foreground);
+      background-color: var(--color-foreground);
+      color: var(--color-background);
+
+      &::before {
+        scale: 1;
+      }
+    }
+  }
+
   & :global(li + li),
   & :global(li > :is(ul, ol)),
   & :global(li > * + *) {
@@ -56,7 +112,7 @@
 
   & :global(blockquote) {
     padding-inline-start: var(--spacing-12);
-    border-inline-start: var(--border-width-edge) solid var(--color-border);
+    border-inline-start: var(--border-width-edge) solid var(--rule-color);
     color: var(--color-muted-foreground);
   }
 
@@ -81,10 +137,11 @@
     }
   }
 
+  /* --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、コードの面が見えない */
   & :global(:not(pre) > code) {
     padding-inline: var(--spacing-4);
     border-radius: var(--border-radius-4);
-    background-color: var(--color-muted);
+    background-color: color-mix(in oklab, var(--color-muted), var(--color-foreground) 8%);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-13);
   }
@@ -115,12 +172,11 @@
     border-collapse: collapse;
   }
 
-  /* 列は余白で分け、行だけを線で区切る。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
+  /* 列は余白で分け、行だけを線で区切る */
   & :global(:is(th, td)) {
     padding-block: var(--spacing-8);
     padding-inline: var(--spacing-12);
-    border-block-end: var(--border-width-frame) solid
-      color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
+    border-block-end: var(--border-width-frame) solid var(--rule-color);
     text-align: start;
   }
 
@@ -135,7 +191,7 @@
 
   & :global(hr) {
     border: none;
-    border-block-start: var(--border-width-frame) solid var(--color-border);
+    border-block-start: var(--border-width-frame) solid var(--rule-color);
   }
 }
 
