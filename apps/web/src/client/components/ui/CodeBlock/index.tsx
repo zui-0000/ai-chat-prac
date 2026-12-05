@@ -5,20 +5,21 @@ import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 import { TOKEN_COLOR_BY_CLASS } from "./constants/tokenColorByClass";
 import { useCopyFeedback } from "./hooks/useCopyFeedback";
 import { tokenizeCode } from "./utils/tokenizeCode";
+import { toLanguageLabel } from "./utils/toLanguageLabel";
 
 import styles from "./index.module.css";
 
 type CodeBlockProps = {
   /** 出すコード。流れている途中の字をそのまま渡してよい */
   code: string;
-  /** コードの言語（`ts`・`bash` など）。帯に出し、色の付け方を選ぶ。知らない言語や省いたときは、色を付けずに出す */
+  /** コードの言語（`ts`・`bash` など）。帯に正式な名前（`ts` なら TypeScript）で出し、色の付け方を選ぶ。知らない言語は渡した名前のまま、色を付けずに出す */
   language?: string;
   /** 箱の名前（ファイル名など）。帯に、言語の代わりに出す */
   title?: string;
 };
 
 export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
-  const label = title ?? language;
+  const label = title ?? toLanguageLabel(language);
   const { copyResult, statusMessage, copyCode } = useCopyFeedback(code);
 
   return (
