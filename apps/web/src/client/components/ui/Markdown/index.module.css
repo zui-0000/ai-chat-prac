@@ -146,28 +146,6 @@
     font-size: var(--font-size-13);
   }
 
-  /* コードの箱はどちらの配色でも暗いままにする。中では役割の色が暗い配色の値になる */
-  & :global(pre) {
-    overflow-x: auto;
-    padding-block: var(--spacing-12);
-    padding-inline: var(--spacing-16);
-    border: var(--border-width-frame) solid var(--color-border);
-    border-radius: var(--border-radius-8);
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    color-scheme: dark;
-    font-family: var(--font-family-mono);
-    font-size: var(--font-size-13);
-    line-height: var(--line-height-170);
-    overflow-wrap: normal;
-
-    /* 輪を箱の外に出すと、隣の段落に重なるので、内側に出す */
-    &:focus-visible {
-      outline: var(--border-width-ring) solid var(--color-ring);
-      outline-offset: calc(var(--border-width-ring) * -1);
-    }
-  }
-
   & :global(table) {
     border-collapse: collapse;
   }
