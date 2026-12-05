@@ -30,9 +30,10 @@
     var(--color-primitive-red-200),
     var(--color-primitive-red-900)
   );
-  /* 赤を文字に使うときは、こちら。上の赤は、暗い面の上で文字として読めない */
+  /* 赤を文字に使うときは、こちら。上の赤は、暗い面の上で文字として読めない。
+   下線の無いリンクを色だけで見分けられるよう、明るい配色でも本文の字と 3:1 の差をとる */
   --color-ai-chat-primary-text: light-dark(
-    var(--color-primitive-red-800),
+    var(--color-primitive-red-600),
     var(--color-primitive-red-400)
   );
 
