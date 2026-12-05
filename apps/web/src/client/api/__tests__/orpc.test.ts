@@ -52,7 +52,7 @@ describe("client", () => {
   test("入力が正しくない場合、不正だったフィールドの名前が届くこと", async () => {
     const { error } = await safe(client.message.create({ text: "" }));
 
-    expect(isDefinedError(error) && error.code === "BAD_REQUEST" && error.data).toEqual({
+    expect(isDefinedError(error) && error.code === "BAD_REQUEST" && error.data).toStrictEqual({
       errors: [{ field: "text" }],
     });
   });

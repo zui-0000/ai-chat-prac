@@ -22,7 +22,7 @@ describe("toScalePreview", () => {
       const preview = toScalePreview(kind, "var(--x)");
 
       expect(preview.shape).toBe(shape);
-      expect(preview.style).toEqual({ [property]: "var(--x)" });
+      expect(preview.style).toStrictEqual({ [property]: "var(--x)" });
     },
   );
 });
