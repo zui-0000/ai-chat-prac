@@ -78,8 +78,14 @@ export const WithTitle: Story = {
 
 export const UnknownLanguage: Story = {
   args: {
-    language: "haskell",
-    code: ["-- 数を 2 倍にする", "double :: Int -> Int", "double x = x * 2"].join("\n"),
+    language: "cobol",
+    code: [
+      "       IDENTIFICATION DIVISION.",
+      "       PROGRAM-ID. HELLO.",
+      "       PROCEDURE DIVISION.",
+      '           DISPLAY "HELLO".',
+      "           STOP RUN.",
+    ].join("\n"),
   },
 };
 
