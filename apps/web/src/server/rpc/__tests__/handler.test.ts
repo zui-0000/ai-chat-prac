@@ -100,7 +100,7 @@ describe("createRpcFetch", () => {
         ),
       );
 
-      expect(responses.map((response) => response?.status)).toEqual([405, 405, 405, 405]);
+      expect(responses.map((response) => response?.status)).toStrictEqual([405, 405, 405, 405]);
       expect(calls).not.toHaveBeenCalled();
     },
   );
