@@ -64,10 +64,15 @@
     margin-block-start: var(--spacing-12);
   }
 
-  /* 赤い字だけでは周りの字と見分けにくいので、下線も引く */
+  /* 赤い字でリンクと分かるので、下線はマウスを乗せたときだけ引く */
   & :global(a:any-link) {
     color: var(--color-ai-chat-primary-text);
-    text-decoration-line: underline;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-line: underline;
+      }
+    }
 
     &:focus-visible {
       outline: var(--border-width-ring) solid var(--color-ring);
