@@ -26,7 +26,7 @@
     margin-block-start: var(--spacing-24);
   }
 
-  & :global(:is(strong, th)) {
+  & :global(strong) {
     font-weight: var(--font-weight-700);
   }
 
@@ -110,11 +110,22 @@
     border-collapse: collapse;
   }
 
+  /* 列は余白で分け、行だけを線で区切る。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
   & :global(:is(th, td)) {
-    padding-block: var(--spacing-4);
-    padding-inline: var(--spacing-8);
-    border: var(--border-width-frame) solid var(--color-border);
+    padding-block: var(--spacing-8);
+    padding-inline: var(--spacing-12);
+    border-block-end: var(--border-width-frame) solid
+      color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
     text-align: start;
+  }
+
+  /* 見出しの行は面と線で分かるので、字は少しだけ太くする。
+     短い見出しが 1 字ずつ縦に崩れないよう折り返さず、狭ければ表ごと横に流す */
+  & :global(th) {
+    border-block-end: var(--border-width-frame) solid var(--color-ai-chat-primary);
+    background-color: var(--color-muted);
+    font-weight: var(--font-weight-500);
+    white-space: nowrap;
   }
 
   & :global(hr) {
