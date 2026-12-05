@@ -1,0 +1,102 @@
+import type { BlockNode, InlineNode, MarkdownDocument } from "@tanstack/markdown";
+
+import { parseUntrustedMarkdown } from "../parseUntrustedMarkdown";
+
+type AnyNode = BlockNode | InlineNode;
+
+const childrenOf = (node: AnyNode): AnyNode[] => {
+  switch (node.type) {
+    case "list":
+      return node.items.flatMap((item) => item.children);
+    case "table":
+      return [...node.header, ...node.rows.flat()].flatMap((cell) => cell.children);
+    case "footnotes":
+      return node.items.flatMap((item) => item.children);
+    default:
+      return "children" in node ? node.children : [];
+  }
+};
+
+const collectNodes = (document: MarkdownDocument): AnyNode[] => {
+  const walk = (node: AnyNode): AnyNode[] => [node, ...childrenOf(node).flatMap(walk)];
+  return document.children.flatMap(walk);
+};
+
+const collectText = (document: MarkdownDocument): string =>
+  collectNodes(document)
+    .flatMap((node) => (node.type === "text" ? [node.value] : []))
+    .join("");
+
+type HtmlCase = { kind: string; source: string; html: string };
+type UrlCase = { kind: string; href: string };
+
+describe("parseUntrustedMarkdown", () => {
+  test.each`
+    kind      | source                                  | html
+    ${"段落"} | ${"<div onclick=alert(1)>中身</div>"}   | ${"<div onclick=alert(1)>"}
+    ${"文中"} | ${"前 <img src=x onerror=alert(1)> 後"} | ${"<img src=x onerror=alert(1)>"}
+  `("$kind の HTML の場合、HTML の要素にせず、字のまま残すこと", ({ source, html }: HtmlCase) => {
+    const document = parseUntrustedMarkdown(source);
+
+    expect(
+      collectNodes(document).some((node) => node.type === "html" || node.type === "inlineHtml"),
+    ).toBe(false);
+    expect(collectText(document)).toContain(html);
+  });
+
+  test.each`
+    kind                          | href
+    ${"javascript:"}              | ${"javascript:alert(1)"}
+    ${"scheme の無い"}            | ${"/rpc?input=1"}
+    ${"scheme を省いた"}          | ${"//evil.example"}
+    ${"http でも https でもない"} | ${"tel:0120000000"}
+  `("$kind の URL の場合、リンクにしないこと", ({ href }: UrlCase) => {
+    const document = parseUntrustedMarkdown(`[押して](${href})`);
+
+    expect(collectNodes(document).some((node) => node.type === "link")).toBe(false);
+    expect(collectText(document)).toBe("押して");
+  });
+
+  test("https の URL の場合、リンクにすること", () => {
+    const document = parseUntrustedMarkdown("[押して](https://example.com/a)");
+
+    expect(collectNodes(document)).toContainEqual(
+      expect.objectContaining({ type: "link", href: "https://example.com/a" }),
+    );
+  });
+
+  test("脚注の場合、ページの中を飛ぶリンクにせず、番号と中身を字で残すこと", () => {
+    const document = parseUntrustedMarkdown("本文[^1]\n\n[^1]: 注の中身");
+
+    expect(
+      collectNodes(document).some(
+        (node) => node.type === "footnotes" || node.type === "footnoteReference",
+      ),
+    ).toBe(false);
+    expect(collectText(document)).toBe("本文[1]注の中身");
+  });
+
+  test("画像の場合、読み込まずに代わりの文字にすること", () => {
+    const document = parseUntrustedMarkdown(
+      [
+        "![段落の画像](https://example.com/a.png)",
+        "**![太字の中の画像](https://example.com/b.png)**",
+        "[![リンクの中の画像](https://example.com/c.png)](https://example.com)",
+        "- ![箇条書きの画像](https://example.com/d.png)",
+        "| 見出し |\n| --- |\n| ![表の画像](https://example.com/e.png) |",
+      ].join("\n\n"),
+    );
+
+    expect(collectNodes(document).some((node) => node.type === "image")).toBe(false);
+    expect(collectText(document)).toBe(
+      "段落の画像太字の中の画像リンクの中の画像箇条書きの画像見出し表の画像",
+    );
+  });
+
+  test("先頭の --- を設定として読まず、本文として残すこと", () => {
+    const document = parseUntrustedMarkdown("---\ntitle: 消えない\n---\n\n本文");
+
+    expect(collectText(document)).toContain("title: 消えない");
+    expect(collectText(document)).toContain("本文");
+  });
+});
