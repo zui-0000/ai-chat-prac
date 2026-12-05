@@ -4,7 +4,7 @@ import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 
 import { TOKEN_COLOR_BY_CLASS } from "./constants/tokenColorByClass";
 import { useCopyFeedback } from "./hooks/useCopyFeedback";
-import { tokenizeCode } from "./utils/tokenizeCode";
+import { splitIntoHighlightTokens } from "./utils/splitIntoHighlightTokens";
 import { toLanguageLabel } from "./utils/toLanguageLabel";
 
 import styles from "./index.module.css";
@@ -40,7 +40,7 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
       {/* 横にはみ出す箱は、キーボードでもスクロールできるようにフォーカスを受ける */}
       <pre className={styles.code} tabIndex={0}>
         <code>
-          {tokenizeCode(code, language).map((token, index) => {
+          {splitIntoHighlightTokens(code, language).map((token, index) => {
             const color =
               token.className === undefined ? undefined : TOKEN_COLOR_BY_CLASS[token.className];
             return (
