@@ -31,6 +31,7 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
         <span className={styles.status} role="status">
           {statusMessage}
         </span>
+        {/* 押した状態は Base UI の Toggle が持ち、付ける aria-pressed を CSS が読んで折り返すので、onClick も state も持たない */}
         <Toggle
           render={
             <IconButton
