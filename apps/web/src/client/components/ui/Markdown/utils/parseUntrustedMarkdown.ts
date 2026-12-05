@@ -1,0 +1,66 @@
+import type {
+  BlockNode,
+  FootnotesNode,
+  InlineNode,
+  ListNode,
+  MarkdownDocument,
+  MarkdownExtension,
+} from "@tanstack/markdown";
+import { streamingMarkdownExtension } from "@tanstack/markdown/extensions/streaming";
+import { parseMarkdown } from "@tanstack/markdown/parser";
+
+// 画像は描いただけで URL を読みに行くので、URL に会話の中身を載せられると外へ送られてしまう。
+// 脚注は決め打ちの id でページの中を飛ぶので、返答が並ぶと飛び先がぶつかる。番号の字にする
+const replaceUnsafeInlines = (nodes: InlineNode[]): InlineNode[] =>
+  nodes.map((node) => {
+    if (node.type === "image") {
+      return { type: "text", value: node.alt };
+    }
+    if (node.type === "footnoteReference") {
+      return { type: "text", value: `[${node.number}]` };
+    }
+    // 拡張の transformInline は、太字やリンクの中の並びまでは渡してこない
+    if ("children" in node) {
+      return { ...node, children: replaceUnsafeInlines(node.children) };
+    }
+    return node;
+  });
+
+const toNumberedList = (footnotes: FootnotesNode): ListNode => ({
+  type: "list",
+  ordered: true,
+  items: footnotes.items.map((item) => ({ type: "listItem", children: item.children })),
+});
+
+const replaceFootnotes = (document: MarkdownDocument): MarkdownDocument => ({
+  ...document,
+  children: document.children.flatMap((node): BlockNode[] =>
+    node.type === "footnotes" ? [{ type: "thematicBreak" }, toNumberedList(node)] : [node],
+  ),
+});
+
+const safeNodes: MarkdownExtension = {
+  name: "safe-nodes",
+  transformInline: replaceUnsafeInlines,
+  transformDocument: replaceFootnotes,
+};
+
+const extensions = [streamingMarkdownExtension(), safeNodes];
+
+// ライブラリの既定は危ない scheme を消すだけで、scheme の無い URL は通すので、読めて http か https のものだけにする
+const allowHttpUrl = (url: string): string | null => {
+  const parsed = URL.parse(url);
+  return parsed !== null && (parsed.protocol === "http:" || parsed.protocol === "https:")
+    ? parsed.href
+    : null;
+};
+
+export const parseUntrustedMarkdown = (source: string): MarkdownDocument =>
+  parseMarkdown(source, {
+    // 書き終わった --- で、返答の頭が設定として読まれて消えないようにする
+    frontmatter: false,
+    // 流れている途中で見出しの id が変わり続けず、ページのほかの id ともぶつからないようにする
+    headingIds: false,
+    urlTransform: allowHttpUrl,
+    extensions,
+  });

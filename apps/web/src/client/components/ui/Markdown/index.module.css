@@ -1,0 +1,127 @@
+/* 変換した HTML にはクラスが付かないので、要素はこの箱の中だけ :global で書く */
+.markdown {
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-body);
+  line-break: strict;
+  /* 長い URL や英数字の続きで、列からはみ出さないようにする */
+  overflow-wrap: anywhere;
+
+  & > :global(*) + :global(*) {
+    margin-block-start: var(--spacing-12);
+  }
+
+  /* 見出しは返答の中の区切りなので、本文寄りの大きさに抑え、前を広くあけてまとまりを分ける */
+  & :global(:is(h1, h2, h3, h4, h5, h6)) {
+    font-size: var(--font-size-15);
+    font-weight: var(--font-weight-700);
+    line-height: var(--line-height-body);
+  }
+
+  & :global(:is(h1, h2)) {
+    font-size: var(--font-size-16);
+  }
+
+  & > :global(*) + :global(:is(h1, h2, h3, h4, h5, h6)) {
+    margin-block-start: var(--spacing-24);
+  }
+
+  & :global(:is(strong, th)) {
+    font-weight: var(--font-weight-700);
+  }
+
+  & :global(:is(ul, ol)) {
+    padding-inline-start: var(--spacing-24);
+  }
+
+  & :global(ul) {
+    list-style-type: disc;
+  }
+
+  & :global(ol) {
+    list-style-type: decimal;
+  }
+
+  & :global(li + li),
+  & :global(li > :is(ul, ol)),
+  & :global(li > * + *) {
+    margin-block-start: var(--spacing-4);
+  }
+
+  & :global(blockquote) {
+    padding-inline-start: var(--spacing-12);
+    border-inline-start: var(--border-width-edge) solid var(--color-border);
+    color: var(--color-muted-foreground);
+  }
+
+  & :global(blockquote > * + *) {
+    margin-block-start: var(--spacing-12);
+  }
+
+  /* 赤い字だけでは周りの字と見分けにくいので、下線も引く */
+  & :global(a:any-link) {
+    color: var(--color-ai-chat-primary-text);
+    text-decoration-line: underline;
+
+    &:focus-visible {
+      outline: var(--border-width-ring) solid var(--color-ring);
+      outline-offset: var(--border-width-ring);
+      border-radius: var(--border-radius-4);
+    }
+  }
+
+  & :global(:not(pre) > code) {
+    padding-inline: var(--spacing-4);
+    border-radius: var(--border-radius-4);
+    background-color: var(--color-muted);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-13);
+  }
+
+  /* コードの箱はどちらの配色でも暗いままにする。中では役割の色が暗い配色の値になる */
+  & :global(pre) {
+    overflow-x: auto;
+    padding-block: var(--spacing-12);
+    padding-inline: var(--spacing-16);
+    border: var(--border-width-frame) solid var(--color-border);
+    border-radius: var(--border-radius-8);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    color-scheme: dark;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-13);
+    line-height: var(--line-height-170);
+    overflow-wrap: normal;
+
+    /* 輪を箱の外に出すと、隣の段落に重なるので、内側に出す */
+    &:focus-visible {
+      outline: var(--border-width-ring) solid var(--color-ring);
+      outline-offset: calc(var(--border-width-ring) * -1);
+    }
+  }
+
+  & :global(table) {
+    border-collapse: collapse;
+  }
+
+  & :global(:is(th, td)) {
+    padding-block: var(--spacing-4);
+    padding-inline: var(--spacing-8);
+    border: var(--border-width-frame) solid var(--color-border);
+    text-align: start;
+  }
+
+  & :global(hr) {
+    border: none;
+    border-block-start: var(--border-width-frame) solid var(--color-border);
+  }
+}
+
+.tableScroller {
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+}
