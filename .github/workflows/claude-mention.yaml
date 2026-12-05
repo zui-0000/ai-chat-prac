@@ -2,7 +2,7 @@ name: Claude Mention
 
 on:
   pull_request_review_comment:
-    types: [created]
+    types: [created, edited]
 
 permissions: {}
 
@@ -11,9 +11,12 @@ jobs:
     name: ack
     # 公開のリポジトリでだれでもコメントできるので絞る。名前は変えられ、空いた名前をほかの人が取れるので、ID で比べる。
     # claude-code-action はフォークの PR を断るが、その前に answer の checkout がフォークのコードを取ってくるので、ここで外す
+    # 書き込み権限があればほかの人のコメントも直せるので、直した人（sender）も比べる
     if: >-
       github.event.comment.user.id == github.repository_owner_id &&
+      github.event.sender.id == github.repository_owner_id &&
       contains(github.event.comment.body, '@claude') &&
+      (github.event.action == 'created' || !contains(github.event.changes.body.from, '@claude')) &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -33,7 +36,9 @@ jobs:
     # 条件は ack と同じ
     if: >-
       github.event.comment.user.id == github.repository_owner_id &&
+      github.event.sender.id == github.repository_owner_id &&
       contains(github.event.comment.body, '@claude') &&
+      (github.event.action == 'created' || !contains(github.event.changes.body.from, '@claude')) &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -115,7 +120,8 @@ jobs:
           prompt: |
             PR の行へのコメントで質問されました。答えてください。
 
-            - 質問は `claude-mention-conversation.json` の `question` にあります。`history` は同じスレッドのそれまでのやりとり、`pull_request` は PR の情報です
+            - 質問は `claude-mention-conversation.json` の `question` にあります。`history` は同じスレッドのほかのコメントを書いた順に並べたもの、`pull_request` は PR の情報です
+            - 質問は、書いたあとのコメントを直して聞いたものかもしれません。そのときは、`history` に質問よりあとに書かれたコメントも入ります
             - 作業フォルダは PR の最新のコミットです。PR の差分は `claude-mention-diff.patch` にあります
           claude_args: |
             --model opus
