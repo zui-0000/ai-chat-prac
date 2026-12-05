@@ -47,7 +47,7 @@ informed:
 ### 確認方法 (Confirmation)
 
 - `apps/web/vite.config.ts` で、client の project の `environment` が `jsdom` であること
-- `src/client/__tests__/environment.test.ts` が、DOM と `localStorage` を使えることを見張っていること
+- DOM が要る hook のテスト（`renderHook`）が、`vp run test` で通ること
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 
