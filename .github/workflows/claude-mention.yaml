@@ -120,8 +120,8 @@ jobs:
           prompt: |
             PR の行へのコメントで質問されました。答えてください。
 
-            - 質問は `claude-mention-conversation.json` の `question` にあります。`history` は同じスレッドのほかのコメントを書いた順に並べたもの、`pull_request` は PR の情報です
-            - 質問は、書いたあとのコメントを直して聞いたものかもしれません。そのときは、`history` に質問よりあとに書かれたコメントも入ります
+            - 質問は `claude-mention-conversation.json` の `question` にあります。`history` は同じスレッドで質問より前に書かれたコメントを書いた順に並べたもの、`pull_request` は PR の情報です
+            - 質問は、書いたあとのコメントを直して聞いたものかもしれません。そのときは、質問よりあとに書かれたコメントが `later` に入ります
             - 作業フォルダは PR の最新のコミットです。PR の差分は `claude-mention-diff.patch` にあります
           claude_args: |
             --model opus
