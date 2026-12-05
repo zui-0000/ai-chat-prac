@@ -42,6 +42,12 @@
     list-style-type: decimal;
   }
 
+  /* タスクはチェックの印が頭に付くので、黒丸を出さない。間を空けた箇条書きでは、印が段落の中に入る。
+     none でなく "" にして、Safari でも箇条書きとして読み上げさせる */
+  & :global(li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"])) {
+    list-style-type: "";
+  }
+
   & :global(li + li),
   & :global(li > :is(ul, ol)),
   & :global(li > * + *) {
