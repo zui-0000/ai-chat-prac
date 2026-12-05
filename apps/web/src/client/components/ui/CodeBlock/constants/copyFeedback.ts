@@ -1,5 +1,5 @@
 export const COPY_FEEDBACK = {
-  durationMs: 2000,
+  hideAfterMs: 2000,
   messageByResult: {
     copied: "コピーしました",
     failed: "コピーできませんでした",

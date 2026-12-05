@@ -48,7 +48,7 @@ describe("useCopyFeedback", () => {
 
     await act(() => result.current.copyCode());
     act(() => {
-      vi.advanceTimersByTime(COPY_FEEDBACK.durationMs);
+      vi.advanceTimersByTime(COPY_FEEDBACK.hideAfterMs);
     });
 
     expect(result.current.copyResult).toBeNull();
@@ -62,7 +62,7 @@ describe("useCopyFeedback", () => {
     await act(() => result.current.copyCode());
     const firstMessage = result.current.statusMessage;
     act(() => {
-      vi.advanceTimersByTime(COPY_FEEDBACK.durationMs - 1);
+      vi.advanceTimersByTime(COPY_FEEDBACK.hideAfterMs - 1);
     });
     await act(() => result.current.copyCode());
     act(() => {
