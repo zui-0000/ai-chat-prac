@@ -4,7 +4,8 @@ import { parseUntrustedMarkdown } from "../parseUntrustedMarkdown";
 
 type AnyNode = BlockNode | InlineNode;
 
-const childrenOf = (node: AnyNode): AnyNode[] => {
+// ノードのすぐ下の子を返す。箇条書き・表・脚注は、子を children でなく items や header・rows に持つ
+const collectChildren = (node: AnyNode): AnyNode[] => {
   switch (node.type) {
     case "list":
       return node.items.flatMap((item) => item.children);
@@ -17,11 +18,13 @@ const childrenOf = (node: AnyNode): AnyNode[] => {
   }
 };
 
+// 文書の中のノードを、入れ子の奥まで全部たどって並べる
 const collectNodes = (document: MarkdownDocument): AnyNode[] => {
-  const walk = (node: AnyNode): AnyNode[] => [node, ...childrenOf(node).flatMap(walk)];
+  const walk = (node: AnyNode): AnyNode[] => [node, ...collectChildren(node).flatMap(walk)];
   return document.children.flatMap(walk);
 };
 
+// 文書の中の字（text のノード）だけを、出てくる順につなげる
 const collectText = (document: MarkdownDocument): string =>
   collectNodes(document)
     .flatMap((node) => (node.type === "text" ? [node.value] : []))

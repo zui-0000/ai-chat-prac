@@ -39,17 +39,18 @@ const replaceFootnotes = (document: MarkdownDocument): MarkdownDocument => ({
   ),
 });
 
-const safeNodes: MarkdownExtension = {
+const safeNodesExtension: MarkdownExtension = {
   name: "safe-nodes",
   transformInline: replaceUnsafeInlines,
   transformDocument: replaceFootnotes,
 };
 
-const extensions = [streamingMarkdownExtension(), safeNodes];
+const extensions = [streamingMarkdownExtension(), safeNodesExtension];
 
-// ライブラリの既定は危ない scheme を消すだけで、scheme の無い URL は通すので、読めて http か https のものだけにする
-const allowHttpUrl = (url: string): string | null => {
-  const parsed = URL.parse(url);
+// ライブラリの既定は危ない scheme を消すだけで、scheme の無い URL は通すので、読めて http か https のものだけにする。
+// URL.parse は build.target の古いブラウザに無いので、canParse で確かめてから作る
+const toHttpUrlOrNull = (url: string): string | null => {
+  const parsed = URL.canParse(url) ? new URL(url) : null;
   return parsed !== null && (parsed.protocol === "http:" || parsed.protocol === "https:")
     ? parsed.href
     : null;
@@ -61,6 +62,6 @@ export const parseUntrustedMarkdown = (source: string): MarkdownDocument =>
     frontmatter: false,
     // 流れている途中で見出しの id が変わり続けず、ページのほかの id ともぶつからないようにする
     headingIds: false,
-    urlTransform: allowHttpUrl,
+    urlTransform: toHttpUrlOrNull,
     extensions,
   });
