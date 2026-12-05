@@ -15,10 +15,25 @@ const meta = {
   ],
   args: {
     children: [
-      "TanStack Router の型付きのパラメータは、`createFileRoute` から読めます。",
+      "## パスのパラメータを型付きで読む",
       "",
-      "- ルートのファイルを置くと、型が作られる",
-      "- `useParams` は、そのルートの型で返す",
+      "TanStack Router では、ルートのファイルを置くと、パスのパラメータに **型が付きます**。手で型を書く必要はありません。",
+      "",
+      "1. `src/routes/posts/$postId.tsx` を作る",
+      "2. 部品の中で `Route.useParams()` を呼ぶ",
+      "",
+      "```tsx",
+      'export const Route = createFileRoute("/posts/$postId")({',
+      "  component: PostPage,",
+      "});",
+      "",
+      "const PostPage = () => {",
+      "  const { postId } = Route.useParams();",
+      "  return <h1>{postId}</h1>;",
+      "};",
+      "```",
+      "",
+      "> パスにないパラメータを読もうとすると、型エラーになります。",
       "",
       "詳しくは [TanStack Router の文書](https://tanstack.com/router) を見てください。",
     ].join("\n"),
@@ -77,6 +92,23 @@ export const Table: Story = {
   },
 };
 
+/** リンクは赤い字で出し、マウスを乗せたときだけ下線を引く。押すと新しいタブで開く。長い URL は列の幅で折り返す。`javascript:` のリンクはリンクにしない */
+export const Links: Story = {
+  args: {
+    children: [
+      "文の中のリンクは [TanStack Router の文書](https://tanstack.com/router) のように出ます。",
+      "",
+      "- [TanStack Query](https://tanstack.com/query)",
+      "- [TanStack Router](https://tanstack.com/router)",
+      "",
+      "URL をそのまま字にしたリンク: [https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value](https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value)",
+      "",
+      "[スクリプトを動かすリンク](javascript:alert(1))",
+    ].join("\n"),
+  },
+};
+
+/** 脚注は、ページの中を飛ぶリンクにせず、本文の `[1]` の印と、終わりの番号の箇条書きで出す。返答が並んでも、飛び先がぶつからない */
 export const Footnotes: Story = {
   args: {
     children: [
@@ -113,6 +145,7 @@ export const Code: Story = {
   },
 };
 
+/** 返答の中の HTML は、要素にせず字のまま出す。`onclick` や `onerror` を書かれても動かない */
 export const RawHtml: Story = {
   args: {
     children: [
@@ -123,6 +156,7 @@ export const RawHtml: Story = {
   },
 };
 
+/** 画像は読み込まず、代わりの文字だけを出す。画像の URL に会話の中身を載せられると、描いただけで外へ送られてしまうため。太字の中のように入れ子になった画像も字にする */
 export const Images: Story = {
   args: {
     children: [
@@ -133,10 +167,9 @@ export const Images: Story = {
   },
 };
 
+/** 流れている途中の返答。最後にできた、中身の無い箇条書きの項目・見出し・引用は出さない。印だけがちらつかないようにするため。閉じていない `**` などの記号は、閉じるまで字のまま見える */
 export const Streaming: Story = {
   args: {
-    children: ["途中まで **太字", "", "- 1 つ目", "- ", "", "```ts", "const answer = 42;"].join(
-      "\n",
-    ),
+    children: ["途中まで **太字", "", "- 1 つ目", "- "].join("\n"),
   },
 };
