@@ -1,5 +1,6 @@
+import { Toggle } from "@base-ui/react/toggle";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CopyIcon, PencilIcon, SendIcon, Trash2Icon } from "lucide-react";
+import { BoldIcon, CopyIcon, PencilIcon, SendIcon, Trash2Icon, WrapTextIcon } from "lucide-react";
 
 import { IconButton } from "./index";
 
@@ -56,6 +57,29 @@ export const Disabled: Story = {
       <IconButton {...args} variant="default" aria-label="コピーする" disabled>
         <CopyIcon />
       </IconButton>
+    </div>
+  ),
+};
+
+export const Pressed: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", gap: "var(--spacing-4)" }}>
+      <Toggle
+        render={
+          <IconButton aria-label="行を折り返す">
+            <WrapTextIcon />
+          </IconButton>
+        }
+      />
+      <Toggle
+        defaultPressed
+        render={
+          <IconButton aria-label="太字にする">
+            <BoldIcon />
+          </IconButton>
+        }
+      />
     </div>
   ),
 };
