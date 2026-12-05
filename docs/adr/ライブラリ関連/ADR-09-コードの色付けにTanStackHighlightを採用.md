@@ -42,12 +42,14 @@ informed:
 | TanStack Highlight | 11 KB  |
 | Shiki              | 191 KB |
 
+扱う 79 の言語は、選ばずに全部入れる。全部入れても 28 KB で、Shiki に 20 言語だけ入れたときの 7 分の 1 ほどで済む。言語を絞ると、どれがよく使われる言語かを決め続けることになるので、色が付く言語の広さを取った。
+
 ### 結果 (Consequences)
 
 - Good, because 色付けが同期なので、流れている途中に字が届くたびに付け直しても、色の無い字が挟まらない
 - Good, because 結果を「色の種類と字」の並びで受け取れる。React の span で組めるので、`dangerouslySetInnerHTML` が要らない
 - Good, because 色の種類（キーワード・文字列・コメントなど）だけを返し、色は持たない。このサイトの色を CSS で当てられる
-- Good, because 言語は 1 つずつ入れられ、入れていない言語は色を付けずに出す
+- Good, because 扱わない言語が来ても、色を付けずに出すだけで済む
 - Bad, because エディターと同じ文法（TextMate）で読むわけではないので、Shiki ほど正確には分けない。返答のコードを読みやすくするだけなら足りる
 - Bad, because 扱う言語は 79 で、Shiki より少ない
 
@@ -60,7 +62,7 @@ informed:
 
 ### TanStack Highlight — 採用
 
-- Good, because 同期で動き、minify と gzip で 11 KB（20 言語）
+- Good, because 同期で動き、minify と gzip で 11 KB（20 言語）。79 言語を全部入れても 28 KB
 - Good, because 依存が無く、provenance を付けて公開されている
 - Good, because Markdown と同じ TanStack にそろう
 - Neutral, because 出てから日が浅く（1.x）、使っている人はまだ少ない
@@ -80,3 +82,4 @@ informed:
 
 - 返答のコードで、色の分け方の粗さが目立って読みにくいとき（Shiki を、言語を遅れて読み込む形でもう一度比べる）
 - 扱わない言語がよく出て、困るとき
+- 会話の画面の読み込みの重さが問題になったとき（色付けを別の chunk に分けて、画面を開いたときに先に読み込む。読み込み終わるまでは色を付けずに出す）
