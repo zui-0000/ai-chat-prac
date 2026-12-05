@@ -25,7 +25,7 @@ export const useCopyFeedback = (code: string) => {
     resetTimerRef.current = setTimeout(() => {
       setCopyResult(null);
       setStatusMessage("");
-    }, COPY_FEEDBACK.durationMs);
+    }, COPY_FEEDBACK.hideAfterMs);
   };
 
   const copyCode = async () => {
