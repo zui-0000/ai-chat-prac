@@ -1,6 +1,9 @@
 import { type MarkdownComponents, Markdown as TanStackMarkdown } from "@tanstack/markdown/react";
 
+import { CodeBlock } from "#/client/components/ui/CodeBlock/index.tsx";
+
 import { parseUntrustedMarkdown } from "./utils/parseUntrustedMarkdown";
+import { toCodeBlockSource } from "./utils/toCodeBlockSource";
 
 import styles from "./index.module.css";
 
@@ -8,8 +11,10 @@ const components = {
   a: (props) => <a {...props} target="_blank" rel="noopener noreferrer" />,
   // 返答の中で input になるのはタスクの印だけ。名前が無いと、読み上げで何の印か分からない
   input: (props) => <input {...props} aria-label="完了" />,
-  // 横にはみ出す箱は、キーボードでもスクロールできるようにフォーカスを受ける
-  pre: (props) => <pre {...props} tabIndex={0} />,
+  // 名前のあるコードの箱は figure と figcaption で包まれて来る。名前は CodeBlock の帯に出すので、包みを外す
+  figure: ({ children }) => children,
+  figcaption: () => null,
+  pre: (props) => <CodeBlock {...toCodeBlockSource(props)} />,
   table: (props) => (
     // region にすると、表が並んだときに同じ名前の landmark が増えるので、group にする
     <div className={styles.tableScroller} tabIndex={0} role="group" aria-label="表">
