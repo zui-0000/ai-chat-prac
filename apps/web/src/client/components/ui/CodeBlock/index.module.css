@@ -43,6 +43,11 @@
     outline: var(--border-width-ring) solid var(--color-ring);
     outline-offset: calc(var(--border-width-ring) * -1);
   }
+
+  .codeBlock:has(.header [aria-pressed="true"]) & {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
 }
 
 .keyword {
