@@ -20,6 +20,7 @@
     "@orpc/contract": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/tanstack-query": "catalog:",
+    "@tanstack/highlight": "catalog:",
     "@tanstack/markdown": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",

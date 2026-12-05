@@ -22,6 +22,7 @@
 | [ADR-06](./ライブラリ関連/ADR-06-clientの単体テストはjsdomで動かす.md)        | client の単体テストは jsdom で動かす        | client   | accepted   | 2026-11-26 |
 | [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                   | アイコンに Lucide を採用                    | client   | accepted   | 2026-11-26 |
 | [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)   | 返答の Markdown に TanStack Markdown を採用 | client   | accepted   | 2026-12-05 |
+| [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)  | コードの色付けに TanStack Highlight を採用  | client   | accepted   | 2026-12-05 |
 
 ### 設計関連
 
