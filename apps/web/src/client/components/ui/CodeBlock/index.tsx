@@ -1,4 +1,5 @@
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { Toggle } from "@base-ui/react/toggle";
+import { CheckIcon, CopyIcon, WrapTextIcon } from "lucide-react";
 
 import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 
@@ -30,6 +31,15 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
         <span className={styles.status} role="status">
           {statusMessage}
         </span>
+        <Toggle
+          render={
+            <IconButton
+              aria-label={label === undefined ? "行を折り返す" : `${label} の行を折り返す`}
+            >
+              <WrapTextIcon />
+            </IconButton>
+          }
+        />
         <IconButton
           aria-label={label === undefined ? "コードをコピーする" : `${label} のコードをコピーする`}
           onClick={copyCode}

@@ -12,6 +12,7 @@
   cursor: pointer;
   transition:
     background-color 150ms ease-out,
+    border-color 150ms ease-out,
     color 150ms ease-out;
 
   & svg {
@@ -34,6 +35,7 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       background-color 150ms ease-out,
+      border-color 150ms ease-out,
       color 150ms ease-out,
       scale 150ms ease-out;
 
@@ -48,15 +50,28 @@
   background-color: transparent;
   color: var(--color-muted-foreground);
 
-  &:active:not([data-disabled]) {
+  &:active:not([data-disabled], [aria-pressed="true"]) {
     background-color: var(--color-muted);
     color: var(--color-foreground);
   }
 
   @media (hover: hover) {
-    &:hover:not([data-disabled]) {
+    &:hover:not([data-disabled], [aria-pressed="true"]) {
       background-color: var(--color-muted);
       color: var(--color-foreground);
+    }
+  }
+
+  /* Menu などのトリガーも、開いている間は data-pressed を付けるので、Toggle だけが付ける aria-pressed で見分ける */
+  &[aria-pressed="true"] {
+    border-color: var(--color-frame);
+    background-color: var(--color-selected);
+    color: var(--color-selected-foreground);
+
+    /* 強制配色のモードでは、線はどのボタンにも出て、面の色は消えるので、システムの選ばれている色で塗る */
+    @media (forced-colors: active) {
+      background-color: Highlight;
+      color: HighlightText;
     }
   }
 }
