@@ -29,7 +29,7 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ["**/routeTree.gen.ts"],
-    plugins: ["react", "typescript", "oxc"],
+    plugins: ["react", "typescript", "oxc", "vitest"],
     rules: {
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["warn", { allowConstantExport: true }],
@@ -47,6 +47,8 @@ export default defineConfig({
       "react/unsupported-syntax": "error",
       "react/use-memo": "error",
       "vite-plus/prefer-vite-plus-imports": "error",
+      "vitest/prefer-strict-equal": "error",
+      "vitest/prefer-to-be": "error",
       "func-style": ["error", "expression"],
       eqeqeq: ["error", "always"],
       "prefer-const": "error",

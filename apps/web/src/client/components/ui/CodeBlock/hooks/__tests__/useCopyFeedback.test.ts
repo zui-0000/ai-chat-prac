@@ -5,7 +5,7 @@ import { COPY_FEEDBACK } from "#/client/components/ui/CodeBlock/constants/copyFe
 import { useCopyFeedback } from "../useCopyFeedback";
 
 const stubClipboard = (writeText: (text: string) => Promise<void>) => {
-  const clipboard = { writeText: vi.fn(writeText) };
+  const clipboard = { writeText: vi.fn<typeof writeText>(writeText) };
   vi.stubGlobal("navigator", { clipboard });
   return clipboard;
 };

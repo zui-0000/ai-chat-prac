@@ -7,7 +7,7 @@ describe("toColorSwatches", () => {
       { name: "--color-card-foreground", value: "y" },
     ];
 
-    expect(toColorSwatches(tokens)).toEqual([
+    expect(toColorSwatches(tokens)).toStrictEqual([
       { name: "--color-card", foreground: "--color-card-foreground" },
     ]);
   });
@@ -15,7 +15,7 @@ describe("toColorSwatches", () => {
   test("組になる色が無い -foreground の場合、1 つの色として残すこと", () => {
     const tokens = [{ name: "--color-foreground", value: "x" }];
 
-    expect(toColorSwatches(tokens)).toEqual([
+    expect(toColorSwatches(tokens)).toStrictEqual([
       { name: "--color-foreground", foreground: undefined },
     ]);
   });
