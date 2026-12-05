@@ -11,7 +11,7 @@ const components = {
   a: (props) => <a {...props} target="_blank" rel="noopener noreferrer" />,
   // 返答の中で input になるのはタスクの印だけ。名前が無いと、読み上げで何の印か分からない
   input: (props) => <input {...props} aria-label="完了" />,
-  // 名前のあるコードの箱は figure と figcaption で包まれて来る。名前は CodeBlock の帯に出すので、包みを外す
+  // 名前のあるコードブロックは figure と figcaption で包まれて来る。名前は CodeBlock の帯に出すので、包みを外す
   figure: ({ children }) => children,
   figcaption: () => null,
   pre: (props) => <CodeBlock {...toCodeBlockSource(props)} />,
