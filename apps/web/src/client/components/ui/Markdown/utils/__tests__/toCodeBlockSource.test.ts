@@ -6,7 +6,7 @@ describe("toCodeBlockSource", () => {
   test("code の要素の字と言語を返すこと", () => {
     const children = createElement("code", { className: "language-ts" }, "const a = 1;");
 
-    expect(toCodeBlockSource({ children })).toEqual({
+    expect(toCodeBlockSource({ children })).toStrictEqual({
       code: "const a = 1;",
       language: "ts",
       title: undefined,
@@ -34,7 +34,7 @@ describe("toCodeBlockSource", () => {
   });
 
   test("code の要素でない場合、空のコードを返すこと", () => {
-    expect(toCodeBlockSource({ children: "text" })).toEqual({
+    expect(toCodeBlockSource({ children: "text" })).toStrictEqual({
       code: "",
       language: undefined,
       title: undefined,
