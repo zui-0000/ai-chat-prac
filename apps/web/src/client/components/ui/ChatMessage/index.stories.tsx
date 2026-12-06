@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { Markdown } from "#/client/components/ui/Markdown/index.tsx";
 
-import { Message } from "./index";
+import { ChatMessage } from "./index";
 
 const reply = [
   "パスのパラメータは、ルートの `Route.useParams()` で読めます。型はルートのファイルから付くので、手で書く必要はありません。",
@@ -49,9 +49,9 @@ const longReply = [
 ].join("\n");
 
 const meta = {
-  title: "UI/Message",
+  title: "UI/ChatMessage",
   tags: ["autodocs"],
-  component: Message,
+  component: ChatMessage,
   decorators: [
     (Story) => (
       <div style={{ maxInlineSize: "var(--size-message-column)" }}>
@@ -63,10 +63,10 @@ const meta = {
     role: { control: false },
     children: { control: false },
   },
-} satisfies Meta<typeof Message>;
+} satisfies Meta<typeof ChatMessage>;
 
 export default meta;
-type Story = StoryObj<typeof Message>;
+type Story = StoryObj<typeof ChatMessage>;
 
 export const User: Story = {
   args: {
@@ -99,14 +99,16 @@ export const Conversation: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-24)" }}>
-      <Message role="user">TanStack Router で、パスのパラメータを型付きで読むには？</Message>
-      <Message role="assistant" copyText={reply}>
+      <ChatMessage role="user">
+        TanStack Router で、パスのパラメータを型付きで読むには？
+      </ChatMessage>
+      <ChatMessage role="assistant" copyText={reply}>
         <Markdown>{reply}</Markdown>
-      </Message>
-      <Message role="user">ありがとう。loader でも同じように読める？</Message>
-      <Message role="assistant" copyText={shortReply}>
+      </ChatMessage>
+      <ChatMessage role="user">ありがとう。loader でも同じように読める？</ChatMessage>
+      <ChatMessage role="assistant" copyText={shortReply}>
         <Markdown>{shortReply}</Markdown>
-      </Message>
+      </ChatMessage>
     </div>
   ),
 };
