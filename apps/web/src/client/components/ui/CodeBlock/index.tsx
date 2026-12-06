@@ -2,9 +2,9 @@ import { Toggle } from "@base-ui/react/toggle";
 import { CheckIcon, CopyIcon, WrapTextIcon } from "lucide-react";
 
 import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
+import { useCopyFeedback } from "#/client/hooks/useCopyFeedback.ts";
 
 import { TOKEN_COLOR_BY_CLASS } from "./constants/tokenColorByClass";
-import { useCopyFeedback } from "./hooks/useCopyFeedback";
 import { splitIntoHighlightTokens } from "./utils/splitIntoHighlightTokens";
 import { toLanguageLabel } from "./utils/toLanguageLabel";
 
@@ -21,7 +21,7 @@ type CodeBlockProps = {
 
 export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
   const label = title ?? toLanguageLabel(language);
-  const { copyResult, statusMessage, copyCode } = useCopyFeedback(code);
+  const { copyResult, statusMessage, handleCopy } = useCopyFeedback(code);
 
   return (
     <div className={styles.codeBlock}>
@@ -43,7 +43,7 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
         />
         <IconButton
           aria-label={label === undefined ? "コードをコピーする" : `${label} のコードをコピーする`}
-          onClick={copyCode}
+          onClick={handleCopy}
         >
           {copyResult === "copied" ? <CheckIcon /> : <CopyIcon />}
         </IconButton>

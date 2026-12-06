@@ -14,10 +14,14 @@ const components = {
   // 名前のあるコードブロックは figure と figcaption で包まれて来る。名前は CodeBlock の帯に出すので、包みを外す
   figure: ({ children }) => children,
   figcaption: () => null,
-  pre: (props) => <CodeBlock {...toCodeBlockSource(props)} />,
+  pre: (props) => (
+    <div data-boxed>
+      <CodeBlock {...toCodeBlockSource(props)} />
+    </div>
+  ),
   table: (props) => (
     // region にすると、表が並んだときに同じ名前の landmark が増えるので、group にする
-    <div className={styles.tableScroller} tabIndex={0} role="group" aria-label="表">
+    <div className={styles.tableScroller} data-boxed tabIndex={0} role="group" aria-label="表">
       <table {...props} />
     </div>
   ),
