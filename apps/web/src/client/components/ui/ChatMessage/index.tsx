@@ -7,7 +7,7 @@ import { useCopyFeedback } from "#/client/hooks/useCopyFeedback.ts";
 import styles from "./index.module.css";
 
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
-type MessageProps =
+type ChatMessageProps =
   | {
       /** 誰の発言か。`user` は人の発言で、右に寄せる */
       role: "user";
@@ -23,7 +23,7 @@ type MessageProps =
       copyText: string;
     };
 
-export const Message = (props: MessageProps) => {
+export const ChatMessage = (props: ChatMessageProps) => {
   const nameId = useId();
   const { copyResult, statusMessage, handleCopy } = useCopyFeedback(
     props.role === "assistant" ? props.copyText : "",

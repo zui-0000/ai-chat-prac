@@ -1,14 +1,14 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
 
-import * as MessageStories from "./index.stories";
+import * as ChatMessageStories from "./index.stories";
 
-<Meta of={MessageStories} name="Guide" />
+<Meta of={ChatMessageStories} name="Guide" />
 
-# Message
+# ChatMessage
 
 会話の中の 1 つの発言。人の発言と AI の返答を、同じ作りのカードにして左右だけ反対に出す。
 
-<Canvas of={MessageStories.Conversation} />
+<Canvas of={ChatMessageStories.Conversation} />
 
 ## いつ使うか
 
@@ -27,7 +27,7 @@ import * as MessageStories from "./index.stories";
 - 列の幅いっぱいに置き、左のふちに線を引く
 - 下に、返答全体のコピーのボタンを置く。`copyText` には、返答の文字を Markdown のまま渡す
 
-<Canvas of={MessageStories.LongReply} />
+<Canvas of={ChatMessageStories.LongReply} />
 
 ## コピー
 
