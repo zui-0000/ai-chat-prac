@@ -29,6 +29,7 @@
 
 .message[data-role="user"] {
   /* 右に寄せたことが分かるように、列の幅いっぱいにしない */
+  inline-size: fit-content;
   max-inline-size: 85%;
   margin-inline-start: auto;
   border-inline-end: var(--border-width-edge) solid var(--color-frame);
