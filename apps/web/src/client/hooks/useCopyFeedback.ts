@@ -29,7 +29,7 @@ export const useCopyFeedback = (text: string) => {
     }, COPY_FEEDBACK.hideAfterMs);
   };
 
-  const copyText = async () => {
+  const copyToClipboard = async () => {
     try {
       await navigator.clipboard.writeText(text);
       showCopyResult("copied");
@@ -38,5 +38,5 @@ export const useCopyFeedback = (text: string) => {
     }
   };
 
-  return { copyResult, statusMessage, copyText };
+  return { copyResult, statusMessage, copyToClipboard };
 };

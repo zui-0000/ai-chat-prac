@@ -23,7 +23,7 @@ describe("useCopyFeedback", () => {
     const clipboard = stubClipboard(async () => {});
     const { result } = renderHook(() => useCopyFeedback("const a = 1;"));
 
-    await act(() => result.current.copyText());
+    await act(() => result.current.copyToClipboard());
 
     expect(clipboard.writeText).toHaveBeenCalledWith("const a = 1;");
     expect(result.current.copyResult).toBe("copied");
@@ -36,7 +36,7 @@ describe("useCopyFeedback", () => {
     });
     const { result } = renderHook(() => useCopyFeedback("const a = 1;"));
 
-    await act(() => result.current.copyText());
+    await act(() => result.current.copyToClipboard());
 
     expect(result.current.copyResult).toBe("failed");
     expect(result.current.statusMessage).toBe(COPY_FEEDBACK.messageByResult.failed);
@@ -46,7 +46,7 @@ describe("useCopyFeedback", () => {
     stubClipboard(async () => {});
     const { result } = renderHook(() => useCopyFeedback("const a = 1;"));
 
-    await act(() => result.current.copyText());
+    await act(() => result.current.copyToClipboard());
     act(() => {
       vi.advanceTimersByTime(COPY_FEEDBACK.hideAfterMs);
     });
@@ -59,12 +59,12 @@ describe("useCopyFeedback", () => {
     stubClipboard(async () => {});
     const { result } = renderHook(() => useCopyFeedback("const a = 1;"));
 
-    await act(() => result.current.copyText());
+    await act(() => result.current.copyToClipboard());
     const firstMessage = result.current.statusMessage;
     act(() => {
       vi.advanceTimersByTime(COPY_FEEDBACK.hideAfterMs - 1);
     });
-    await act(() => result.current.copyText());
+    await act(() => result.current.copyToClipboard());
     act(() => {
       vi.advanceTimersByTime(1);
     });

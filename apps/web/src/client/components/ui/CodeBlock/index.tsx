@@ -21,7 +21,7 @@ type CodeBlockProps = {
 
 export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
   const label = title ?? toLanguageLabel(language);
-  const { copyResult, statusMessage, copyText } = useCopyFeedback(code);
+  const { copyResult, statusMessage, copyToClipboard } = useCopyFeedback(code);
 
   return (
     <div className={styles.codeBlock}>
@@ -43,7 +43,7 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
         />
         <IconButton
           aria-label={label === undefined ? "コードをコピーする" : `${label} のコードをコピーする`}
-          onClick={copyText}
+          onClick={copyToClipboard}
         >
           {copyResult === "copied" ? <CheckIcon /> : <CopyIcon />}
         </IconButton>
