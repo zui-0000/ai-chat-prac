@@ -4,8 +4,7 @@ import { type ReactNode, useId } from "react";
 import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 import * as Tooltip from "#/client/components/ui/Tooltip/index.tsx";
 import { useCopyFeedback } from "#/client/hooks/useCopyFeedback.ts";
-
-import { formatTime } from "./utils/formatTime";
+import { formatHhMm } from "#/client/utils/formatTime.ts";
 
 import styles from "./index.module.css";
 
@@ -46,7 +45,7 @@ export const ChatMessage = (props: ChatMessageProps) => {
         <div className={styles.body}>{props.children}</div>
       </div>
       <div className={styles.footer}>
-        <time dateTime={props.sentAt.toISOString()}>{formatTime(props.sentAt)}</time>
+        <time dateTime={props.sentAt.toISOString()}>{formatHhMm(props.sentAt)}</time>
         <div className={styles.actions}>
           <Tooltip.Root>
             <Tooltip.Trigger
