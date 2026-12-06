@@ -147,6 +147,7 @@
   }
 
   & :global(table) {
+    min-inline-size: 100%;
     border-collapse: collapse;
   }
 
