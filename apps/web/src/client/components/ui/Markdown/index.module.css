@@ -13,6 +13,12 @@
     margin-block-start: var(--spacing-12);
   }
 
+  /* 面や線で囲むまとまり（表・コード）は、ふちが文のすぐそばに来て詰まって見えるので、前後を見出しの前と同じだけあける */
+  & > :global(*) + [data-boxed],
+  & > [data-boxed] + :global(*) {
+    margin-block-start: var(--spacing-24);
+  }
+
   /* 見出しは返答の中の区切りなので、ページの題ほど大きくせず、文字サイズの目盛りを 1 段ずつ上げるだけにする。
      前を広くあけてまとまりを分ける */
   & :global(:is(h1, h2, h3, h4, h5, h6)) {
