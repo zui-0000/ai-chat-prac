@@ -25,7 +25,7 @@ type MessageProps =
 
 export const Message = (props: MessageProps) => {
   const nameId = useId();
-  const { copyResult, statusMessage, copyText } = useCopyFeedback(
+  const { copyResult, statusMessage, copyToClipboard } = useCopyFeedback(
     props.role === "assistant" ? props.copyText : "",
   );
 
@@ -37,7 +37,7 @@ export const Message = (props: MessageProps) => {
       <div className={styles.body}>{props.children}</div>
       {props.role === "assistant" && (
         <div className={styles.actions}>
-          <IconButton aria-label="返答をコピーする" onClick={copyText}>
+          <IconButton aria-label="返答をコピーする" onClick={copyToClipboard}>
             {copyResult === "copied" ? <CheckIcon /> : <CopyIcon />}
           </IconButton>
           {/* ボタンの中の要素は読み上げで知らせないので、知らせはボタンの外に置く */}
