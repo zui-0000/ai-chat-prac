@@ -45,6 +45,28 @@
   }
 }
 
+/* 見た目だけ小さくし、押せる範囲は見えない ::after で 44px に広げる（範囲は周りに少しはみ出す） */
+.iconButton[data-size="small"] {
+  position: relative;
+  min-inline-size: var(--size-icon-button-small);
+  min-block-size: var(--size-icon-button-small);
+
+  & svg {
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+  }
+
+  &::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--size-touch-target);
+    block-size: var(--size-touch-target);
+    translate: -50% -50%;
+    content: "";
+  }
+}
+
 /* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .iconButton[data-variant="default"] {
   background-color: transparent;

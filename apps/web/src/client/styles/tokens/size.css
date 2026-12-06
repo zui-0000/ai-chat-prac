@@ -7,6 +7,8 @@
   --size-icon: 1rem;
   /* アイコンだけのボタンの中のアイコン。字が無いので、字と並べるものより大きくする */
   --size-icon-standalone: 1.25rem;
+  /* 本文のそばに並べる、小さいアイコンだけのボタンの見た目。押せる範囲は --size-touch-target のまま広げる */
+  --size-icon-button-small: 2rem;
 
   --size-sidebar: 16.25rem;
   --size-message-column: 48.75rem;
