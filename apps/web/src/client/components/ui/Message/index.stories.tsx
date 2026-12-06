@@ -1,0 +1,112 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { Markdown } from "#/client/components/ui/Markdown/index.tsx";
+
+import { Message } from "./index";
+
+const reply = [
+  "パスのパラメータは、ルートの `Route.useParams()` で読めます。型はルートのファイルから付くので、手で書く必要はありません。",
+  "",
+  "```tsx",
+  "const { postId } = Route.useParams();",
+  "```",
+].join("\n");
+
+const shortReply = "読めます。`loader` の引数の `params` に、同じ型が付きます。";
+
+const longReply = [
+  "## TanStack Router でルートを足す",
+  "",
+  "ルートは `src/routes/` にファイルを置くと足せます。ファイルの名前がそのまま URL のパスになります。",
+  "",
+  "1. `src/routes/posts/$postId.tsx` を作る",
+  "2. `createFileRoute` で `Route` を export する",
+  "3. 部品の中で `Route.useParams()` を呼ぶ",
+  "",
+  "```tsx",
+  'export const Route = createFileRoute("/posts/$postId")({',
+  "  component: PostPage,",
+  "});",
+  "",
+  "const PostPage = () => {",
+  "  const { postId } = Route.useParams();",
+  "  return <h1>{postId}</h1>;",
+  "};",
+  "```",
+  "",
+  "## データを先に読む",
+  "",
+  "画面を描く前にデータを読むときは、`loader` で TanStack Query のキャッシュに入れておきます。部品では同じ `queryOptions` を `useQuery` に渡すので、読み込みの待ちが画面に出ません。",
+  "",
+  "| 置き場所 | すること |",
+  "| --- | --- |",
+  "| `loader` | キャッシュに入れる |",
+  "| 部品 | キャッシュから読む |",
+  "",
+  "> 先に読んだデータも、古くなれば TanStack Query が読み直します。",
+  "",
+  "詳しくは [TanStack Router の文書](https://tanstack.com/router) を見てください。",
+].join("\n");
+
+const meta = {
+  title: "UI/Message",
+  tags: ["autodocs"],
+  component: Message,
+  decorators: [
+    (Story) => (
+      <div style={{ maxInlineSize: "var(--size-message-column)" }}>
+        <Story />
+      </div>
+    ),
+  ],
+  argTypes: {
+    role: { control: false },
+    children: { control: false },
+  },
+} satisfies Meta<typeof Message>;
+
+export default meta;
+type Story = StoryObj<typeof Message>;
+
+export const User: Story = {
+  args: {
+    role: "user",
+    children: [
+      "TanStack Router で、パスのパラメータを型付きで読むにはどうすればいい？",
+      "",
+      "参考: https://tanstack.com/router/latest/docs/framework/react/guide/path-params#path-params-can-be-used-by-child-routes",
+    ].join("\n"),
+  },
+};
+
+export const Assistant: Story = {
+  args: {
+    role: "assistant",
+    copyText: reply,
+    children: <Markdown>{reply}</Markdown>,
+  },
+};
+
+export const LongReply: Story = {
+  args: {
+    role: "assistant",
+    copyText: longReply,
+    children: <Markdown>{longReply}</Markdown>,
+  },
+};
+
+export const Conversation: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-24)" }}>
+      <Message role="user">TanStack Router で、パスのパラメータを型付きで読むには？</Message>
+      <Message role="assistant" copyText={reply}>
+        <Markdown>{reply}</Markdown>
+      </Message>
+      <Message role="user">ありがとう。loader でも同じように読める？</Message>
+      <Message role="assistant" copyText={shortReply}>
+        <Markdown>{shortReply}</Markdown>
+      </Message>
+    </div>
+  ),
+};

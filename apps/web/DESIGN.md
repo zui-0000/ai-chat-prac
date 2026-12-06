@@ -160,13 +160,6 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 - 外に `--elevation-glow` の光を出す
 - 案内の文字は `--color-muted-foreground`
 
-**発言のカード**: 自分の発言と AI の返答を、同じ作りにして左右だけ反対にする。
-
-- 面は `--color-card`。囲む線は付けない
-- 自分の発言は右に寄せ、右のふちに `--color-frame` の線を引く。AI の返答は列の幅いっぱいに置き、左のふちに線を引く
-- 線の側の角は丸めない。反対側の角は `--border-radius-12`
-- 上に、名前のラベルを `--color-ai-chat-primary-text` で置く
-
 **そのほか**
 
 - **面を囲む線**: 会話の一覧の右と、見出しの帯の下に、`--color-frame` の線を引く
