@@ -78,6 +78,8 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
+  /* ボタンの面がカードにくっつかないように離す */
+  margin-block-start: var(--spacing-8);
   color: var(--color-muted-foreground);
   font-size: var(--font-size-12);
   line-height: var(--line-height-body);
@@ -89,6 +91,7 @@
 
 .actions {
   display: flex;
+  gap: var(--spacing-12);
 
   /* マウスの無い画面では乗せられないので、乗せられるときだけ隠す。場所は取ったままにし、出たときに下の発言を動かさない */
   @media (hover: hover) {

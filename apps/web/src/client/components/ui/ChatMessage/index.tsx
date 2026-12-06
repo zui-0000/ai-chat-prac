@@ -50,7 +50,7 @@ export const ChatMessage = (props: ChatMessageProps) => {
           <Tooltip.Root>
             <Tooltip.Trigger
               render={
-                <IconButton aria-label={copyLabel} onClick={handleCopy}>
+                <IconButton aria-label={copyLabel} size="small" onClick={handleCopy}>
                   {copyResult === "copied" ? <CheckIcon /> : <CopyIcon />}
                 </IconButton>
               }
