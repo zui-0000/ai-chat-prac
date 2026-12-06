@@ -51,6 +51,9 @@ const longReply = [
   "詳しくは [TanStack Router の文書](https://tanstack.com/router) を見てください。",
 ].join("\n");
 
+const sentAt = new Date(2026, 11, 7, 6, 8);
+const repliedAt = new Date(2026, 11, 7, 6, 9);
+
 const meta = {
   title: "UI/ChatMessage",
   tags: ["autodocs"],
@@ -65,6 +68,7 @@ const meta = {
   argTypes: {
     role: { control: false },
     children: { control: false },
+    sentAt: { control: false },
   },
 } satisfies Meta<typeof ChatMessage>;
 
@@ -74,6 +78,7 @@ type Story = StoryObj<typeof ChatMessage>;
 export const User: Story = {
   args: {
     role: "user",
+    sentAt,
     children: [
       "TanStack Router で、パスのパラメータを型付きで読むにはどうすればいい？",
       "",
@@ -86,6 +91,7 @@ export const Assistant: Story = {
   args: {
     role: "assistant",
     copyText: reply,
+    sentAt: repliedAt,
     children: <Markdown>{reply}</Markdown>,
   },
 };
@@ -94,6 +100,7 @@ export const LongReply: Story = {
   args: {
     role: "assistant",
     copyText: longReply,
+    sentAt: repliedAt,
     children: <Markdown>{longReply}</Markdown>,
   },
 };
@@ -102,14 +109,16 @@ export const Conversation: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-24)" }}>
-      <ChatMessage role="user">
+      <ChatMessage role="user" sentAt={sentAt}>
         TanStack Router で、パスのパラメータを型付きで読むには？
       </ChatMessage>
-      <ChatMessage role="assistant" copyText={reply}>
+      <ChatMessage role="assistant" sentAt={repliedAt} copyText={reply}>
         <Markdown>{reply}</Markdown>
       </ChatMessage>
-      <ChatMessage role="user">ありがとう。loader でも同じように読める？</ChatMessage>
-      <ChatMessage role="assistant" copyText={shortReply}>
+      <ChatMessage role="user" sentAt={new Date(2026, 11, 7, 6, 12)}>
+        ありがとう。loader でも同じように読める？
+      </ChatMessage>
+      <ChatMessage role="assistant" sentAt={new Date(2026, 11, 7, 6, 12)} copyText={shortReply}>
         <Markdown>{shortReply}</Markdown>
       </ChatMessage>
     </div>
