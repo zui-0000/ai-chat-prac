@@ -1,15 +1,6 @@
 .message {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
-  padding: var(--spacing-16);
-  background-color: var(--color-card);
-  color: var(--color-card-foreground);
-  font-size: var(--font-size-15);
-  font-weight: var(--font-weight-400);
-  line-height: var(--line-height-body);
-  line-break: strict;
-  overflow-wrap: anywhere;
 
   @media (prefers-reduced-motion: no-preference) {
     transition:
@@ -32,15 +23,33 @@
   inline-size: fit-content;
   max-inline-size: 85%;
   margin-inline-start: auto;
-  border-inline-end: var(--border-width-edge) solid var(--color-frame);
-  border-start-start-radius: var(--border-radius-12);
-  border-end-start-radius: var(--border-radius-12);
+  align-items: flex-end;
 }
 
-.message[data-role="assistant"] {
-  border-inline-start: var(--border-width-edge) solid var(--color-frame);
-  border-start-end-radius: var(--border-radius-12);
-  border-end-end-radius: var(--border-radius-12);
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-16);
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-body);
+  line-break: strict;
+  overflow-wrap: anywhere;
+
+  .message[data-role="user"] & {
+    border-inline-end: var(--border-width-edge) solid var(--color-frame);
+    border-start-start-radius: var(--border-radius-12);
+    border-end-start-radius: var(--border-radius-12);
+  }
+
+  .message[data-role="assistant"] & {
+    border-inline-start: var(--border-width-edge) solid var(--color-frame);
+    border-start-end-radius: var(--border-radius-12);
+    border-end-end-radius: var(--border-radius-12);
+  }
 }
 
 .name {
@@ -64,16 +73,33 @@
   }
 }
 
-.actions {
+/* カードと同じく左右を反対にする。いつも出す時刻を外側のふちに置き、ボタンが隠れても時刻の位置を変えない */
+.footer {
   display: flex;
   align-items: center;
   gap: var(--spacing-8);
-  /* 押せる範囲はアイコンより広いので、アイコンの左と下を、本文の左と面の内側の余白にそろえる */
-  margin-inline-start: calc((var(--size-touch-target) - var(--size-icon-standalone)) / -2);
-  margin-block-end: calc((var(--size-touch-target) - var(--size-icon-standalone)) / -2);
-}
-
-.status {
   color: var(--color-muted-foreground);
   font-size: var(--font-size-12);
+  line-height: var(--line-height-body);
+
+  .message[data-role="user"] & {
+    flex-direction: row-reverse;
+  }
+}
+
+.actions {
+  display: flex;
+
+  /* マウスの無い画面では乗せられないので、乗せられるときだけ隠す。場所は取ったままにし、出たときに下の発言を動かさない */
+  @media (hover: hover) {
+    opacity: 0;
+
+    .message:is(:hover, :focus-within) & {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: opacity 150ms ease-out;
+  }
 }
