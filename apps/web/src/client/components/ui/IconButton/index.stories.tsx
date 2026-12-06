@@ -46,6 +46,22 @@ export const Group: Story = {
   ),
 };
 
+// 小さいのは控えめな操作だけなので、種類を替えさせない。押せる範囲は 44px あるので、重ならないように --spacing-12 あける
+export const Small: Story = {
+  args: { variant: "default", size: "small" },
+  argTypes: { variant: { control: false }, size: { control: false } },
+  render: (args) => (
+    <div style={{ display: "flex", gap: "var(--spacing-12)" }}>
+      <IconButton {...args} aria-label="コピーする">
+        <CopyIcon />
+      </IconButton>
+      <IconButton {...args} aria-label="編集する">
+        <PencilIcon />
+      </IconButton>
+    </div>
+  ),
+};
+
 // Group と同じく、並べる見本なので種類を替えさせない
 export const Disabled: Story = {
   argTypes: { variant: { control: false } },

@@ -101,7 +101,7 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 | 大きな見出し（ページの題など） | `--font-size-18`〜`--font-size-32` | `--font-weight-700` | `--line-height-120`〜`--line-height-150` | なし                  |
 | ダイアログの見出し             | `--font-size-18`                   | `--font-weight-600` | `--line-height-150`                      | なし                  |
 
-- 強調は、太さ（`--font-weight-700`）で付ける。選ばれている行だけは `--font-weight-500` にする。ダイアログの見出しとボタンの文字は、暗い面の上でにじんで太く見えるので `--font-weight-600` にする
+- 強調は、太さ（`--font-weight-700`）で付ける。選ばれている行だけは `--font-weight-500` にする。ダイアログの見出し・返答の中の見出し・ボタンの文字は、暗い面の上でにじんで太く見えるので `--font-weight-600` にする
 - `--font-size-12` は、補足とラベルにだけ使う。読ませる文には使わない
 - 入力欄の文字は `--font-size-16` より小さくしない。小さいと、iPhone の Safari が、押したときに画面を拡大する
 
@@ -159,13 +159,6 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 - 囲む線は `--color-frame`。上のふちだけ線を `--border-width-edge` に太くし、その下に、`--color-ai-chat-secondary` を薄めた細い線を重ねる
 - 外に `--elevation-glow` の光を出す
 - 案内の文字は `--color-muted-foreground`
-
-**発言のカード**: 自分の発言と AI の返答を、同じ作りにして左右だけ反対にする。
-
-- 面は `--color-card`。囲む線は付けない
-- 自分の発言は右に寄せ、右のふちに `--color-frame` の線を引く。AI の返答は列の幅いっぱいに置き、左のふちに線を引く
-- 線の側の角は丸めない。反対側の角は `--border-radius-12`
-- 上に、名前のラベルを `--color-ai-chat-primary-text` で置く
 
 **そのほか**
 

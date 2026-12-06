@@ -14,8 +14,14 @@ type IconButtonProps = Omit<
   children: ReactElement;
   /** `primary` はチャットの入力欄の送る・止めるだけ。赤い線で囲み、赤で塗る */
   variant?: "primary" | "default";
+  /** `small` は、本文のそばに並べる控えめな操作（発言の下のコピーなど）。見た目だけ小さくし、押せる範囲は変えない */
+  size?: "default" | "small";
 };
 
-export const IconButton = ({ variant = "default", ...props }: IconButtonProps) => (
-  <BaseButton {...props} className={styles.iconButton} data-variant={variant} />
+export const IconButton = ({
+  variant = "default",
+  size = "default",
+  ...props
+}: IconButtonProps) => (
+  <BaseButton {...props} className={styles.iconButton} data-variant={variant} data-size={size} />
 );

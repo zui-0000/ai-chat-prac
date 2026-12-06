@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
-import { COPY_FEEDBACK } from "../constants/copyFeedback";
-import { toAnnouncedMessage } from "../utils/toAnnouncedMessage";
+import { COPY_FEEDBACK } from "#/client/constants/copyFeedback.ts";
+
+import { toAnnouncedMessage } from "./utils/toAnnouncedMessage";
 
 type CopyResult = keyof typeof COPY_FEEDBACK.messageByResult;
 
-export const useCopyFeedback = (code: string) => {
+export const useCopyFeedback = (text: string) => {
   const [copyResult, setCopyResult] = useState<CopyResult | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
   const resetTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -28,14 +29,14 @@ export const useCopyFeedback = (code: string) => {
     }, COPY_FEEDBACK.hideAfterMs);
   };
 
-  const copyCode = async () => {
+  const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(text);
       showCopyResult("copied");
     } catch {
       showCopyResult("failed");
     }
   };
 
-  return { copyResult, statusMessage, copyCode };
+  return { copyResult, statusMessage, handleCopy };
 };
