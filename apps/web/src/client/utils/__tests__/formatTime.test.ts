@@ -1,4 +1,4 @@
-import { formatTime } from "../formatTime";
+import { formatHhMm } from "../formatTime";
 
 type FormatTimeCase = {
   hour: number;
@@ -6,7 +6,7 @@ type FormatTimeCase = {
   expected: string;
 };
 
-describe("formatTime", () => {
+describe("formatHhMm", () => {
   test.each`
     hour  | minute | expected
     ${6}  | ${8}   | ${"06:08"}
@@ -15,7 +15,7 @@ describe("formatTime", () => {
   `(
     "$hour 時 $minute 分の場合、「$expected」を返すこと",
     ({ hour, minute, expected }: FormatTimeCase) => {
-      expect(formatTime(new Date(2026, 11, 7, hour, minute))).toBe(expected);
+      expect(formatHhMm(new Date(2026, 11, 7, hour, minute))).toBe(expected);
     },
   );
 });
