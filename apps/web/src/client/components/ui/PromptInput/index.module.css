@@ -1,10 +1,11 @@
 .promptInput {
   display: flex;
-  align-items: flex-end;
-  gap: var(--spacing-12);
+  flex-direction: column;
+  gap: var(--spacing-8);
   inline-size: 100%;
-  /* 押せる範囲がすでに余白を持つので、送るボタンの側は詰め、書き始めの側を広めに取る */
+  /* 押せる範囲がすでに余白を持つので、ボタンの側は詰め、書き始めの側を広めに取る */
   padding: var(--spacing-12);
+  padding-block-start: var(--spacing-20);
   padding-inline-start: var(--spacing-20);
   border: var(--border-width-frame) solid var(--color-frame);
   border-block-start-width: var(--border-width-edge);
@@ -18,24 +19,33 @@
     color-mix(in srgb, var(--color-ai-chat-secondary) 50%, transparent);
 
   box-shadow: var(--edge-highlight), var(--elevation-glow);
+  transition: box-shadow 150ms ease-out;
+  /* 箱の余白を押しても、書く欄に入る */
+  cursor: text;
 
-  /* 赤い線に重ねると見分けられないので、輪は箱のふちから離して出す */
+  /* 赤い線に白い輪を重ねず、光を強めてフォーカスを見せる */
   &:has(.textarea:focus-visible) {
-    outline: var(--border-width-ring) solid var(--color-ring);
+    --edge-highlight: inset 0 var(--border-width-frame) 0
+      color-mix(in srgb, var(--color-ai-chat-secondary) 70%, transparent);
+
+    /* 強制配色のモードでは影が消え、透明の輪が見える色で描かれる */
+    outline: var(--border-width-ring) solid transparent;
     outline-offset: var(--border-width-ring);
+    box-shadow:
+      var(--edge-highlight),
+      0 0 0 var(--border-width-frame)
+        color-mix(in srgb, var(--color-ai-chat-primary) 55%, transparent),
+      0 0 18px color-mix(in srgb, var(--color-ai-chat-primary) 45%, transparent),
+      0 10px 36px color-mix(in srgb, var(--color-ai-chat-primary) 35%, transparent);
   }
 }
 
 .textarea {
-  flex: 1;
-  min-inline-size: 0;
-  /* 1 行のときに送るボタンと高さをそろえ、文の行をボタンの真ん中に置く */
-  --textarea-padding-block: calc((var(--size-touch-target) - 1lh) / 2);
-
-  padding-block: var(--textarea-padding-block);
-  padding-inline: 0;
-  max-block-size: calc(8lh + 2 * var(--textarea-padding-block));
-  /* 箱の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 1 行の高さと 8 行の上限がずれる */
+  padding: 0;
+  /* 短いあいだも書く場所と分かる高さを取り、2 行目に入ったときに箱が伸びないようにする */
+  min-block-size: 2lh;
+  max-block-size: 8lh;
+  /* 箱の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 8 行の上限がずれる */
   border-width: 0;
   background-color: transparent;
   color: var(--color-foreground);
@@ -55,4 +65,9 @@
   &:focus-visible {
     outline: none;
   }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
 }
