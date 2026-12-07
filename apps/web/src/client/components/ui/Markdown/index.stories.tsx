@@ -101,6 +101,8 @@ export const Links: Story = {
       "- [TanStack Query](https://tanstack.com/query)",
       "- [TanStack Router](https://tanstack.com/router)",
       "",
+      "コードを書いたリンクは [`vp run test`](https://viteplus.dev/guide/) や [**`vp check`**](https://viteplus.dev/guide/) のように出ます。",
+      "",
       "URL をそのまま字にしたリンク: [https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value](https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value)",
       "",
       "[スクリプトを動かすリンク](javascript:alert(1))",
@@ -125,7 +127,7 @@ export const Quote: Story = {
     children: [
       "> 返答の中の HTML は、そのまま描かない。",
       ">",
-      "> 字のまま出す。",
+      "> `<div>` のようなタグも、字のまま出す。",
       "",
       "引用のあとの本文です。",
     ].join("\n"),
