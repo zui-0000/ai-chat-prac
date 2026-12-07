@@ -148,8 +148,14 @@
     padding-inline: var(--spacing-4);
     border-radius: var(--border-radius-4);
     background-color: color-mix(in oklab, var(--color-muted), var(--color-foreground) 8%);
+    color: color-mix(in oklab, currentcolor, var(--color-foreground) 25%);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-13);
+  }
+
+  & :global(a:any-link > code) {
+    background-color: transparent;
+    color: inherit;
   }
 
   & :global(table) {
