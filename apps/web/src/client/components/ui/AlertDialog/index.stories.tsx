@@ -225,11 +225,15 @@ export const Narrow: Story = {
 export const ErrorNotice: Story = {
   name: "Error",
   render: function Render(args) {
-    const [open, setOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(true);
     return (
       <>
-        <Button onClick={() => setOpen(true)}>もう一度開く</Button>
-        <AlertDialog.Root {...args} open={open} onOpenChange={(nextOpen) => setOpen(nextOpen)}>
+        <Button onClick={() => setIsOpen(true)}>もう一度開く</Button>
+        <AlertDialog.Root
+          {...args}
+          open={isOpen}
+          onOpenChange={(isNextOpen) => setIsOpen(isNextOpen)}
+        >
           <AlertDialog.Popup>
             <AlertDialog.Title>ログインが切れました</AlertDialog.Title>
             <AlertDialog.Description>
