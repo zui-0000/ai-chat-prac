@@ -7,7 +7,7 @@ import { client, orpc } from "#/client/api/orpc.ts";
 export const ChatPage = () => {
   const queryClient = useQueryClient();
   const messages = useQuery(orpc.message.list.queryOptions());
-  const create = useMutation(
+  const createMessage = useMutation(
     orpc.message.create.mutationOptions({
       onSuccess: () => queryClient.invalidateQueries({ queryKey: orpc.message.list.key() }),
     }),
@@ -17,19 +17,22 @@ export const ChatPage = () => {
   const handleStreamReply = async () => {
     setReply("");
     for await (const { delta } of await client.chat.stream({ prompt: "こんにちは" })) {
-      setReply((prev) => prev + delta);
+      setReply((previousReply) => previousReply + delta);
     }
   };
 
   return (
     <main>
       <h1>AI チャット</h1>
-      <button type="button" onClick={() => create.mutate({ text: `メッセージ ${Date.now()}` })}>
+      <button
+        type="button"
+        onClick={() => createMessage.mutate({ text: `メッセージ ${Date.now()}` })}
+      >
         メッセージを足す
       </button>
       <ul>
-        {messages.data?.map((m) => (
-          <li key={m.id}>{m.text}</li>
+        {messages.data?.map((message) => (
+          <li key={message.id}>{message.text}</li>
         ))}
       </ul>
       <button type="button" onClick={handleStreamReply}>

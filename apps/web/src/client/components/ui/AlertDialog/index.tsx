@@ -20,11 +20,11 @@ export const Trigger = (props: TriggerProps) => <BaseAlertDialog.Trigger {...pro
 // 外を押しても閉じないので、ボタンで答えてほしいことを、ダイアログを弾ませて伝える。
 // Base UI は外を押したことを data 属性で知らせないので、自分で付ける
 export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup>>) => {
-  const [nudging, setNudging] = useState(false);
+  const [isNudging, setIsNudging] = useState(false);
 
   // Viewport は画面全体を覆い、ダイアログの外を押すと、ここに届く
   const handleViewportPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) setNudging(true);
+    if (event.target === event.currentTarget) setIsNudging(true);
   };
 
   return (
@@ -37,8 +37,8 @@ export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup
         <BaseAlertDialog.Popup
           {...props}
           className={styles.popup}
-          data-nudging={nudging || undefined}
-          onAnimationEnd={() => setNudging(false)}
+          data-nudging={isNudging || undefined}
+          onAnimationEnd={() => setIsNudging(false)}
         />
       </BaseAlertDialog.Viewport>
     </BaseAlertDialog.Portal>
