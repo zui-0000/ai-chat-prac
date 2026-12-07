@@ -1,0 +1,58 @@
+.promptInput {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-12);
+  inline-size: 100%;
+  /* 押せる範囲がすでに余白を持つので、送るボタンの側は詰め、書き始めの側を広めに取る */
+  padding: var(--spacing-12);
+  padding-inline-start: var(--spacing-20);
+  border: var(--border-width-frame) solid var(--color-frame);
+  border-block-start-width: var(--border-width-edge);
+  border-radius: var(--border-radius-12);
+  /* 裏を発言が流れても透けないように、混ぜた色も不透明にする */
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-ai-chat-primary) 8%, var(--color-card)),
+    var(--color-card) 60%
+  );
+  --edge-highlight: inset 0 var(--border-width-frame) 0
+    color-mix(in srgb, var(--color-ai-chat-secondary) 50%, transparent);
+
+  box-shadow: var(--edge-highlight), var(--elevation-glow);
+
+  /* 赤い線に重ねると見分けられないので、輪は箱のふちから離して出す */
+  &:has(.textarea:focus-visible) {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+}
+
+.textarea {
+  flex: 1;
+  min-inline-size: 0;
+  /* 1 行のときに送るボタンと高さをそろえ、文の行をボタンの真ん中に置く */
+  --textarea-padding-block: calc((var(--size-touch-target) - 1lh) / 2);
+
+  padding-block: var(--textarea-padding-block);
+  padding-inline: 0;
+  max-block-size: calc(8lh + 2 * var(--textarea-padding-block));
+  /* 箱の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 1 行の高さと 8 行の上限がずれる */
+  border-width: 0;
+  background-color: transparent;
+  color: var(--color-foreground);
+  /* 16px より小さいと、iPhone の Safari が、押したときに画面を拡大する */
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-170);
+  field-sizing: content;
+  resize: none;
+
+  &::placeholder {
+    color: var(--color-muted-foreground);
+    opacity: 1;
+  }
+
+  /* フォーカスは、箱の全体に輪を出して見せる */
+  &:focus-visible {
+    outline: none;
+  }
+}
