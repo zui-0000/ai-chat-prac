@@ -1,0 +1,56 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as PromptInputStories from "./index.stories";
+
+<Meta of={PromptInputStories} name="Guide" />
+
+# PromptInput
+
+チャットの入力欄。AI に送るメッセージを書いて、送る。返答の途中は、送るボタンが止めるボタンに替わる。
+
+<Canvas of={PromptInputStories.Typing} />
+
+## いつ使うか
+
+- チャットの画面で、メッセージを書く欄として 1 つだけ置く
+- フォームの複数行の入力欄には使わない。この部品は Enter で送り、画面で 1 つだけ光るため
+- 1 行の入力欄は Input を使う
+
+## 名前
+
+- 読み上げる名前を `aria-label` で必ず付ける（「メッセージ」など）
+- 案内の文字（`placeholder`）を、名前の代わりにしない。書き始めると消える
+
+## 送る
+
+- Enter で送り、Shift と Enter で改行する
+- 日本語などの変換を確定する Enter では送らない
+- 送るボタンでも送れる。キーボードを使わない人のために、ボタンは外さない
+- 空白だけのときは、送るボタンを押せない見た目にし、Enter でも送らない
+- 書いた文は使う側が持つ（`value` と `onValueChange`）。送ったあとに空へ戻すのも、使う側が決める
+
+## 返答の途中
+
+- `isResponding` を `true` にすると、送るボタンが止めるボタンに替わる。押すと `onStop` を呼ぶ
+- 返答の途中も書けるが、Enter でもボタンでも送れない。次に送る文を書いて待てる
+- 送るボタンと止めるボタンは同じ場所の 1 つのボタンなので、押したあともフォーカスが残る
+
+<Canvas of={PromptInputStories.Responding} />
+
+## 伸び方
+
+- 書く欄は箱の幅いっぱいに広がり、ボタンはその下の段の右に置く
+- 書く欄は 2 行ぶんの高さから始まり、書いた量に合わせて縦に伸び、8 行で止まる。それより長いと、欄の中でスクロールする
+- 箱の余白や下の段の空きを押しても、書く欄に入る
+- 幅は、置いた親いっぱいに広がる
+
+<Canvas of={PromptInputStories.LongText} />
+
+## 置き方
+
+- 発言の列の下に置き、幅は発言の列（`--size-message-column`）にそろえる
+- 発言といっしょにスクロールさせて下に張り付けるときは、発言のあとに置き、置く側の親で `position: sticky` にする。DOM の順で発言の上に出るので、z-index は要らない
+- 面は不透明なので、裏を発言が流れても透けない
+- 置く位置や間隔は、置く側の親が決める（`className` と `style` は受け付けない）
+
+<Canvas of={PromptInputStories.OverMessages} />
