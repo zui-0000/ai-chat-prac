@@ -23,14 +23,17 @@ export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup
   const [nudging, setNudging] = useState(false);
 
   // Viewport は画面全体を覆い、ダイアログの外を押すと、ここに届く
-  const nudgeOnOutsidePress = (event: PointerEvent<HTMLDivElement>) => {
+  const handleViewportPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) setNudging(true);
   };
 
   return (
     <BaseAlertDialog.Portal>
       <BaseAlertDialog.Backdrop className={styles.backdrop} />
-      <BaseAlertDialog.Viewport className={styles.viewport} onPointerDown={nudgeOnOutsidePress}>
+      <BaseAlertDialog.Viewport
+        className={styles.viewport}
+        onPointerDown={handleViewportPointerDown}
+      >
         <BaseAlertDialog.Popup
           {...props}
           className={styles.popup}
