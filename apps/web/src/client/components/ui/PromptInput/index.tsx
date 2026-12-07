@@ -1,8 +1,10 @@
 import { SendIcon, SquareIcon } from "lucide-react";
-import type { FormEvent, KeyboardEvent } from "react";
+import { useRef } from "react";
+import type { FormEvent, KeyboardEvent, MouseEvent } from "react";
 
 import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 
+import { isBlankAreaTarget } from "./utils/isBlankAreaTarget";
 import { isPlainEnterKey } from "./utils/isPlainEnterKey";
 import { isSendablePrompt } from "./utils/isSendablePrompt";
 import { isSubmitKey } from "./utils/isSubmitKey";
@@ -29,6 +31,16 @@ type PromptInputProps = {
 
 export const PromptInput = ({ isResponding = false, ...props }: PromptInputProps) => {
   const isSendable = isSendablePrompt({ value: props.value, isResponding });
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // 既定の動きのままだと、書く欄のフォーカスがいったん外れ、光が消えてすぐ戻る
+  const handleMouseDown = (event: MouseEvent<HTMLFormElement>) => {
+    if (isBlankAreaTarget(event.target)) event.preventDefault();
+  };
+
+  const handleClick = (event: MouseEvent<HTMLFormElement>) => {
+    if (isBlankAreaTarget(event.target)) textareaRef.current?.focus();
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,9 +53,15 @@ export const PromptInput = ({ isResponding = false, ...props }: PromptInputProps
   };
 
   return (
-    <form className={styles.promptInput} onSubmit={handleSubmit}>
+    <form
+      className={styles.promptInput}
+      onMouseDown={handleMouseDown}
+      onClick={handleClick}
+      onSubmit={handleSubmit}
+    >
       {/* Base UI に textarea の部品が無いので、素の textarea を使う */}
       <textarea
+        ref={textareaRef}
         className={styles.textarea}
         aria-label={props["aria-label"]}
         placeholder={props.placeholder}
@@ -52,22 +70,24 @@ export const PromptInput = ({ isResponding = false, ...props }: PromptInputProps
         onChange={(event) => props.onValueChange(event.target.value)}
         onKeyDown={handleKeyDown}
       />
-      {/* フォーカス中のボタンを消すか disabled にすると、ブラウザがフォーカスを外すので、1 つのボタンを入れ替え、focusableWhenDisabled にする */}
-      <IconButton
-        type={isResponding ? "button" : "submit"}
-        variant="primary"
-        aria-label={isResponding ? "止める" : "送る"}
-        disabled={!isResponding && !isSendable}
-        focusableWhenDisabled
-        onClick={(event) => {
-          if (!isResponding) return;
-          // 止めると描き直しで type が submit に替わり、そのあとのクリックの既定の動きで、書きかけの文が送られる
-          event.preventDefault();
-          props.onStop();
-        }}
-      >
-        {isResponding ? <SquareIcon /> : <SendIcon />}
-      </IconButton>
+      <div className={styles.footer}>
+        {/* フォーカス中のボタンを消すか disabled にすると、ブラウザがフォーカスを外すので、1 つのボタンを入れ替え、focusableWhenDisabled にする */}
+        <IconButton
+          type={isResponding ? "button" : "submit"}
+          variant="primary"
+          aria-label={isResponding ? "止める" : "送る"}
+          disabled={!isResponding && !isSendable}
+          focusableWhenDisabled
+          onClick={(event) => {
+            if (!isResponding) return;
+            // 止めると描き直しで type が submit に替わり、そのあとのクリックの既定の動きで、書きかけの文が送られる
+            event.preventDefault();
+            props.onStop();
+          }}
+        >
+          {isResponding ? <SquareIcon /> : <SendIcon />}
+        </IconButton>
+      </div>
     </form>
   );
 };
