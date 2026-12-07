@@ -46,12 +46,12 @@ export const Group: Story = {
   ),
 };
 
-// 小さいのは控えめな操作だけなので、種類を替えさせない。押せる範囲は 44px あるので、重ならないように --spacing-12 あける
+// 小さいのは控えめな操作だけなので、種類を替えさせない
 export const Small: Story = {
   args: { variant: "default", size: "small" },
   argTypes: { variant: { control: false }, size: { control: false } },
   render: (args) => (
-    <div style={{ display: "flex", gap: "var(--spacing-12)" }}>
+    <div style={{ display: "flex", gap: "var(--size-icon-button-small-gap)" }}>
       <IconButton {...args} aria-label="コピーする">
         <CopyIcon />
       </IconButton>
