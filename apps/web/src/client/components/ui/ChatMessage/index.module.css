@@ -77,9 +77,10 @@
 .footer {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
-  /* ボタンの面がカードにくっつかないように離す */
-  margin-block-start: var(--spacing-8);
+  /* 文字を小さくすると、ボタンの押せる範囲が見た目からはみ出す幅が広がるので、時刻にかからないだけ離す */
+  gap: max(var(--spacing-8), calc(var(--size-icon-button-small-gap) / 2));
+  /* ボタンの面がカードにくっつかず、はみ出した押せる範囲もカードにかからないだけ離す */
+  margin-block-start: max(var(--spacing-8), calc(var(--size-icon-button-small-gap) / 2));
   color: var(--color-muted-foreground);
   font-size: var(--font-size-12);
   line-height: var(--line-height-body);
@@ -91,7 +92,7 @@
 
 .actions {
   display: flex;
-  gap: var(--spacing-12);
+  gap: var(--size-icon-button-small-gap);
 
   /* マウスの無い画面では乗せられないので、乗せられるときだけ隠す。場所は取ったままにし、出たときに下の発言を動かさない */
   @media (hover: hover) {
