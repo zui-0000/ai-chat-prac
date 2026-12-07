@@ -229,7 +229,7 @@ export const ErrorNotice: Story = {
     return (
       <>
         <Button onClick={() => setOpen(true)}>もう一度開く</Button>
-        <AlertDialog.Root {...args} open={open} onOpenChange={setOpen}>
+        <AlertDialog.Root {...args} open={open} onOpenChange={(nextOpen) => setOpen(nextOpen)}>
           <AlertDialog.Popup>
             <AlertDialog.Title>ログインが切れました</AlertDialog.Title>
             <AlertDialog.Description>
