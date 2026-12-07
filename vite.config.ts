@@ -33,6 +33,7 @@ export default defineConfig({
     rules: {
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["warn", { allowConstantExport: true }],
+      "react/jsx-handler-names": ["error", { checkLocalVariables: true }],
       // React Compiler 系。違反があると Compiler がそのコンポーネントの最適化をスキップする
       "react/error-boundaries": "error",
       "react/globals": "error",

@@ -14,7 +14,7 @@ export const ChatPage = () => {
   );
   const [reply, setReply] = useState("");
 
-  const streamReply = async () => {
+  const handleStreamReply = async () => {
     setReply("");
     for await (const { delta } of await client.chat.stream({ prompt: "こんにちは" })) {
       setReply((prev) => prev + delta);
@@ -32,7 +32,7 @@ export const ChatPage = () => {
           <li key={m.id}>{m.text}</li>
         ))}
       </ul>
-      <button type="button" onClick={streamReply}>
+      <button type="button" onClick={handleStreamReply}>
         返答を流す
       </button>
       <p aria-live="polite">{reply}</p>
