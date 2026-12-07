@@ -101,7 +101,7 @@ export const Links: Story = {
       "- [TanStack Query](https://tanstack.com/query)",
       "- [TanStack Router](https://tanstack.com/router)",
       "",
-      "コードを書いたリンクは [`vp run test`](https://viteplus.dev/guide/) のように出ます。",
+      "コードを書いたリンクは [`vp run test`](https://viteplus.dev/guide/) や [**`vp check`**](https://viteplus.dev/guide/) のように出ます。",
       "",
       "URL をそのまま字にしたリンク: [https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value](https://example.com/docs/guide/very/long/path/to/the/page?query=value&another=value)",
       "",
