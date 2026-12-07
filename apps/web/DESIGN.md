@@ -153,15 +153,6 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 
 部品を作ったら、ここから消し、その部品の CSS に任せる。
 
-**チャットの入力欄**: この画面でいちばん目立たせる。
-
-- 面は `--color-card`。上のほうにだけ `--color-ai-chat-primary` を少し混ぜ、下へ向かって抜く。どちらの配色でも同じ割合で混ぜ、配色ごとに書き分けない。角丸は `--border-radius-12`
-- 囲む線は `--color-frame`。上のふちだけ線を `--border-width-edge` に太くし、その下に、`--color-ai-chat-secondary` を薄めた細い線を重ねる
-- 外に `--elevation-glow` の光を出す
-- 案内の文字は `--color-muted-foreground`
-
-**そのほか**
-
 - **面を囲む線**: 会話の一覧の右と、見出しの帯の下に、`--color-frame` の線を引く
 - **一覧の行**: 選ばれている行は、面を `--color-selected`、囲む線を `--color-frame` にする。角丸は `--border-radius-8`
 - **返答が流れている印**: 文の終わりに、`--color-ai-chat-accent` の四角を置く
