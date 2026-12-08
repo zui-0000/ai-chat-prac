@@ -58,7 +58,8 @@ const createClient = (method: "GET" | "POST" | "DELETE", headers: Record<string,
 const request = (path: string, method: string, headers: Record<string, string>) =>
   new Request(`${ORIGIN}/rpc/${path}`, { method, headers });
 
-type CrossSiteCase = { method: string; path: string; header: string; value: string };
+type CrossSiteCase = { case: string; header: string; value: string };
+type WriteMethodCase = { method: string; path: string };
 type SameSiteCase = { from: string; site: string | undefined; origin: string | undefined };
 
 describe("createRpcFetch", () => {
@@ -123,23 +124,27 @@ describe("createRpcFetch", () => {
     expect(await rpcFetch(request("unknown", "POST", {}))).toBeUndefined();
   });
 
-  test.each`
-    method      | path         | header              | value
-    ${"POST"}   | ${"write"}   | ${"Sec-Fetch-Site"} | ${"cross-site"}
-    ${"PUT"}    | ${"replace"} | ${"Sec-Fetch-Site"} | ${"cross-site"}
-    ${"DELETE"} | ${"remove"}  | ${"Sec-Fetch-Site"} | ${"cross-site"}
-    ${"POST"}   | ${"write"}   | ${"Sec-Fetch-Site"} | ${"same-site"}
-    ${"POST"}   | ${"write"}   | ${"Origin"}         | ${"https://evil.example"}
-    ${"DELETE"} | ${"remove"}  | ${"Origin"}         | ${"https://evil.example"}
-  `(
-    "$method で $header が $value の場合、403 で弾いて実行しないこと",
-    async ({ method, path, header, value }: CrossSiteCase) => {
-      const response = await rpcFetch(request(path, method, { [header]: value }));
+  describe.each`
+    case                                         | header              | value
+    ${"Sec-Fetch-Site がほかのサイト"}           | ${"Sec-Fetch-Site"} | ${"cross-site"}
+    ${"Sec-Fetch-Site が同じサイトの別オリジン"} | ${"Sec-Fetch-Site"} | ${"same-site"}
+    ${"Origin がほかのサイト"}                   | ${"Origin"}         | ${"https://evil.example"}
+  `("「$case」の場合", ({ header, value }: CrossSiteCase) => {
+    test.each`
+      method      | path
+      ${"POST"}   | ${"write"}
+      ${"PUT"}    | ${"replace"}
+      ${"DELETE"} | ${"remove"}
+    `(
+      "$method で書き込むと、403 で弾いて実行しないこと",
+      async ({ method, path }: WriteMethodCase) => {
+        const response = await rpcFetch(request(path, method, { [header]: value }));
 
-      expect(response?.status).toBe(403);
-      expect(calls).not.toHaveBeenCalled();
-    },
-  );
+        expect(response?.status).toBe(403);
+        expect(calls).not.toHaveBeenCalled();
+      },
+    );
+  });
 
   test.each`
     from                                                           | site             | origin
