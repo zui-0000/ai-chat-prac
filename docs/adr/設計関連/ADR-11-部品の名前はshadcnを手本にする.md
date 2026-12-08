@@ -11,7 +11,7 @@ informed:
 
 ## 背景と課題 (Context and Problem Statement)
 
-`components/ui/` の部品は、それぞれ作るときに名前を決めてきた。PromptInput は AI Elements に合わせ、ChatMessage は契約の型とぶつけないために頭に Chat を付けた、というように、付け方がそろっていない。これから発言の一覧・会話の一覧・ファイルを付ける部品・モデルを選ぶ部品と、AI チャットの部品を多く作るので、先に名前の付け方を決める。
+`components/ui/` の部品は、それぞれ作るときに名前を決めてきた。PromptInput は AI Elements に合わせ、ChatMessage は契約で発言の型を作ったときにぶつからないよう頭に Chat を付けた、というように、付け方がそろっていない。これから発言の一覧・会話の一覧・ファイルを付ける部品・モデルを選ぶ部品と、AI チャットの部品を多く作るので、先に名前の付け方を決める。
 
 2026-12 の時点で、AI チャット向けの部品集の名前は次のとおり分かれている。
 
@@ -58,24 +58,24 @@ shadcn/ui の本体には、2026-06 に Message・Bubble・MessageScroller・Att
 
 - AI に向けた部品かどうかで、接頭辞もフォルダも分けない（ADR-10 と同じく、`components/ui/` に平らに並べる）
 - 契約の型とぶつかる名前（Message・Attachment など）のときだけ、頭に Chat を付けて「会話の〜」の名前にする（ChatMessage は会話の発言）。Chat は、ほかの名前と同じく 1 つの会話の意味で使う。`ui/` の部品は契約を読まないが（ADR-08）、組み立てる `features/` では、部品と契約の型を同じファイルで読むため
-- パーツが複数ある部品のパーツ名は、包む Base UI のパーツ名に合わせる。Base UI に無ければ、shadcn/ui のサブパーツ名から部品名を外したもの（PromptInputTextarea なら `PromptInput.Textarea`）にする
+- パーツが複数ある部品のパーツ名は、包む Base UI のパーツ名に合わせる。Base UI に無ければ、部品名を当てた部品集（shadcn/ui の本体か AI Elements）のサブパーツ名から部品名を外したもの（AI Elements の PromptInputTextarea なら `PromptInput.Textarea`）にする
 
 この決め方は、これから名前を付ける部品とパーツに当てる。今の部品とパーツは、汎用の部品も含めて名前を変えない。IconButton（shadcn/ui では Button の大きさの 1 つ）や AlertDialog の Actions のパーツ（shadcn/ui では Footer）のように、この決め方より前に付けて合わない名前も、当て直さない（名前を変えると、使う側とストーリー・Guide を直すことになり、得るものが付け方の見た目のそろいだけのため）。
 
 AI チャットの部品には、次のとおり当てる。
 
-| 部品                      | 名前             | 当てたもの                                                                                        |
-| ------------------------- | ---------------- | ------------------------------------------------------------------------------------------------- |
-| 発言                      | ChatMessage      | 1 で Message になるが、契約に発言の型（Message）を作るので、会話の発言として Chat を付ける        |
-| 入力欄                    | PromptInput      | 2                                                                                                 |
-| 返答の Markdown           | Markdown         | 3（AI Elements の MessageResponse は Message のパーツで、1 つの部品としての名前ではない）         |
-| コード                    | CodeBlock        | 1                                                                                                 |
-| 発言の一覧                | MessageScroller  | 1                                                                                                 |
-| 会話の一覧                | ChatList         | 3                                                                                                 |
-| ファイルを付ける          | Attachment       | 1。契約にファイルの型（Attachment）を作るなら、会話のファイルとして ChatAttachment                |
-| モデルを選ぶ              | ModelSelector    | 2                                                                                                 |
-| 選択肢（Generative UI）   | 作るときに決める | 2 では Vercel 版の AI Elements の Question（問いと選択肢を並べる）が当たる                        |
-| 棒グラフ（Generative UI） | 作るときに決める | 1 では shadcn/ui の本体の Chart が当たる。グラフのライブラリの部品名（BarChart など）とぶつけない |
+| 部品                      | 名前             | 当てたもの                                                                                                                                                   |
+| ------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 発言                      | ChatMessage      | 1 で Message になるが、契約は発言を Message の言葉で扱い（MessageId・MessageText など）、発言の型を作れば Message になるので、会話の発言として Chat を付ける |
+| 入力欄                    | PromptInput      | 2                                                                                                                                                            |
+| 返答の Markdown           | Markdown         | 3（AI Elements の MessageResponse は Message のパーツで、1 つの部品としての名前ではない）                                                                    |
+| コード                    | CodeBlock        | 1                                                                                                                                                            |
+| 発言の一覧                | MessageScroller  | 1                                                                                                                                                            |
+| 会話の一覧                | ChatList         | 3                                                                                                                                                            |
+| ファイルを付ける          | Attachment       | 1。契約にファイルの型（Attachment）を作るなら、会話のファイルとして ChatAttachment                                                                           |
+| モデルを選ぶ              | ModelSelector    | 2                                                                                                                                                            |
+| 選択肢（Generative UI）   | 作るときに決める | 2 では Vercel 版の AI Elements の Question（問いと選択肢を並べる）が当たる                                                                                   |
+| 棒グラフ（Generative UI） | 作るときに決める | 1 では shadcn/ui の本体の Chart が当たる。グラフのライブラリの部品名（BarChart など）とぶつけない                                                            |
 
 Vercel 版の AI Elements は、発言の一覧を Conversation と呼ぶ。このリポジトリでは会話は chat なので、Conversation にすると会話そのものと同じ意味の名前になる。1 で shadcn/ui の本体の MessageScroller が先に当たるので、Conversation は使わない。
 
@@ -126,6 +126,8 @@ CopilotKit のように、AI チャットの部品だけに接頭辞（`Chat`・
 ## 補足情報 (More Information)
 
 - [shadcn/ui の部品の一覧](https://ui.shadcn.com/docs/components)
-- [shadcn/ui の AI Elements](https://ui.shadcn.com/docs/ai-elements)
+- [shadcn/ui の AI Elements](https://ui.shadcn.com/docs/ai-elements)（Vercel 版からの移行の手順も、このページにある）
+- shadcn/ui の変更履歴: [2026-06 のチャットの部品](https://ui.shadcn.com/docs/changelog/2026-06-chat-components)・[2026-10 の Trace・Code Block・AI Elements](https://ui.shadcn.com/docs/changelog/2026-10-ai-elements)
+- [Vercel 版の AI Elements](https://github.com/vercel/ai-elements)（README に非推奨にする時期がある）
 - [assistant-ui](https://github.com/assistant-ui/assistant-ui)・[prompt-kit](https://github.com/ibelick/prompt-kit)・[CopilotKit](https://github.com/CopilotKit/CopilotKit)
 - 関係する ADR: ADR-08（見た目の部品は機能を知らなければ ui に置く）、ADR-10（ui の部品はほかの部品を読むかで分けない）、ライブラリ関連/ADR-03（部品に Base UI と CSS Modules を採用）
