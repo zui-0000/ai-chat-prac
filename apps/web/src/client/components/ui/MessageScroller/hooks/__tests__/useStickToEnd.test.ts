@@ -13,12 +13,14 @@ type ResizeObserverInstance = {
   observer: ResizeObserver;
 };
 
+// jsdom はレイアウトをしないので、大きさとスクロールの位置はいつも 0。テストで決めた値に置き換える
 const setSize = (viewport: HTMLElement, size: Partial<ScrollSize>) => {
   Object.entries(size).forEach(([key, value]) => {
     Object.defineProperty(viewport, key, { value, configurable: true });
   });
 };
 
+// スクロール領域の代わりの要素を作る。どこへ動かしたかと、フォーカスを移したかを見られるようにする
 const createViewport = (size: ScrollSize) => {
   const viewport = document.createElement("div");
   viewport.tabIndex = 0;
@@ -30,6 +32,8 @@ const createViewport = (size: ScrollSize) => {
   return { viewport, scrollTo, focus };
 };
 
+// jsdom には ResizeObserver が無いので、テスト用のクラスに差し替える。
+// 何を見ているか（observe）と、見るのをやめたか（disconnect）を記録し、notifyResize で「大きさが変わった」と知らせる
 const stubResizeObserver = () => {
   const instances: ResizeObserverInstance[] = [];
   const observe = vi.fn<ResizeObserver["observe"]>();
@@ -49,13 +53,16 @@ const stubResizeObserver = () => {
   return { observe, disconnect, notifyResize };
 };
 
+// jsdom には matchMedia が無いので、「動きを減らす」の設定を、テストで決めた値で返す
 const stubReducedMotion = (isReducedMotion: boolean) => {
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: isReducedMotion, media: query }));
 };
 
-// 箱が 400、中身が 1000 で、一番下（600）にいる
+// スクロール領域が 400、中身が 1000 で、一番下（600）にいる
 const AT_END = { scrollHeight: 1000, clientHeight: 400, scrollTop: 600 };
 
+// 部品を描いたときと同じ順で、hook に要素を渡す。
+// React は子の ref を先に付けるので、Content を先に入れてから、スクロール領域を viewportRef に渡す
 const renderAttached = (size: ScrollSize) => {
   const resizeObserver = stubResizeObserver();
   const { viewport, scrollTo, focus } = createViewport(size);
@@ -72,12 +79,22 @@ describe("useStickToEnd", () => {
   });
 
   describe("viewportRef", () => {
-    test("箱が付いた場合、一番下へ動かし、中身と箱の大きさを見始めること", () => {
+    test("スクロール領域が付いた場合、一番下へ動かし、中身とスクロール領域の大きさを見始めること", () => {
       const { viewport, content, scrollTo, observe } = renderAttached(AT_END);
 
       expect(scrollTo).toHaveBeenCalledWith({ top: 1000 });
       expect(observe).toHaveBeenCalledWith(content);
       expect(observe).toHaveBeenCalledWith(viewport);
+    });
+
+    test("描き直した場合、同じ viewportRef を返すこと", () => {
+      // 別の関数になると、React が付け直し、上に戻して読んでいても一番下へ動いてしまう
+      const { result, rerender } = renderHook(() => useStickToEnd());
+      const firstViewportRef = result.current.viewportRef;
+
+      rerender();
+
+      expect(result.current.viewportRef).toBe(firstViewportRef);
     });
 
     test("大きさが変わる前に一番下にいた場合、変わったあとも一番下へ動かすこと", () => {
@@ -90,7 +107,7 @@ describe("useStickToEnd", () => {
       expect(scrollTo).toHaveBeenCalledWith({ top: 1200 });
     });
 
-    test("箱が縮む前に一番下にいた場合、縮んだあとも一番下へ動かすこと", () => {
+    test("スクロール領域が縮む前に一番下にいた場合、縮んだあとも一番下へ動かすこと", () => {
       const { viewport, scrollTo, notifyResize } = renderAttached(AT_END);
       scrollTo.mockClear();
 
@@ -110,7 +127,7 @@ describe("useStickToEnd", () => {
       expect(scrollTo).not.toHaveBeenCalled();
     });
 
-    test("箱が外れた場合、大きさを見るのをやめること", () => {
+    test("スクロール領域が外れた場合、大きさを見るのをやめること", () => {
       const { detach, disconnect } = renderAttached(AT_END);
 
       detach?.();
@@ -120,7 +137,7 @@ describe("useStickToEnd", () => {
   });
 
   describe("handleScrollToEnd", () => {
-    test("動きを減らす設定の場合、一気に一番下へ動かし、箱にフォーカスを移すこと", () => {
+    test("動きを減らす設定の場合、一気に一番下へ動かし、スクロール領域にフォーカスを移すこと", () => {
       stubReducedMotion(true);
       const { result, scrollTo, focus } = renderAttached({ ...AT_END, scrollTop: 100 });
 
@@ -154,7 +171,7 @@ describe("useStickToEnd", () => {
   });
 
   describe("handleScrollToEndBlur", () => {
-    test("一番下でフォーカスの行き先が無い場合、箱にフォーカスを移すこと", () => {
+    test("一番下でフォーカスの行き先が無い場合、スクロール領域にフォーカスを移すこと", () => {
       const { result, focus } = renderAttached(AT_END);
 
       result.current.handleScrollToEndBlur({ relatedTarget: null });

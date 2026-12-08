@@ -13,7 +13,7 @@ import styles from "./index.module.css";
 
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type MessageScrollerProps = {
-  /** スクロールする箱の名前（「発言」など）。読み上げで、どの箱かを伝える */
+  /** スクロール領域の名前（「発言」など）。読み上げで、どのスクロール領域かを伝える */
   "aria-label": string;
   /** 返答が流れている途中か。途中は、流れてくる文を細切れに読み上げさせない */
   isResponding?: boolean;

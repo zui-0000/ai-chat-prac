@@ -8,19 +8,19 @@
   block-size: 100%;
   overscroll-behavior: contain;
 
-  /* 箱は画面の面いっぱいに広がり、外に出すと隣の面に重なるか画面の外で切れるので、輪は内側に出す */
+  /* スクロール領域は画面の面いっぱいに広がり、外に出すと隣の面に重なるか画面の外で切れるので、輪は内側に出す */
   &:focus-visible {
     outline: var(--border-width-ring) solid var(--color-ring);
     outline-offset: calc(var(--border-width-ring) * -1);
   }
 }
 
-/* 一部だけ見えている箱もブラウザは基準にし、伸びた返答の下に付いていかないので、箱ごと外す */
+/* 一部だけ見えている要素もブラウザは基準にし、伸びた返答の下に付いていかないので、Content ごと外す */
 .content {
   overflow-anchor: none;
 }
 
-/* スクロールバーを箱の右端に出すため、列の幅と余白は、スクロールする箱の中で決める */
+/* スクロールバーをスクロール領域の右端に出すため、列の幅と余白は、スクロール領域の中で決める */
 .column {
   /* 中身の幅（折り返さないコードの行など）を、Base UI が Content に付ける min-width: fit-content に伝えない */
   contain: inline-size;

@@ -59,7 +59,7 @@ const streamedReply = [
   "ルーターを作るときに `scrollRestoration: true` を渡すと、戻ったときに前のスクロールの位置へ戻ります。",
   "",
   "1. `createRouter` に `scrollRestoration: true` を渡す",
-  "2. スクロールする箱が `window` でないときは、`useElementScrollRestoration` で箱を登録する",
+  "2. スクロール領域が `window` でないときは、`useElementScrollRestoration` でスクロール領域を登録する",
   "3. 同じ URL でも位置を分けたいときは、`getScrollRestorationKey` でキーを決める",
   "",
   "```tsx",
