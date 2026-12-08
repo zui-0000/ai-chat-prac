@@ -1,14 +1,14 @@
 import { isBlankAreaTarget } from "../isBlankAreaTarget";
 
-type BlankAreaCase = { label: string; html: string; expected: boolean };
+type BlankAreaCase = { case: string; html: string; expected: boolean };
 
 describe("isBlankAreaTarget", () => {
   test.each`
-    label                     | html                                          | expected
+    case                      | html                                          | expected
     ${"書く欄"}               | ${"<textarea data-target></textarea>"}        | ${false}
     ${"ボタンの中のアイコン"} | ${"<button><svg data-target></svg></button>"} | ${false}
     ${"箱の余白"}             | ${"<div data-target></div>"}                  | ${true}
-  `("「$label」を押した場合、$expected を返すこと", ({ html, expected }: BlankAreaCase) => {
+  `("「$case」を押した場合、$expected を返すこと", ({ html, expected }: BlankAreaCase) => {
     const form = document.createElement("form");
     form.innerHTML = html;
 
