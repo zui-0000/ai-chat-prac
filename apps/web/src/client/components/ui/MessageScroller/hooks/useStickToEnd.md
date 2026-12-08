@@ -13,7 +13,7 @@ MessageScroller のスクロール領域を、一番下に付いていかせる 
 一番下にいるかは、この 3 つから決める。
 
 - 下に隠れた分は `scrollHeight - clientHeight - scrollTop`
-- これが `END_DISTANCE_THRESHOLD_PX`（8px）以下なら、一番下にいるとみなす（`utils/isNearEnd.ts`）。スクロールの位置は小数になることがあり、一番下にいてもちょうど 0 にならないため、幅を持たせる
+- これが `NEAR_END_THRESHOLD_PX`（8px）以下なら、一番下にいるとみなす（`utils/isNearEnd.ts`）。スクロールの位置は小数になることがあり、一番下にいてもちょうど 0 にならないため、幅を持たせる
 
 ## 受け持つこと
 
