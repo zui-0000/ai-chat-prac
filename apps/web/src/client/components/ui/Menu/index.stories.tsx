@@ -208,7 +208,7 @@ export const AtEdge: Story = {
   ),
 };
 
-// はみ出しを隠す箱や、z-index を持つ要素があっても、メニューは #root の外に描くので、切れずに上に出る
+// はみ出しを隠す要素や、z-index を持つ要素があっても、メニューは #root の外に描くので、切れずに上に出る
 export const InScrollContainer: Story = {
   args: { defaultOpen: true },
   render: (args) => (

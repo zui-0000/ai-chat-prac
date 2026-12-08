@@ -1,4 +1,4 @@
-/* 変換した HTML にはクラスが付かないので、要素はこの箱の中だけ :global で書く */
+/* 変換した HTML にはクラスが付かないので、要素はこの部品の中だけ :global で書く */
 .markdown {
   font-size: var(--font-size-15);
   font-weight: var(--font-weight-400);
