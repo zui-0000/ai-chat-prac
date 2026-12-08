@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 import * as Tooltip from "#/client/components/ui/Tooltip/index.tsx";
 
-import { END_DISTANCE_THRESHOLD_PX } from "./constants/endDistanceThresholdPx";
+import { NEAR_END_THRESHOLD_PX } from "./constants/nearEndThresholdPx";
 import { useStickToEnd } from "./hooks/useStickToEnd";
 
 import styles from "./index.module.css";
@@ -28,7 +28,7 @@ export const MessageScroller = ({ isResponding = false, ...props }: MessageScrol
   return (
     <ScrollArea.Root
       className={styles.root}
-      overflowEdgeThreshold={{ yEnd: END_DISTANCE_THRESHOLD_PX }}
+      overflowEdgeThreshold={{ yEnd: NEAR_END_THRESHOLD_PX }}
     >
       <ScrollArea.Viewport
         ref={viewportRef}
