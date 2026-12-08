@@ -6,10 +6,11 @@ import { IconButton } from "#/client/components/ui/IconButton/index.tsx";
 import * as Tooltip from "#/client/components/ui/Tooltip/index.tsx";
 
 import { END_DISTANCE_THRESHOLD_PX } from "./constants/endDistanceThresholdPx";
-import { SCROLL_TO_END_LABEL } from "./constants/scrollToEndLabel";
 import { useStickToEnd } from "./hooks/useStickToEnd";
 
 import styles from "./index.module.css";
+
+const SCROLL_TO_END_LABEL = "一番下へ移る";
 
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type MessageScrollerProps = {
