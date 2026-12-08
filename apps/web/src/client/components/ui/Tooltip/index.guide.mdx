@@ -15,7 +15,7 @@ import * as TooltipStories from "./index.stories";
 - `import * as Tooltip` で読み、`Tooltip.Root` の中に `Tooltip.Trigger` と `Tooltip.Popup` を置く
 - 押す部品（`IconButton` など）は、`Tooltip.Trigger` の `render` に渡す。`Tooltip.Trigger` の中に置かない（ボタンが入れ子になる）
 - `render` に渡すのは、`ui/` の押す部品だけにする。`className` や `style` を付けた要素を渡して、見た目を変えない
-- ツールチップは、画面のほかの部分の外（`#root` の外）に描かれる。スクロールする箱や、はみ出しを隠す箱の中に置いても切れない
+- ツールチップは、画面のほかの部分の外（`#root` の外）に描かれる。スクロールする領域や、はみ出しを隠す要素の中に置いても切れない
 
 ## いつ使うか
 

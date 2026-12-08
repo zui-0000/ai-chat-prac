@@ -7,7 +7,7 @@ describe("isBlankAreaTarget", () => {
     case                      | html                                          | expected
     ${"書く欄"}               | ${"<textarea data-target></textarea>"}        | ${false}
     ${"ボタンの中のアイコン"} | ${"<button><svg data-target></svg></button>"} | ${false}
-    ${"箱の余白"}             | ${"<div data-target></div>"}                  | ${true}
+    ${"入力欄の余白"}         | ${"<div data-target></div>"}                  | ${true}
   `("「$case」を押した場合、$expected を返すこと", ({ html, expected }: BlankAreaCase) => {
     const form = document.createElement("form");
     form.innerHTML = html;

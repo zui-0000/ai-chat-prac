@@ -117,7 +117,7 @@ export const Sides: Story = {
   ),
 };
 
-// はみ出しを隠す箱の中でも、ツールチップは #root の外に描くので、箱で切れずに出る
+// はみ出しを隠す要素の中でも、ツールチップは #root の外に描くので、切れずに出る
 export const InScrollContainer: Story = {
   render: (args) => (
     <div

@@ -18,7 +18,7 @@ const toTitle = (value: unknown): string | undefined => {
 
 const LANGUAGE_CLASS_PREFIX = "language-";
 
-// 言語を書いていない箱は plaintext が付いて来るので、言語の無い箱として扱う
+// 言語を書いていないコードブロックは plaintext が付いて来るので、言語の無いものとして扱う
 const toLanguage = (className: unknown): string | undefined =>
   typeof className === "string" &&
   className.startsWith(LANGUAGE_CLASS_PREFIX) &&
@@ -27,7 +27,7 @@ const toLanguage = (className: unknown): string | undefined =>
     : undefined;
 
 // TanStack Markdown は、pre の中に code の要素を 1 つ置き、言語を className に、字を children に入れて渡す。
-// 箱の名前は pre の data-code-title に入れる
+// コードブロックの名前は pre の data-code-title に入れる
 export const toCodeBlockSource = (preProps: unknown): CodeBlockSource => {
   const props = isRecord(preProps) ? preProps : {};
   const codeProps =

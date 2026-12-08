@@ -127,7 +127,7 @@ const BACKGROUND_LINES = [
   "表紙には、日付と、資料の版を入れておきます。",
 ];
 
-// はみ出しを隠す箱や、z-index を持つ要素があっても、ダイアログは #root の外に描くので、切れずに上に出る。後ろが覆いでどれだけ薄まるかも見る
+// はみ出しを隠す要素や、z-index を持つ要素があっても、ダイアログは #root の外に描くので、切れずに上に出る。後ろが覆いでどれだけ薄まるかも見る
 export const InScrollContainer: Story = {
   args: { defaultOpen: true },
   render: (args) => (

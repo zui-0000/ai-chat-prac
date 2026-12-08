@@ -20,7 +20,7 @@
 
   box-shadow: var(--edge-highlight), var(--elevation-glow);
   transition: box-shadow 150ms ease-out;
-  /* 箱の余白を押しても、書く欄に入る */
+  /* 入力欄の余白を押しても、書く欄に入る */
   cursor: text;
 
   /* 赤い線に白い輪を重ねず、光を強めてフォーカスを見せる */
@@ -42,10 +42,10 @@
 
 .textarea {
   padding: 0;
-  /* 短いあいだも書く場所と分かる高さを取り、2 行目に入ったときに箱が伸びないようにする */
+  /* 短いあいだも書く場所と分かる高さを取り、2 行目に入ったときに入力欄が伸びないようにする */
   min-block-size: 2lh;
   max-block-size: 8lh;
-  /* 箱の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 8 行の上限がずれる */
+  /* 入力欄の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 8 行の上限がずれる */
   border-width: 0;
   background-color: transparent;
   color: var(--color-foreground);
@@ -61,7 +61,7 @@
     opacity: 1;
   }
 
-  /* フォーカスは、箱の全体に輪を出して見せる */
+  /* フォーカスは、入力欄の全体に輪を出して見せる */
   &:focus-visible {
     outline: none;
   }
