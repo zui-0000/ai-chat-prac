@@ -131,7 +131,7 @@ export const Responding: Story = {
       if (!isStreaming) {
         return;
       }
-      const timer = setTimeout(() => setLength((current) => current + 3), 60);
+      const timer = setTimeout(() => setLength((current) => current + 2), 16);
       return () => clearTimeout(timer);
     }, [isStreaming, length]);
 
