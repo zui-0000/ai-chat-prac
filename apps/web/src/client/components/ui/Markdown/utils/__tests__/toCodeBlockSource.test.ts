@@ -19,7 +19,7 @@ describe("toCodeBlockSource", () => {
     ${'"vite.con'}      | ${"vite.con"}
     ${'""'}             | ${undefined}
   `(
-    "箱の名前が「$rawTitle」の場合、$title を返すこと",
+    "コードブロックの名前が「$rawTitle」の場合、$title を返すこと",
     ({ rawTitle, title }: { rawTitle: string; title: string | undefined }) => {
       const children = createElement("code", { className: "language-ts" }, "export {};");
 

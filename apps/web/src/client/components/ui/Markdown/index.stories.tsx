@@ -144,7 +144,7 @@ export const Code: Story = {
       "  parseMarkdown(source, { frontmatter: false, headingIds: false, extensions: [streamingMarkdownExtension(), imagesAsAltText] });",
       "```",
       "",
-      "名前を付けた箱は、帯に言語の代わりに名前を出します。",
+      "名前を付けたコードブロックは、帯に言語の代わりに名前を出します。",
       "",
       '```ts title="vite.config.ts"',
       'import { defineConfig } from "vite-plus";',

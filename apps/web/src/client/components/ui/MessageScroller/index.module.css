@@ -1,0 +1,83 @@
+.root {
+  position: relative;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.viewport {
+  block-size: 100%;
+  overscroll-behavior: contain;
+
+  /* スクロール領域は画面の面いっぱいに広がり、外に出すと隣の面に重なるか画面の外で切れるので、輪は内側に出す */
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: calc(var(--border-width-ring) * -1);
+  }
+}
+
+/* 一部だけ見えている要素もブラウザは基準にし、伸びた返答の下に付いていかないので、Content ごと外す */
+.content {
+  overflow-anchor: none;
+}
+
+/* スクロールバーをスクロール領域の右端に出すため、列の幅と余白は、スクロール領域の中で決める */
+.column {
+  /* 中身の幅（折り返さないコードの行など）を、Base UI が Content に付ける min-width: fit-content に伝えない */
+  contain: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  max-inline-size: var(--size-message-column);
+  margin-inline: auto;
+  padding: var(--spacing-32) var(--spacing-16);
+}
+
+.endAnchor {
+  block-size: 1px;
+}
+
+.scrollbar {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-4);
+}
+
+.thumb {
+  position: relative;
+  inline-size: var(--size-scrollbar-thumb);
+  /* つまみの幅の半分より大きいので、両端が丸くなる */
+  border-radius: var(--border-radius-4);
+  background-color: var(--color-muted-foreground);
+  /* 強制配色のモードでは塗りが消えるので、透明の線を引き、見える線に替えてもらう */
+  outline: var(--border-width-frame) solid transparent;
+  outline-offset: calc(var(--border-width-frame) * -1);
+
+  /* 細いつまみでも、つかめる範囲を左右に広げる */
+  &::before {
+    position: absolute;
+    inset: 0 calc(var(--spacing-8) * -1);
+    content: "";
+  }
+}
+
+/* IconButton の面は透明なので、裏の発言が透けないよう外側に面を敷く */
+.scrollToEnd {
+  position: absolute;
+  inset-block-end: var(--spacing-16);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border-radius: var(--border-radius-8);
+  background-color: var(--color-card);
+  /* opacity だけでは Tab で選べるので、visibility でも隠す */
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 150ms ease-out,
+    visibility 150ms ease-out;
+
+  .root[data-overflow-y-end] & {
+    visibility: visible;
+    opacity: 1;
+  }
+}

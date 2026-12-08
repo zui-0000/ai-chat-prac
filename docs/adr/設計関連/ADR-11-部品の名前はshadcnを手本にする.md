@@ -48,7 +48,7 @@ shadcn/ui の本体には、2026-06 に Message・Bubble・MessageScroller・Att
 
 決め手は、**名前を探す先が 1 つに決まり、AI に向けた部品も汎用の部品と同じ付け方で済む**こと。
 
-包む Base UI の部品が 1 つに決まる部品（Menu・Toast・AlertDialog など）は、Base UI の部品名にする。パーツ名と同じく、Base UI の文書と見比べられるため。そのほかの部品は、次の順に当てて、最初に当たったもので決める。
+役目が Base UI の部品と同じ部品（Menu・Toast・AlertDialog など）は、Base UI の部品名にする。パーツ名と同じく、Base UI の文書と見比べられるため。そのほかの部品は、次の順に当てて、最初に当たったもので決める。
 
 1. shadcn/ui の本体に同じ役目の部品があれば、その名前にする
 2. 無ければ、AI Elements の名前にする。shadcn 版を先に見て、無い名前だけ Vercel 版を見る。2 つがぶつかったら shadcn 版を取る（Vercel 版は非推奨のため）

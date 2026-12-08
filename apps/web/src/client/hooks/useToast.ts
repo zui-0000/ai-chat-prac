@@ -2,6 +2,12 @@ import { Toast as BaseToast } from "@base-ui/react/toast";
 
 import { type ToastOptions, toToastOptions } from "./utils/toToastOptions";
 
+/**
+ * トーストを出す・閉じる。
+ *
+ * - `add` は、トーストを出して、その id を返す。操作のボタンを付けたときは、押すと閉じる
+ * - `close` は、id を渡したトーストを閉じる
+ */
 export const useToast = () => {
   const { add, close } = BaseToast.useToastManager();
 

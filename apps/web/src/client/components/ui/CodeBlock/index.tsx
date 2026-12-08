@@ -15,7 +15,7 @@ type CodeBlockProps = {
   code: string;
   /** コードの言語（`ts`・`bash` など）。帯に正式な名前（`ts` なら TypeScript）で出し、色の付け方を選ぶ。知らない言語は渡した名前のまま、色を付けずに出す */
   language?: string;
-  /** 箱の名前（ファイル名など）。帯に、言語の代わりに出す */
+  /** コードブロックの名前（ファイル名など）。帯に、言語の代わりに出す */
   title?: string;
 };
 
@@ -48,7 +48,7 @@ export const CodeBlock = ({ code, language, title }: CodeBlockProps) => {
           {copyResult === "copied" ? <CheckIcon /> : <CopyIcon />}
         </IconButton>
       </div>
-      {/* 横にはみ出す箱は、キーボードでもスクロールできるようにフォーカスを受ける */}
+      {/* 横にはみ出すコードの領域は、キーボードでもスクロールできるようにフォーカスを受ける */}
       <pre className={styles.code} tabIndex={0}>
         <code>
           {splitIntoHighlightTokens(code, language).map((token, index) => {

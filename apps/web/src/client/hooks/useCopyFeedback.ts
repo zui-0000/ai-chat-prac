@@ -6,6 +6,12 @@ import { toAnnouncedMessage } from "./utils/toAnnouncedMessage";
 
 type CopyResult = keyof typeof COPY_FEEDBACK.messageByResult;
 
+/**
+ * 文字をクリップボードにコピーし、できたかどうかを見た目と読み上げで知らせる。
+ *
+ * - `handleCopy` は、コピーのボタンの `onClick` に渡す
+ * - `copyResult`（コピーできた・できなかった）と `statusMessage`（読み上げる文）は、決まった時間がたつと消える
+ */
 export const useCopyFeedback = (text: string) => {
   const [copyResult, setCopyResult] = useState<CopyResult | null>(null);
   const [statusMessage, setStatusMessage] = useState("");
