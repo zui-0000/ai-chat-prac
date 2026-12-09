@@ -8,7 +8,7 @@ updates:
     # pnpm の minimumReleaseAge と同じく、公開から 1 日たった版だけを使う
     cooldown:
       default-days: 1
-    # コミットメッセージを Conventional Commits にそろえる（ci(deps): ...）
+    # 上げるのはワークフローの Action だけなので、ci(deps): ... にする
     commit-message:
       prefix: ci
       include: scope
