@@ -11,3 +11,5 @@ const link = new RPCLink({
 
 export const client: ContractRouterClient<typeof contract> = createORPCClient(link);
 export const orpc = createTanstackQueryUtils(client);
+
+// カバレッジの試し
