@@ -50,3 +50,5 @@ export const createRpcFetch = (router: Router) => {
     return response;
   };
 };
+
+// カバレッジの試し
