@@ -17,7 +17,9 @@ import * as ChatListStories from "./index.stories";
 
 ## 組み立て方
 
-- `ChatList.Root` の中に、会話ごとに `ChatList.Item` を並べる。上に出したい順（新しい会話から、など）に並べるのは使う側
+- `ChatList.Root` の中に `ChatList.Group` を並べ、その中に会話ごとに `ChatList.Item` を並べる
+- まとまりは、最後に話した日で分ける（「今日」「昨日」「7 日以内」「30 日以内」など）。まとまりの見出しは `label` で必ず付ける。読み上げでも、まとまりの名前になる
+- どのまとまりに入れるかと、上に出したい順（新しい会話から、など）に並べるのは使う側
 - `ChatList.Item` の中に、`ChatList.Link` を 1 つと、要るなら `ChatList.Action` を 1 つ置く
 - 読み上げる名前を `aria-label` で必ず付ける（「会話」など）。画面にナビゲーションがいくつかあるとき、どれかを伝える
 

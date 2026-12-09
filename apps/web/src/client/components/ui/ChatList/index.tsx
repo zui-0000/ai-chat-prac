@@ -1,14 +1,14 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useRender } from "@base-ui/react/use-render";
-import type { ReactElement, ReactNode } from "react";
+import { useId, type ReactElement, type ReactNode } from "react";
 
 import styles from "./index.module.css";
 
 type RootProps = {
   /** 一覧の名前（「会話」など）。読み上げで、どのナビゲーションかを伝える */
   "aria-label": string;
-  /** `ChatList.Item` を、上に出したい順に並べて渡す */
+  /** `ChatList.Group` を、上に出したい順に並べて渡す */
   children: ReactNode;
 };
 
@@ -17,7 +17,7 @@ export const Root = (props: RootProps) => (
     <ScrollArea.Root className={styles.scrollArea}>
       <ScrollArea.Viewport className={styles.viewport}>
         <ScrollArea.Content className={styles.content}>
-          <ul className={styles.list}>{props.children}</ul>
+          <div className={styles.groups}>{props.children}</div>
         </ScrollArea.Content>
       </ScrollArea.Viewport>
       <ScrollArea.Scrollbar className={styles.scrollbar}>
@@ -26,6 +26,25 @@ export const Root = (props: RootProps) => (
     </ScrollArea.Root>
   </nav>
 );
+
+type GroupProps = {
+  /** まとまりの見出し（「今日」「昨日」など）。読み上げでも、まとまりの名前になる */
+  label: string;
+  /** `ChatList.Item` を、上に出したい順に並べて渡す */
+  children: ReactNode;
+};
+
+export const Group = (props: GroupProps) => {
+  const labelId = useId();
+  return (
+    <div className={styles.group} role="group" aria-labelledby={labelId}>
+      <div className={styles.groupLabel} id={labelId}>
+        {props.label}
+      </div>
+      <ul className={styles.list}>{props.children}</ul>
+    </div>
+  );
+};
 
 type ItemProps = {
   /** `ChatList.Link` を 1 つと、要るなら `ChatList.Action` を 1 つ */

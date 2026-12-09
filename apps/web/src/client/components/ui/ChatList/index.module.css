@@ -23,18 +23,39 @@
 }
 
 /* スクロール領域は外に出た輪を切るので、輪の幅と離す幅のぶんをあける */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding: calc(var(--border-width-ring) * 2);
+}
+
+/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
+.scrollArea[data-has-overflow-y] .groups {
+  padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.groupLabel {
+  padding-inline: var(--spacing-12);
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-body);
+}
+
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
   margin: 0;
-  padding: calc(var(--border-width-ring) * 2);
+  padding: 0;
   list-style: none;
-}
-
-/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
-.scrollArea[data-has-overflow-y] .list {
-  padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
 }
 
 .item {
