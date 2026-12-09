@@ -65,12 +65,37 @@ jobs:
         run: vp run lint:css
 
       - name: テスト（client）
+        id: test-client
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: vp run test:client
+        run: vp run test:client:coverage
 
       - name: テスト（server）
+        id: test-server
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: vp run test:server
+        run: vp run test:server:coverage
+
+      # 全体のレポートをジョブのサマリーに出す。PR にはコメントしない
+      - name: カバレッジのレポート（client）
+        if: ${{ !cancelled() && steps.test-client.outcome == 'success' }}
+        uses: davelosert/vitest-coverage-report-action@v2.13.2
+        with:
+          name: client
+          json-summary-path: apps/web/coverage/client/coverage-summary.json
+          json-final-path: apps/web/coverage/client/coverage-final.json
+          vite-config-path: apps/web/vite.config.ts
+          file-coverage-mode: all
+          comment-on: none
+
+      - name: カバレッジのレポート（server）
+        if: ${{ !cancelled() && steps.test-server.outcome == 'success' }}
+        uses: davelosert/vitest-coverage-report-action@v2.13.2
+        with:
+          name: server
+          json-summary-path: apps/web/coverage/server/coverage-summary.json
+          json-final-path: apps/web/coverage/server/coverage-final.json
+          vite-config-path: apps/web/vite.config.ts
+          file-coverage-mode: all
+          comment-on: none
 
       - name: ビルド
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
@@ -106,3 +131,11 @@ jobs:
         run: |
           gh extension install github/gh-actions-lock --pin v0.4.1
           gh actions-lock --verify
+
+      # ジョブのログの最後から、サマリーのカバレッジのレポートへ飛べるようにする
+      - name: カバレッジのレポートのリンク
+        if: ${{ !cancelled() && (steps.test-client.outcome == 'success' || steps.test-server.outcome == 'success') }}
+        env:
+          REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          echo "カバレッジのレポート: $REPORT_URL"
