@@ -114,7 +114,8 @@ export default defineConfig({
         "**/*.gen.ts",
         "src/client/__setup__/**",
         "src/client/mocks/**",
-        // テストしないと決めているもの（入口と、Storybook のトークンのページだけで使う部品）
+        // 単体テストを書かないと決めているもの（部品・入口・Storybook のトークンのページだけで使う部品）。ルートは遷移のテストを書くので外さない
+        "src/client/components/**/*.tsx",
         "src/client/App.tsx",
         "src/client/main.tsx",
         "src/client/styles/stories/blocks/**",
