@@ -11,11 +11,11 @@ workflows:
     '.github/workflows/claude-mention.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'anthropics/claude-code-action@v1.0.294'
+        - 'anthropics/claude-code-action@v1.0.296'
     '.github/workflows/claude-review.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'anthropics/claude-code-action@v1.0.294'
+        - 'anthropics/claude-code-action@v1.0.296'
     '.github/workflows/pr-title.yaml':
         - 'actions/checkout@v7.0.1'
         - 'voidzero-dev/setup-vp@v1.22.0'
@@ -35,9 +35,9 @@ dependencies:
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
-    'anthropics/claude-code-action@v1.0.294':
-        ref: 'v1.0.294'
-        commit: 'sha1-8691f69327002595490e21392d8cf8d0308763df'
+    'anthropics/claude-code-action@v1.0.296':
+        ref: 'v1.0.296'
+        commit: 'sha1-d305b0f28abc435c6c13fb5a49abec683fbfc74f'
         owner_id: 76263028
         repo_id: 986421638
         uses:
