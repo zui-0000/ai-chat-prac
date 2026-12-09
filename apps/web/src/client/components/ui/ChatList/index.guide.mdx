@@ -1,0 +1,55 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as ChatListStories from "./index.stories";
+
+<Meta of={ChatListStories} name="Guide" />
+
+# ChatList
+
+会話の一覧。会話の名前をリンクで並べ、開いている会話を目立たせる。多いときは中でスクロールする。
+
+<Canvas of={ChatListStories.Default} />
+
+## いつ使うか
+
+- 左の帯で、会話へ移るリンクを並べるときに 1 つだけ置く
+- 会話でない一覧や、選ぶだけで画面を移らない一覧には使わない。行はリンクで、読み上げでもナビゲーションとして伝える
+
+## 組み立て方
+
+- `ChatList.Root` の中に、会話ごとに `ChatList.Item` を並べる。上に出したい順（新しい会話から、など）に並べるのは使う側
+- `ChatList.Item` の中に、`ChatList.Link` を 1 つと、要るなら `ChatList.Action` を 1 つ置く
+- 読み上げる名前を `aria-label` で必ず付ける（「会話」など）。画面にナビゲーションがいくつかあるとき、どれかを伝える
+
+## リンク
+
+- `ChatList.Link` の `render` には、TanStack Router の `Link` を渡す。素の a のままだと、押すたびにページを読み込み直す
+- 開いている会話は、`Link` が付ける `aria-current="page"` で目立たせる。この部品に、どれが開いているかを渡さない
+
+<Canvas of={ChatListStories.RouterLink} />
+
+- 名前は 1 行に収め、収まらなければ末尾を切る。切っても、読み上げでは名前を全部読む
+
+<Canvas of={ChatListStories.LongName} />
+
+## 操作
+
+- 会話の操作（名前を変える・消すなど）は、`ChatList.Action` の中に Menu を置き、押す部品は小さい IconButton にする。1 行に操作のボタンを並べない
+- 押す部品の `aria-label` には、会話の名前を入れる（「〇〇の操作」など）。どの行も同じ名前だと、読み上げでどの会話の操作か分からない
+- マウスのある画面では、行に乗せたときと、キーボードで行に入ったときだけ出す。タッチの画面では、いつも出す
+- メニューは、スクロール領域で切られず、外に重ねて出る
+
+<Canvas of={ChatListStories.ActionOpen} />
+
+## 会話が無いとき
+
+- 会話が 1 つも無いときは、`ChatList.Root` の代わりに `ChatList.Empty` を置く。何も無いことと、次にすることを書く
+
+<Canvas of={ChatListStories.Empty} />
+
+## 置き方
+
+- 高さは、置く側の親が決める。一覧は親の高さいっぱいに広がり、はみ出した分を中でスクロールする
+- 「新しい会話」のボタンやアプリの名前は、一覧の外（上）に置く。スクロールで隠れないようにするため
+
+<Canvas of={ChatListStories.Many} />

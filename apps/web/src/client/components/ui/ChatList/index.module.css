@@ -1,0 +1,145 @@
+.root {
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.scrollArea {
+  block-size: 100%;
+}
+
+.viewport {
+  block-size: 100%;
+  overscroll-behavior: contain;
+
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: calc(var(--border-width-ring) * -1);
+  }
+}
+
+/* 名前の長さを、Base UI が Content に付ける min-width: fit-content に伝えず、帯の幅で切らせる */
+.content {
+  contain: inline-size;
+}
+
+/* スクロール領域は外に出た輪を切るので、輪の幅と離す幅のぶんをあける */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  margin: 0;
+  padding: calc(var(--border-width-ring) * 2);
+  list-style: none;
+}
+
+/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
+.scrollArea[data-has-overflow-y] .list {
+  padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  border-radius: var(--border-radius-8);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-body);
+  transition: background-color 150ms ease-out;
+
+  /* タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+  @media (hover: hover) {
+    &:hover:not(:has(> .link[aria-current="page"])) {
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+
+  &:has(> .link:active):not(:has(> .link[aria-current="page"])) {
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 150ms ease-out,
+      scale 150ms ease-out;
+
+    &:has(> .link:active):not(:has(> .link[aria-current="page"])) {
+      scale: 0.97;
+    }
+  }
+
+  /* 面だけでは、まわりとの差が 3:1 に届かないので、線でも囲む */
+  &:has(> .link[aria-current="page"]) {
+    outline: var(--border-width-frame) solid var(--color-frame);
+    outline-offset: calc(var(--border-width-frame) * -1);
+    background-color: var(--color-selected);
+    color: var(--color-selected-foreground);
+    font-weight: var(--font-weight-500);
+  }
+}
+
+.link {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--size-touch-target);
+  align-content: center;
+  padding-inline: var(--spacing-12);
+  overflow: hidden;
+  border-radius: var(--border-radius-8);
+  color: inherit;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+}
+
+.action {
+  display: flex;
+  flex: none;
+  padding-inline: calc(var(--size-icon-button-small-gap) / 2);
+  transition: opacity 150ms ease-out;
+
+  /* マウスの無い端末では乗せられないので、隠すのはマウスのときだけにする */
+  @media (hover: hover) {
+    opacity: 0;
+
+    .item:hover &,
+    .item:focus-within &,
+    &:has([data-popup-open]) {
+      opacity: 1;
+    }
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: var(--spacing-16);
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-body);
+}
+
+.scrollbar {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-4);
+}
+
+.thumb {
+  position: relative;
+  inline-size: var(--size-scrollbar-thumb);
+  border-radius: var(--border-radius-4);
+  background-color: var(--color-muted-foreground);
+  /* 強制配色のモードでは塗りが消えるので、透明の線を引き、見える線に替えてもらう */
+  outline: var(--border-width-frame) solid transparent;
+  outline-offset: calc(var(--border-width-frame) * -1);
+
+  &::before {
+    position: absolute;
+    inset: 0 calc(var(--spacing-8) * -1);
+    content: "";
+  }
+}

@@ -1,0 +1,64 @@
+import { mergeProps } from "@base-ui/react/merge-props";
+import { ScrollArea } from "@base-ui/react/scroll-area";
+import { useRender } from "@base-ui/react/use-render";
+import type { ReactElement, ReactNode } from "react";
+
+import styles from "./index.module.css";
+
+type RootProps = {
+  /** 一覧の名前（「会話」など）。読み上げで、どのナビゲーションかを伝える */
+  "aria-label": string;
+  /** `ChatList.Item` を、上に出したい順に並べて渡す */
+  children: ReactNode;
+};
+
+export const Root = (props: RootProps) => (
+  <nav className={styles.root} aria-label={props["aria-label"]}>
+    <ScrollArea.Root className={styles.scrollArea}>
+      <ScrollArea.Viewport className={styles.viewport}>
+        <ScrollArea.Content className={styles.content}>
+          <ul className={styles.list}>{props.children}</ul>
+        </ScrollArea.Content>
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar className={styles.scrollbar}>
+        <ScrollArea.Thumb className={styles.thumb} />
+      </ScrollArea.Scrollbar>
+    </ScrollArea.Root>
+  </nav>
+);
+
+type ItemProps = {
+  /** `ChatList.Link` を 1 つと、要るなら `ChatList.Action` を 1 つ */
+  children: ReactNode;
+};
+
+export const Item = (props: ItemProps) => <li className={styles.item}>{props.children}</li>;
+
+// 画面を移るには、ルーターのリンクで描かないと、ページを読み込み直してしまう。省くと素の a を描くので、render で必ず渡させる
+type LinkProps = {
+  /** TanStack Router の `Link` を 1 つ（`<Link to="/chats/$chatId" params={{ chatId }} />`）。開いている会話には、`Link` が `aria-current="page"` を付ける */
+  render: ReactElement;
+  /** 会話の名前。1 行に収まらなければ、末尾を切る */
+  children: string;
+};
+
+export const Link = (props: LinkProps) =>
+  useRender({
+    defaultTagName: "a",
+    render: props.render,
+    props: mergeProps<"a">({ className: styles.link }, { children: props.children }),
+  });
+
+type ActionProps = {
+  /** 会話の操作の Menu を 1 つ。押す部品は小さい IconButton にする */
+  children: ReactElement;
+};
+
+export const Action = (props: ActionProps) => <div className={styles.action}>{props.children}</div>;
+
+type EmptyProps = {
+  /** 会話が 1 つも無いことと、次にすること（「新しい会話を始めると、ここに並びます」など） */
+  children: ReactNode;
+};
+
+export const Empty = (props: EmptyProps) => <p className={styles.empty}>{props.children}</p>;
