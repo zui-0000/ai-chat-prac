@@ -1,0 +1,35 @@
+name: PR のタイトル
+
+# タイトルを直しただけでも検査し直すため edited でも動かす。ci.yaml に edited を足すと、説明を直すたびに全部の検査が回るので、ワークフローを分ける
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ルールセットの必須のチェックはジョブの名前で決まるので、名前を変えない
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          cache: true
+          run-install: |
+            - args: ['--frozen-lockfile']
+
+      - name: タイトルを commitlint に当てる
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$TITLE" | vp exec commitlint
