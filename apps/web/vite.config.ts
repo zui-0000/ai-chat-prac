@@ -48,8 +48,22 @@ export default defineConfig({
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
-      // カバレッジのファイルもキャッシュの出力に入るので、テストが飛んだときも前のものが戻る
       "test:client": {
+        command: "vp test --project client",
+        cache: {
+          input: [{ auto: true }, "!.void/v3/**"],
+          output: [{ auto: true }, "!.void/v3/**"],
+        },
+      },
+      "test:server": {
+        command: "vp test --project server",
+        cache: {
+          input: [{ auto: true }, "!.void/v3/**"],
+          output: [{ auto: true }, "!.void/v3/**"],
+        },
+      },
+      // CI だけで使う。カバレッジのファイルもキャッシュの出力に入るので、テストが飛んだときも前のものが戻る
+      "test:client:coverage": {
         command:
           'vp test --project client --coverage.enabled --coverage.include="src/client/**/*.{ts,tsx}" --coverage.reportsDirectory=coverage/client',
         cache: {
@@ -57,7 +71,7 @@ export default defineConfig({
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
-      "test:server": {
+      "test:server:coverage": {
         command:
           'vp test --project server --coverage.enabled --coverage.include="src/server/**/*.ts" --coverage.reportsDirectory=coverage/server',
         cache: {
@@ -89,10 +103,10 @@ export default defineConfig({
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],
   },
   test: {
-    // Vitest は coverage を projects ごとに持てないので、有効にするかと範囲・出し先は test:client・test:server のタスクの引数で分ける
+    // Vitest は coverage を projects ごとに持てないので、有効にするかと範囲・出し先は test:client:coverage・test:server:coverage のタスクの引数で分ける
     coverage: {
       provider: "v8",
-      // CI でカバレッジを PR に出す Action が読む形
+      // CI でレポートを作る Action が読む形
       reporter: ["json-summary", "json"],
       exclude: [
         "**/__tests__/**",
