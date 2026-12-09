@@ -67,12 +67,12 @@ jobs:
       - name: テスト（client）
         id: test-client
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: vp run test:client
+        run: vp run test:client:coverage
 
       - name: テスト（server）
         id: test-server
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: vp run test:server
+        run: vp run test:server:coverage
 
       # 全体のレポートをジョブのサマリーに出す。PR にはコメントしない
       - name: カバレッジのレポート（client）
