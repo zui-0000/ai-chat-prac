@@ -137,62 +137,82 @@ jobs:
           name: coverage
           path: coverage
 
-      - name: client と server のどちらを変えたかを見る
-        id: changes
+      - name: PR で変えたファイルを取る
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          files=$(gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename')
-          for side in client server; do
-            if grep -q "^apps/web/src/$side/" <<<"$files"; then
-              echo "$side=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "$side=false" >> "$GITHUB_OUTPUT"
-            fi
-          done
+        run: gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' > "$RUNNER_TEMP/changed-files.txt"
 
-      # 前のプッシュでは変えていた側のコメントが、古い数字のまま残らないようにする。Action はレポートの名前ごとの目印でコメントを探す
-      - name: 変えていない側の古いカバレッジのコメントを消す
-        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          CLIENT_CHANGED: ${{ steps.changes.outputs.client }}
-          SERVER_CHANGED: ${{ steps.changes.outputs.server }}
-        # 一覧を取る gh api が落ちたときに、空の一覧として成功にしないため（pipefail）
-        shell: bash
-        run: |
-          stale=()
-          [ "$CLIENT_CHANGED" = true ] || stale+=(client)
-          [ "$SERVER_CHANGED" = true ] || stale+=(server)
-          for side in "${stale[@]}"; do
-            gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
-              --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"<!-- vitest-coverage-report-marker-$side -->\"))) | .id" |
-              while read -r id; do
-                gh api -X DELETE "repos/$REPO/issues/comments/$id"
-              done
-          done
-
-      # フォークからの PR はトークンが読むだけになり、コメントを書けないので、ジョブのサマリーにだけ出す
-      - name: client のカバレッジ
-        if: ${{ steps.changes.outputs.client == 'true' }}
+      # 全体のレポートは、ジョブのサマリーに置いて PR のコメントからリンクする
+      - name: client の全体のカバレッジ
         uses: davelosert/vitest-coverage-report-action@v2.13.2
         with:
           name: client
           json-summary-path: coverage/client/coverage-summary.json
           json-final-path: coverage/client/coverage-final.json
-          file-coverage-mode: changes
-          comment-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'pr' || 'none' }}
+          file-coverage-mode: all
+          comment-on: none
 
-      - name: server のカバレッジ
-        if: ${{ steps.changes.outputs.server == 'true' }}
+      - name: server の全体のカバレッジ
         uses: davelosert/vitest-coverage-report-action@v2.13.2
         with:
           name: server
           json-summary-path: coverage/server/coverage-summary.json
           json-final-path: coverage/server/coverage-final.json
-          file-coverage-mode: changes
-          comment-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'pr' || 'none' }}
+          file-coverage-mode: all
+          comment-on: none
+
+      # フォークからの PR はトークンが読むだけになり、コメントを書けないので、ジョブのサマリーだけにする
+      - name: 変えたファイルのカバレッジを PR のコメントに出す
+        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        # 一覧を取る gh api が落ちたときに、空の一覧として成功にしないため（pipefail）
+        shell: bash
+        run: |
+          marker='<!-- unit-test-coverage -->'
+          # 変えたファイルの行を足し合わせた割合。summary のキーはランナーの絶対パスなので、末尾で合わせる
+          lines_pct() {
+            jq -r --rawfile changed "$RUNNER_TEMP/changed-files.txt" --arg side "$1" '
+              ($changed | split("\n") | map(select(startswith("apps/web/src/\($side)/")))) as $files
+              | [to_entries[] | select(.key as $k | $files | any(. as $f | $k | endswith("/" + $f))) | .value.lines]
+              | if length == 0 then empty
+                else (map(.covered) | add) as $covered | (map(.total) | add) as $total
+                  | if $total == 0 then "-" else "\(($covered * 10000 / $total | floor) / 100)%" end
+                end
+            ' "coverage/$1/coverage-summary.json"
+          }
+          client=$(lines_pct client)
+          server=$(lines_pct server)
+
+          ids=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"$marker\"))) | .id")
+          id=${ids%%$'\n'*}
+
+          # 前のプッシュで変えていたファイルを戻したときに、古い数字を残さない
+          if [ -z "$client" ] && [ -z "$server" ]; then
+            [ -z "$id" ] || gh api -X DELETE "repos/$REPO/issues/comments/$id"
+            exit 0
+          fi
+
+          {
+            echo '### Unit test Coverage'
+            echo
+            [ -z "$client" ] || echo "- Client: $client"
+            [ -z "$server" ] || echo "- Server: $server"
+            echo
+            echo "[全体のカバレッジ]($REPORT_URL)"
+            echo
+            echo "$marker"
+          } > "$RUNNER_TEMP/coverage-comment.md"
+          jq -n --rawfile body "$RUNNER_TEMP/coverage-comment.md" '{body: $body}' > "$RUNNER_TEMP/coverage-comment.json"
+
+          if [ -z "$id" ]; then
+            gh api "repos/$REPO/issues/$PR_NUMBER/comments" --input "$RUNNER_TEMP/coverage-comment.json" > /dev/null
+          else
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" --input "$RUNNER_TEMP/coverage-comment.json" > /dev/null
+          fi
