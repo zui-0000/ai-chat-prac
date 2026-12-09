@@ -15,6 +15,8 @@
     "test": "vp run web#test",
     "test:client": "vp run web#test:client",
     "test:server": "vp run web#test:server",
+    "test:client:coverage": "vp run web#test:client:coverage",
+    "test:server:coverage": "vp run web#test:server:coverage",
     "db:generate": "vp run web#db:generate",
     "prepare": "vp config"
   },
