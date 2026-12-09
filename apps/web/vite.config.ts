@@ -48,15 +48,18 @@ export default defineConfig({
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
+      // カバレッジのファイルもキャッシュの出力に入るので、テストが飛んだときも前のものが戻る
       "test:client": {
-        command: "vp test --project client",
+        command:
+          'vp test --project client --coverage.enabled --coverage.include="src/client/**/*.{ts,tsx}" --coverage.reportsDirectory=coverage/client',
         cache: {
           input: [{ auto: true }, "!.void/v3/**"],
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
       "test:server": {
-        command: "vp test --project server",
+        command:
+          'vp test --project server --coverage.enabled --coverage.include="src/server/**/*.ts" --coverage.reportsDirectory=coverage/server',
         cache: {
           input: [{ auto: true }, "!.void/v3/**"],
           output: [{ auto: true }, "!.void/v3/**"],
@@ -86,6 +89,23 @@ export default defineConfig({
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],
   },
   test: {
+    // Vitest は coverage を projects ごとに持てないので、有効にするかと範囲・出し先は test:client・test:server のタスクの引数で分ける
+    coverage: {
+      provider: "v8",
+      // CI でカバレッジを PR に出す Action が読む形
+      reporter: ["json-summary", "json"],
+      exclude: [
+        "**/__tests__/**",
+        "**/*.stories.tsx",
+        "**/*.gen.ts",
+        "src/client/__setup__/**",
+        "src/client/mocks/**",
+        // テストしないと決めているもの（入口と、Storybook のトークンのページだけで使う部品）
+        "src/client/App.tsx",
+        "src/client/main.tsx",
+        "src/client/styles/stories/blocks/**",
+      ],
+    },
     // extends: true で plugins を引き継ぐ。@schema・void/db などの解決に Void の plugin が要る
     projects: [
       {
