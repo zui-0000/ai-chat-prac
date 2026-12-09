@@ -5,7 +5,9 @@ on:
   push:
     branches: [main]
 
-permissions: {}
+# CI はリポジトリを読むだけなので、書き込みの権限を渡さない
+permissions:
+  contents: read
 
 # 同じ PR で続けてプッシュしたら、古い実行を取り消す。main は取り消さず、全部の結果を残す
 concurrency:
@@ -18,10 +20,6 @@ jobs:
     name: check
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
-    outputs:
-      coverage: ${{ steps.coverage-upload.outcome }}
     steps:
       # Action のコミットは actions.lock で固定する（gh actions-lock で更新する）。タグが付け替えられても、動くのは固定したコミット
       - uses: actions/checkout@v7.0.1
@@ -76,17 +74,28 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: vp run test:server
 
-      # カバレッジは出すだけなので、渡せなくても必須の check を落とさない（coverage ジョブが飛ぶだけ）
-      - name: カバレッジを coverage ジョブへ渡す
-        id: coverage-upload
-        if: ${{ !cancelled() && github.event_name == 'pull_request' && steps.test-client.outcome == 'success' && steps.test-server.outcome == 'success' }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v7.0.2
+      # 全体のレポートをジョブのサマリーに出す。PR にはコメントしない
+      - name: カバレッジのレポート（client）
+        if: ${{ !cancelled() && steps.test-client.outcome == 'success' }}
+        uses: davelosert/vitest-coverage-report-action@v2.13.2
         with:
-          name: coverage
-          path: apps/web/coverage/
-          if-no-files-found: error
-          retention-days: 1
+          name: client
+          json-summary-path: apps/web/coverage/client/coverage-summary.json
+          json-final-path: apps/web/coverage/client/coverage-final.json
+          vite-config-path: apps/web/vite.config.ts
+          file-coverage-mode: all
+          comment-on: none
+
+      - name: カバレッジのレポート（server）
+        if: ${{ !cancelled() && steps.test-server.outcome == 'success' }}
+        uses: davelosert/vitest-coverage-report-action@v2.13.2
+        with:
+          name: server
+          json-summary-path: apps/web/coverage/server/coverage-summary.json
+          json-final-path: apps/web/coverage/server/coverage-final.json
+          vite-config-path: apps/web/vite.config.ts
+          file-coverage-mode: all
+          comment-on: none
 
       - name: ビルド
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
@@ -123,96 +132,10 @@ jobs:
           gh extension install github/gh-actions-lock --pin v0.4.1
           gh actions-lock --verify
 
-  coverage:
-    name: coverage
-    needs: check
-    if: ${{ !cancelled() && needs.check.outputs.coverage == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      pull-requests: write
-    steps:
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: coverage
-          path: coverage
-
-      - name: PR で変えたファイルを取る
+      # ジョブのログの最後から、サマリーのカバレッジのレポートへ飛べるようにする
+      - name: カバレッジのレポートのリンク
+        if: ${{ !cancelled() && (steps.test-client.outcome == 'success' || steps.test-server.outcome == 'success') }}
         env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh api --paginate "repos/$REPO/pulls/$PR_NUMBER/files" --jq '.[].filename' > "$RUNNER_TEMP/changed-files.txt"
-
-      # 全体のレポートは、ジョブのサマリーに置いて PR のコメントからリンクする
-      - name: client の全体のカバレッジ
-        uses: davelosert/vitest-coverage-report-action@v2.13.2
-        with:
-          name: client
-          json-summary-path: coverage/client/coverage-summary.json
-          json-final-path: coverage/client/coverage-final.json
-          file-coverage-mode: all
-          comment-on: none
-
-      - name: server の全体のカバレッジ
-        uses: davelosert/vitest-coverage-report-action@v2.13.2
-        with:
-          name: server
-          json-summary-path: coverage/server/coverage-summary.json
-          json-final-path: coverage/server/coverage-final.json
-          file-coverage-mode: all
-          comment-on: none
-
-      # フォークからの PR はトークンが読むだけになり、コメントを書けないので、ジョブのサマリーだけにする
-      - name: 変えたファイルのカバレッジを PR のコメントに出す
-        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
           REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        # 一覧を取る gh api が落ちたときに、空の一覧として成功にしないため（pipefail）
-        shell: bash
         run: |
-          marker='<!-- unit-test-coverage -->'
-          # 変えたファイルの行を足し合わせた割合。summary のキーはランナーの絶対パスなので、末尾で合わせる
-          lines_pct() {
-            jq -r --rawfile changed "$RUNNER_TEMP/changed-files.txt" --arg side "$1" '
-              ($changed | split("\n") | map(select(startswith("apps/web/src/\($side)/")))) as $files
-              | [to_entries[] | select(.key as $k | $files | any(. as $f | $k | endswith("/" + $f))) | .value.lines]
-              | if length == 0 then empty
-                else (map(.covered) | add) as $covered | (map(.total) | add) as $total
-                  | if $total == 0 then "-" else "\(($covered * 10000 / $total | floor) / 100)%" end
-                end
-            ' "coverage/$1/coverage-summary.json"
-          }
-          client=$(lines_pct client)
-          server=$(lines_pct server)
-
-          ids=$(gh api --paginate "repos/$REPO/issues/$PR_NUMBER/comments" \
-            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | contains(\"$marker\"))) | .id")
-          id=${ids%%$'\n'*}
-
-          # 前のプッシュで変えていたファイルを戻したときに、古い数字を残さない
-          if [ -z "$client" ] && [ -z "$server" ]; then
-            [ -z "$id" ] || gh api -X DELETE "repos/$REPO/issues/comments/$id"
-            exit 0
-          fi
-
-          {
-            echo '### Unit test Coverage'
-            echo
-            [ -z "$client" ] || echo "- Client: $client"
-            [ -z "$server" ] || echo "- Server: $server"
-            echo
-            echo "[全体のカバレッジ]($REPORT_URL)"
-            echo
-            echo "$marker"
-          } > "$RUNNER_TEMP/coverage-comment.md"
-          jq -n --rawfile body "$RUNNER_TEMP/coverage-comment.md" '{body: $body}' > "$RUNNER_TEMP/coverage-comment.json"
-
-          if [ -z "$id" ]; then
-            gh api "repos/$REPO/issues/$PR_NUMBER/comments" --input "$RUNNER_TEMP/coverage-comment.json" > /dev/null
-          else
-            gh api -X PATCH "repos/$REPO/issues/comments/$id" --input "$RUNNER_TEMP/coverage-comment.json" > /dev/null
-          fi
+          echo "カバレッジのレポート: $REPORT_URL"
