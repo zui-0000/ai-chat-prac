@@ -110,7 +110,7 @@ jobs:
       # 既定の auto モードは、allowedTools に無い道具も安全の確かめが通れば動かすので、default にして一覧のとおりに絞る。
       # 外へ送れる道具と、Claude のトークンが環境変数に入っている /proc は、はっきり断る
       - id: claude
-        uses: anthropics/claude-code-action@v1.0.294
+        uses: anthropics/claude-code-action@v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
