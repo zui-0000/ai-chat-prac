@@ -33,7 +33,7 @@ Async React は、React Conf 2025 で Ricky Hanlon が示した書き方であ�
 
 - Async React に沿う
 - 部品の中で `useQuery` の `isPending`・`isError` を見て描き分ける
-- ルートの `loader` で全部取り、部品は `useLoaderData` だけで読む
+- ルートの定義（`createFileRoute`）の `loader` で全部取り、部品は `useLoaderData` だけで読む
 - 楽観的な更新は TanStack Query のやり方（`onMutate` でキャッシュを書き換える、`variables` で描く）で行う
 
 ## 決定 (Decision Outcome)
@@ -43,13 +43,14 @@ Async React は、React Conf 2025 で Ricky Hanlon が示した書き方であ�
 決め手は、**待ちと失敗を境界に任せ、部品は取れたデータだけを描けば済む**こと。速いときに待ちを出さないことも、境界と Transition の作りから自然に出てくる。
 
 - 取得は `useSuspenseQuery` を基本にする。ルートの `loader` でも同じ `queryOptions` で先に取り、遷移の前に取り始める
-- 待ちは Suspense の境界（ルートの `pendingComponent`、画面の中の区切りに置く `<Suspense>`）で、失敗は Error Boundary（ルートの `errorComponent`）で受ける
+- 待ちは Suspense の境界（ルートの `pendingComponent`、画面の中の区切りに置く `<Suspense>`）で、失敗は Error Boundary（ルートの `errorComponent`、画面の中の区切りに置く `ErrorBoundary`）で受ける
+- 画面の中の区切りの Error Boundary は `react-error-boundary` を使う。`onReset` に Query の境界の解除（`useQueryErrorResetBoundary` の `reset`）を渡せば、やり直しが 1 つの呼び出しで済む。TanStack Router の `CatchBoundary` は、`reset()` が境界を閉じるだけで、Query の解除を区切りごとに自分で組むことになる
 - 待ちの表示は、境界が出す。通信が速いときは何も出さず、遅いときだけ出す。前の画面を残したいとき（キーが変わるとき）は Transition で包み、入力に合わせて重い描画が走るときは `useDeferredValue` で重い描画だけを遅らせる（重い描画をタイマーのデバウンスで遅らせない。通信を減らしたいときは別に考える）。表示までの間と残す時間は、エージェント用の決まりで決める
 - 更新は、mutation を Action の中から呼ぶ。結果がほぼ決まっていてすぐ見せたいもの（送ったメッセージなど）は、`useOptimistic` で先に出す。結果をサーバーが決めるもの（AI の返答など）は先に出さない
 - 見た目の部品（`components/ui/`）のうち、押したあと待ちが出る操作を受けるものは、その操作を `action` の props で受け、Transition と待ちの印を部品の中で持つ
 - 条件で取得を止めたいときは、まず条件を親に上げ、描くかどうかで決める。それで済まないときだけ `useQuery` と `enabled` を使う
 
-仮の画面（`pages/Chat`）の `useQuery` は、メッセージの画面を作るときにこの形に合わせる。
+仮の画面（`pages/Chat`）の `useQuery` は、メッセージの画面を作るときにこの形に合わせる。`react-error-boundary` も、区切りの境界が初めて要るときに入れる。
 
 ### 結果 (Consequences)
 
@@ -83,7 +84,7 @@ TanStack Query のいちばん基本の書き方。部品が取得の状態を�
 - Bad, because 通信が速くても、読み込みの表示が一瞬出てちらつく。出さないようにするには、部品ごとに時間を測る処理が要る
 - Bad, because 親と子がそれぞれ読み込みの表示を出し、画面の中に待ちの表示がいくつも並ぶ
 
-### ルートの `loader` で全部取り、部品は `useLoaderData` だけで読む
+### ルートの定義（`createFileRoute`）の `loader` で全部取り、部品は `useLoaderData` だけで読む
 
 取得をルートに集め、部品は `loader` が返したものを読むだけにする。
 
@@ -110,4 +111,5 @@ TanStack Query の docs が案内する 2 つのやり方。`onMutate` でキャ
 - React: [useTransition](https://react.dev/reference/react/useTransition)・[useOptimistic](https://react.dev/reference/react/useOptimistic)・[useDeferredValue](https://react.dev/reference/react/useDeferredValue)・[Suspense](https://react.dev/reference/react/Suspense)
 - TanStack Query: [Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense)・[Optimistic Updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates)
 - TanStack Router: [External Data Loading](https://tanstack.com/router/latest/docs/framework/react/guide/external-data-loading)（Query と組み合わせたときの、失敗からのやり直しもここにある）
+- [react-error-boundary](https://github.com/bvaughn/react-error-boundary)（TanStack Query の docs の `useQueryErrorResetBoundary` の例も、これと組み合わせている）
 - 関係する ADR: ADR-01（API は oRPC の契約から作る）、ADR-11（部品の名前は shadcn を手本にする）
