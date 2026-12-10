@@ -40,9 +40,15 @@
   /* オレンジ。赤い線に添える */
   --color-ai-chat-secondary: var(--color-primitive-orange-400);
 
-  /* 緑。使うのは、返答が流れている途中の印だけ */
+  /* 緑。返答が流れている途中の印に使う */
   --color-ai-chat-accent: light-dark(
     var(--color-primitive-green-600),
+    var(--color-primitive-green-400)
+  );
+
+  /* 一段濃い緑。明るい配色で、メニューで選んだ項目の面の上でも 3:1 をとる */
+  --color-ai-chat-accent-strong: light-dark(
+    var(--color-primitive-green-700),
     var(--color-primitive-green-400)
   );
 
@@ -96,4 +102,7 @@
 
   /* 誤り。赤い文字の色と同じなので、色だけで伝えず、アイコンと言葉を添える */
   --color-error: var(--color-ai-chat-primary-text);
+
+  /* 済み・できたこと。アイコンにだけ使う。緑の字は小さいと読める差がとれない */
+  --color-success: var(--color-ai-chat-accent-strong);
 }
