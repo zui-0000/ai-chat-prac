@@ -71,7 +71,9 @@ export const Link = (props: LinkProps) => {
     ),
   });
   return (
+    // ツールチップは行の操作のボタンの上に出るので、乗せても開いたままにせず、ボタンを押せるようにする
     <Tooltip.Root
+      disableHoverablePopup
       onOpenChange={(isNextOpen, eventDetails) => {
         if (isNextOpen && nameRef.current !== null && !isTruncated(nameRef.current)) {
           eventDetails.cancel();
@@ -91,7 +93,7 @@ type RespondingProps = {
 
 export const Responding = (props: RespondingProps) => (
   <span className={styles.responding}>
-    <LoaderCircleIcon aria-hidden />
+    <LoaderCircleIcon />
     {props.children}
   </span>
 );
