@@ -76,7 +76,6 @@
     outline-offset: calc(var(--border-width-frame) * -1);
     background-color: var(--color-selected);
     color: var(--color-selected-foreground);
-    font-weight: var(--font-weight-500);
   }
 }
 
@@ -98,7 +97,7 @@
     outline-offset: var(--border-width-ring);
   }
 
-  /* 操作は名前の上に重ねて出すので、出ている間だけ名前の終わりを手前にする。名前の始まりは動かさない */
+  /* 操作は名前の上に重ねて出すので、出ている間だけ名前の終わりを手前にする */
   @media (hover: hover) {
     .item:has(> .action):is(:hover, :focus-within, :has([data-popup-open])) > & {
       margin-inline-end: calc(var(--size-icon-button-small) + var(--size-icon-button-small-gap));
@@ -110,9 +109,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+
+  .link[aria-current="page"] > & {
+    font-weight: var(--font-weight-500);
+  }
 }
 
-/* 開いている行は名前を太くするが、補足は太くしない */
 .meta {
   display: flex;
   gap: var(--spacing-8);
@@ -120,7 +122,6 @@
   min-inline-size: 0;
   color: var(--color-muted-foreground);
   font-size: var(--font-size-12);
-  font-weight: var(--font-weight-400);
   white-space: nowrap;
 
   & > * {

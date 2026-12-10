@@ -73,7 +73,6 @@ export const Link = (props: LinkProps) => {
   return (
     <Tooltip.Root
       onOpenChange={(isNextOpen, eventDetails) => {
-        // 名前が全部見えているときは、同じ字をくり返して出さない
         if (isNextOpen && nameRef.current !== null && !isTruncated(nameRef.current)) {
           eventDetails.cancel();
         }

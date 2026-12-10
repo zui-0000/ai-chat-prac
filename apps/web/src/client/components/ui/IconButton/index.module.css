@@ -68,7 +68,7 @@
 }
 
 /* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
-/* 面は下の面に透かして重ねる。乗せて色の付いた行の上でも、行より濃くなって見分けられる */
+/* 面は下の面に透かして重ねる。マウスを乗せて色の付いた一覧の行の上でも、行より濃くなって見分けられる */
 .iconButton[data-variant="default"] {
   background-color: transparent;
   color: var(--color-muted-foreground);
