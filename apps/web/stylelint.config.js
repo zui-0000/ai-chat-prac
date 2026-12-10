@@ -43,6 +43,8 @@ export default {
               // Base UI がトーストを払うときに、実行時に配る変数
               "--toast-swipe-movement-x": "0px",
               "--toast-swipe-movement-y": "0px",
+              // Base UI が開け閉めの区切りの高さを動かすときに、実行時に配る変数
+              "--collapsible-panel-height": "auto",
             },
           },
         ],
