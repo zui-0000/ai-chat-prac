@@ -85,21 +85,21 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 
 ### 3.4 文字サイズ・ウェイト階層
 
-| 役割                           | サイズ                             | 太さ                | 行の高さ                                 | 字間                  |
-| ------------------------------ | ---------------------------------- | ------------------- | ---------------------------------------- | --------------------- |
-| 見出し（会話の名前）           | `--font-size-16`                   | `--font-weight-700` | `--line-height-body`                     | なし                  |
-| 本文（発言）                   | `--font-size-15`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
-| 入力欄（チャット・フォーム）   | `--font-size-16`                   | `--font-weight-400` | `--line-height-170`                      | なし                  |
-| 一覧の行                       | `--font-size-14`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
-| フォームのラベル               | `--font-size-14`                   | `--font-weight-700` | `--line-height-body`                     | なし                  |
-| フォームの説明・誤り           | `--font-size-14`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
-| ボタンの文字                   | `--font-size-15`                   | `--font-weight-600` | `--line-height-body`                     | なし                  |
-| コード                         | `--font-size-13`                   | `--font-weight-400` | `--line-height-170`                      | なし                  |
-| 補足（日付の区切り・案内）     | `--font-size-12`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
-| 名前のラベル（発言の上）       | `--font-size-12`                   | `--font-weight-700` | `--line-height-body`                     | `--letter-spacing-14` |
-| アプリの名前（一覧の上）       | `--font-size-15`                   | `--font-weight-700` | `--line-height-body`                     | `--letter-spacing-2`  |
-| 大きな見出し（ページの題など） | `--font-size-18`〜`--font-size-32` | `--font-weight-700` | `--line-height-120`〜`--line-height-150` | なし                  |
-| ダイアログの見出し             | `--font-size-18`                   | `--font-weight-600` | `--line-height-150`                      | なし                  |
+| 役割                             | サイズ                             | 太さ                | 行の高さ                                 | 字間                  |
+| -------------------------------- | ---------------------------------- | ------------------- | ---------------------------------------- | --------------------- |
+| 見出し（会話の名前）             | `--font-size-16`                   | `--font-weight-700` | `--line-height-body`                     | なし                  |
+| 本文（発言）                     | `--font-size-15`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
+| 入力欄（チャット・フォーム）     | `--font-size-16`                   | `--font-weight-400` | `--line-height-170`                      | なし                  |
+| 一覧の行                         | `--font-size-14`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
+| フォームのラベル                 | `--font-size-14`                   | `--font-weight-700` | `--line-height-body`                     | なし                  |
+| フォームの説明・誤り             | `--font-size-14`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
+| ボタンの文字                     | `--font-size-15`                   | `--font-weight-600` | `--line-height-body`                     | なし                  |
+| コード                           | `--font-size-13`                   | `--font-weight-400` | `--line-height-170`                      | なし                  |
+| 補足（日付の区切り・時刻・案内） | `--font-size-12`                   | `--font-weight-400` | `--line-height-body`                     | なし                  |
+| 名前のラベル（発言の上）         | `--font-size-12`                   | `--font-weight-700` | `--line-height-body`                     | `--letter-spacing-14` |
+| アプリの名前（一覧の上）         | `--font-size-15`                   | `--font-weight-700` | `--line-height-body`                     | `--letter-spacing-2`  |
+| 大きな見出し（ページの題など）   | `--font-size-18`〜`--font-size-32` | `--font-weight-700` | `--line-height-120`〜`--line-height-150` | なし                  |
+| ダイアログの見出し               | `--font-size-18`                   | `--font-weight-600` | `--line-height-150`                      | なし                  |
 
 - 強調は、太さ（`--font-weight-700`）で付ける。選ばれている行だけは `--font-weight-500` にする。ダイアログの見出し・返答の中の見出し・ボタンの文字は、暗い面の上でにじんで太く見えるので `--font-weight-600` にする
 - `--font-size-12` は、補足とラベルにだけ使う。読ませる文には使わない
