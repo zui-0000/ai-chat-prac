@@ -30,7 +30,7 @@ import * as ChatListStories from "./index.stories";
 
 <Canvas of={ChatListStories.RouterLink} />
 
-- 名前は 1 行に収め、収まらなければ末尾を切る。切っても、読み上げでは名前を全部読む
+- 名前は 1 行に収め、収まらなければ末尾で切る。三点（…）は付けず、入るだけの字を見せる。切っても、読み上げでは名前を全部読む
 
 <Canvas of={ChatListStories.LongName} />
 
@@ -52,6 +52,7 @@ import * as ChatListStories from "./index.stories";
 ## 置き方
 
 - 高さは、置く側の親が決める。一覧は親の高さいっぱいに広がり、はみ出した分を中でスクロールする
+- 左右の余白は、この部品が持つ。置く側は左右をあけない。スクロールバーを左の帯の右端に出すため
 - 「新しい会話」のボタンやアプリの名前は、一覧の外（上）に置く。スクロールで隠れないようにするため
 
 <Canvas of={ChatListStories.Many} />
