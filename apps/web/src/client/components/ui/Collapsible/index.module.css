@@ -1,0 +1,87 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+/* 会話の一覧と並べるので、行の字の大きさと、帯のふちからの位置（ChatList の行と同じ）にそろえ、字の始まりを会話の名前と合わせる */
+.trigger {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  min-block-size: var(--size-touch-target);
+  margin: 0 var(--spacing-8);
+  padding-inline: var(--spacing-12);
+  border: 0;
+  border-radius: var(--border-radius-8);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  line-height: var(--line-height-body);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+
+  /* タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  &:focus-visible {
+    outline: var(--border-width-ring) solid var(--color-ring);
+    outline-offset: var(--border-width-ring);
+  }
+
+  /* 押したことを、色に加えて少し縮めて返す。動きを減らす設定では、色だけにする */
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 150ms ease-out,
+      scale 150ms ease-out;
+
+    &:active {
+      scale: 0.97;
+    }
+  }
+}
+
+.label {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--size-icon);
+  block-size: var(--size-icon);
+
+  .trigger[data-panel-open] > & {
+    rotate: 90deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: rotate 150ms ease-out;
+  }
+}
+
+/* 高さを動かす間に中身がはみ出さないよう切る */
+.panel {
+  overflow: hidden;
+
+  @media (prefers-reduced-motion: no-preference) {
+    block-size: var(--collapsible-panel-height);
+    transition: block-size 150ms ease-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      block-size: 0;
+    }
+  }
+}

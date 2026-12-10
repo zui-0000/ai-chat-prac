@@ -1,0 +1,30 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+
+import * as CollapsibleStories from "./index.stories";
+
+<Meta of={CollapsibleStories} name="Guide" />
+
+# Collapsible
+
+見出しを押すと、中身を開け閉めする区切り。ふだん見なくてよいものをしまって、画面を短く保つ。
+
+<Canvas of={CollapsibleStories.Open} />
+
+## 使い方
+
+- `import * as Collapsible` で読み、`Collapsible.Root` の中に `Collapsible.Trigger` と `Collapsible.Panel` を置く
+- `Collapsible.Trigger` には、見出しの字だけを渡す。開いているかを示す矢印は、部品が付ける
+- 開け閉めを覚えておくのは、使う側の役目。ほかの画面に移っても開いたままにしたいときは、開いているかを使う側で持ち、`open` と `onOpenChange` で渡す。覚えなくてよいときは、`defaultOpen` で初めの状態だけを決める
+- 閉じているあいだは、中身を描かない。中で取得するデータは、開いてから取られる
+
+## いつ使うか
+
+- 詳しい設定や、ふだん見ないもの（対応済みの会話など）をしまうときに使う
+- 必須の項目や、見落とすと困ることは、閉じた中に入れない。閉じていると、あることに気づけない
+- 中が空なら、区切りごと出さない。開いても何も無い区切りは、押すだけ無駄になる
+- いくつも並べて、1 つを開くとほかを閉じるもの（Accordion）は、この部品で作らない。要るようになったら、Base UI の Accordion を包んで別の部品にする
+
+## 中身を置くとき
+
+- 開け閉めで高さを動かすあいだ、はみ出した中身を切る。中の部品のフォーカスの輪は、内側に出すか、輪の幅だけ内側をあけておく（ChatList は、内側をあけてある）
+- 中が長くなるものは、`Collapsible.Panel` の中で高さを決め、中の部品の中でスクロールさせる。決めないと、開いたときに区切りが画面の下まで伸びる
