@@ -37,7 +37,6 @@ const withSidebar: Decorator = (Story) => (
       inlineSize: "var(--size-sidebar)",
       blockSize: "32rem",
       paddingBlock: "var(--spacing-8)",
-      borderInlineEnd: "var(--border-width-frame) solid var(--color-frame)",
       backgroundColor: "var(--color-card)",
       color: "var(--color-card-foreground)",
     }}
