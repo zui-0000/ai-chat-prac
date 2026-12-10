@@ -144,8 +144,11 @@ export const LongName: Story = {
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
       <ChatList.Group label="今日">
-        <ChatItemWithoutRouter name="とても長い会話の名前は、1 行に収まらないので、そのまま末尾で切る" />
-        <ChatItemWithoutRouter name="開いている会話も、長い名前は同じように末尾で切る" isCurrent />
+        <ChatItemWithoutRouter name="とても長い会話の名前は、1 行に収まらないので、末尾を薄くして切る" />
+        <ChatItemWithoutRouter
+          name="開いている会話も、長い名前は同じように末尾を薄くして切る"
+          isCurrent
+        />
         <ChatItemWithoutRouter name="短い名前" />
       </ChatList.Group>
     </ChatList.Root>

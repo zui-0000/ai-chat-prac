@@ -107,11 +107,9 @@
   min-block-size: var(--size-touch-target);
   align-content: center;
   padding-inline: var(--spacing-12);
-  overflow: hidden;
   border-radius: var(--border-radius-8);
   color: inherit;
   text-decoration: none;
-  white-space: nowrap;
 
   &:focus-visible {
     outline: var(--border-width-ring) solid var(--color-ring);
@@ -124,6 +122,14 @@
       margin-inline-end: calc(var(--size-icon-button-small) + var(--size-icon-button-small-gap));
     }
   }
+}
+
+/* リンクの輪を切らないよう、薄くして切るのはリンクでなく名前の字にする。マスクは塗りの濃さだけを見るので、色は何でもよい */
+.name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  mask-image: linear-gradient(to right, currentColor calc(100% - var(--spacing-24)), transparent);
 }
 
 .action {

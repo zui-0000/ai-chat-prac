@@ -30,7 +30,8 @@ import * as ChatListStories from "./index.stories";
 
 <Canvas of={ChatListStories.RouterLink} />
 
-- 名前は 1 行に収め、収まらなければ末尾で切る。三点（…）は付けず、入るだけの字を見せる。切っても、読み上げでは名前を全部読む
+- 名前は 1 行に収め、収まらなければ末尾を薄くして切る。三点（…）は付けず、入るだけの字を見せる
+- 切れた名前は、マウスを乗せたときとキーボードで選んだときに、ツールチップで全部を出す。切れていない名前には出さない。読み上げでは、切れていても名前を全部読む
 
 <Canvas of={ChatListStories.LongName} />
 
