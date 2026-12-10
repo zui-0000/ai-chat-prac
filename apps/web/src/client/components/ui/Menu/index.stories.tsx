@@ -7,6 +7,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import {
+  CircleCheckIcon,
   EllipsisIcon,
   InfoIcon,
   PencilIcon,
@@ -98,6 +99,37 @@ export const Destructive: Story = {
         <Menu.Item>
           <PinIcon />
           ピン留めする
+        </Menu.Item>
+        <Menu.Separator />
+        <Menu.Item variant="destructive">
+          <Trash2Icon />
+          消す
+        </Menu.Item>
+      </Menu.Popup>
+    </Menu.Root>
+  ),
+};
+
+export const Success: Story = {
+  args: { defaultOpen: true },
+  decorators: [withMenuSpace],
+  render: (args) => (
+    <Menu.Root {...args}>
+      <Menu.Trigger
+        render={
+          <IconButton aria-label="会話の操作">
+            <EllipsisIcon />
+          </IconButton>
+        }
+      />
+      <Menu.Popup>
+        <Menu.Item variant="success">
+          <CircleCheckIcon />
+          対応済みにする
+        </Menu.Item>
+        <Menu.Item>
+          <PencilIcon />
+          名前を変える
         </Menu.Item>
         <Menu.Separator />
         <Menu.Item variant="destructive">

@@ -104,6 +104,10 @@
   color: color-mix(in srgb, var(--color-ai-chat-primary-text) 70%, var(--color-popover-foreground));
 }
 
+.item[data-variant="success"] svg {
+  color: var(--color-success);
+}
+
 /* 面の色で引くと、低い画面で縮んで消え、強制配色のモードでも面に溶けるので、線で引く。
    面の色によらず見えるよう、字の色を薄める */
 .separator {

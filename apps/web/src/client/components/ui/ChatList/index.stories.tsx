@@ -95,7 +95,7 @@ const ChatAction = ({ chatName, isOpen = false }: { chatName: string; isOpen?: b
         }
       />
       <Menu.Popup>
-        <Menu.Item>
+        <Menu.Item variant="success">
           <CircleCheckIcon />
           対応済みにする
         </Menu.Item>

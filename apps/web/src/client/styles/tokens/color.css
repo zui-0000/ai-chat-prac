@@ -96,4 +96,8 @@
 
   /* 誤り。赤い文字の色と同じなので、色だけで伝えず、アイコンと言葉を添える */
   --color-error: var(--color-ai-chat-primary-text);
+
+  /* 済み・できたこと。アイコンにだけ使う。緑の字は小さいと読める差がとれない。
+   明るい配色では、メニューで選んだ項目の面の上でも 3:1 をとれるよう、返答の印の緑より一段濃くする */
+  --color-success: light-dark(var(--color-primitive-green-700), var(--color-primitive-green-400));
 }
