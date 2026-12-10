@@ -61,6 +61,7 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   align-items: center;
   border-radius: var(--border-radius-8);
@@ -116,6 +117,13 @@
     outline: var(--border-width-ring) solid var(--color-ring);
     outline-offset: var(--border-width-ring);
   }
+
+  /* 操作は名前の上に重ねて出すので、出ている間だけ名前の終わりを手前にする。名前の始まりは動かさない */
+  @media (hover: hover) {
+    .item:has(> .action):is(:hover, :focus-within, :has([data-popup-open])) > & {
+      margin-inline-end: calc(var(--size-icon-button-small) + var(--size-icon-button-small-gap));
+    }
+  }
 }
 
 .action {
@@ -124,8 +132,13 @@
   padding-inline: calc(var(--size-icon-button-small-gap) / 2);
   transition: opacity 150ms ease-out;
 
-  /* マウスの無い端末では乗せられないので、隠すのはマウスのときだけにする */
+  /* マウスの無い端末では乗せられないので、隠すのはマウスのときだけにする。
+     隠している間は場所を取らず、名前を行の端まで見せる */
   @media (hover: hover) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    align-items: center;
     opacity: 0;
 
     .item:hover &,
