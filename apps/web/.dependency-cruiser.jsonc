@@ -199,10 +199,10 @@
     },
     {
       "name": "no-test-runner-in-app",
-      "comment": "アプリのコードから vite-plus/test を読んでいます。テストの道具は __tests__ と __setup__ の中だけで使ってください",
+      "comment": "アプリのコードから vite-plus/test・vitest を読んでいます。テストの道具は __tests__ と __setup__ の中だけで使ってください",
       "severity": "error",
       "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/client/__setup__/)" },
-      "to": { "path": "^vite-plus/test" }
+      "to": { "path": "(^vite-plus/test|/node_modules/(vitest|@vitest/[^/]+)/)" }
     },
     {
       "name": "no-test-support-in-app",
