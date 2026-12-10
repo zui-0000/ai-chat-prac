@@ -12,6 +12,7 @@ type HandledRequest = Parameters<InstanceType<typeof RPCHandler>["handle"]>[0];
 export const orpcHandler = (target: OrpcRouter) => {
   const handler = new RPCHandler(target);
   return http.all("*/rpc/*", async ({ request }) => {
+    // oxlint-disable-next-line typescript/consistent-type-assertions -- HandledRequest のとおり、型だけが食い違う
     const { matched, response } = await handler.handle(request as unknown as HandledRequest, {
       prefix: "/rpc",
     });
