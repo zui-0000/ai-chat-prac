@@ -31,6 +31,7 @@
 | `--color-ai-chat-primary-text`                                            | 赤い文字（名前のラベル・リンク）                                                                                 |
 | `--color-ai-chat-secondary`                                               | オレンジ。赤い線に添える                                                                                         |
 | `--color-ai-chat-accent`                                                  | 緑。返答が流れている途中の印                                                                                     |
+| `--color-ai-chat-accent-strong`                                           | 一段濃い緑。明るい配色で、色の付いた面の上でも 3:1 をとる。済み・できたことのアイコンに使う                      |
 
 - 赤い文字には `--color-ai-chat-primary-text` を使う。`--color-ai-chat-primary` と `--color-frame` を文字の色にしない（暗い面の上で読めない）
 - 役割の色があるものは、役割の色のほうを使う（線は `--color-frame`）
