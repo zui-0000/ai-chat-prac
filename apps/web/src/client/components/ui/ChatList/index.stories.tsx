@@ -29,7 +29,7 @@ const withSidebar: Decorator = (Story) => (
     style={{
       inlineSize: "var(--size-sidebar)",
       blockSize: "32rem",
-      padding: "var(--spacing-8)",
+      paddingBlock: "var(--spacing-8)",
       borderInlineEnd: "var(--border-width-frame) solid var(--color-frame)",
       backgroundColor: "var(--color-card)",
       color: "var(--color-card-foreground)",
@@ -144,11 +144,8 @@ export const LongName: Story = {
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
       <ChatList.Group label="今日">
-        <ChatItemWithoutRouter name="とても長い会話の名前は、1 行に収まらないので、末尾を切って三点で見せる" />
-        <ChatItemWithoutRouter
-          name="開いている会話も、長い名前は同じように末尾を切って三点で見せる"
-          isCurrent
-        />
+        <ChatItemWithoutRouter name="とても長い会話の名前は、1 行に収まらないので、そのまま末尾で切る" />
+        <ChatItemWithoutRouter name="開いている会話も、長い名前は同じように末尾で切る" isCurrent />
         <ChatItemWithoutRouter name="短い名前" />
       </ChatList.Group>
     </ChatList.Root>
