@@ -68,18 +68,19 @@
 }
 
 /* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
+/* 面は下の面に透かして重ねる。マウスを乗せて色の付いた一覧の行の上でも、行より濃くなって見分けられる */
 .iconButton[data-variant="default"] {
   background-color: transparent;
   color: var(--color-muted-foreground);
 
   &:active:not([data-disabled], [aria-pressed="true"]) {
-    background-color: var(--color-muted);
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
     color: var(--color-foreground);
   }
 
   @media (hover: hover) {
     &:hover:not([data-disabled], [aria-pressed="true"]) {
-      background-color: var(--color-muted);
+      background-color: color-mix(in srgb, currentColor 10%, transparent);
       color: var(--color-foreground);
     }
   }
