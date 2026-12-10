@@ -137,6 +137,21 @@
   }
 }
 
+/* 緑は、返答が流れている途中の印にだけ使う。字は緑だと小さい字で読める差がとれないので、アイコンだけを染める */
+.responding svg {
+  color: var(--color-ai-chat-accent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
 .action {
   display: flex;
   flex: none;

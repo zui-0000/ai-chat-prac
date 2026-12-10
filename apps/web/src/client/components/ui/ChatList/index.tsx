@@ -1,6 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useRender } from "@base-ui/react/use-render";
+import { LoaderCircleIcon } from "lucide-react";
 import { useRef, type ReactElement, type ReactNode } from "react";
 
 import * as Tooltip from "#/client/components/ui/Tooltip/index.tsx";
@@ -46,7 +47,7 @@ type LinkProps = {
   render: ReactElement;
   /** 会話の名前。1 行に収まらなければ末尾を切り、乗せたときに全部をツールチップで出す */
   children: string;
-  /** 名前の下の段に小さく出す補足。左に最後に話した時刻（「12分前」など）、要るなら右に状態（返答中・発言の数など）の 2 つまでを、要素に分けて渡す。読み上げでは名前に続けて読むので、アイコンだけにせず字を添える */
+  /** 名前の下の段に小さく出す補足。左に最後に話した時刻（「12分前」など）、要るなら右に状態（返答中なら `ChatList.Responding`、ほかは発言の数など）の 2 つまでを、要素に分けて渡す。読み上げでは名前に続けて読むので、アイコンだけにせず字を添える */
   meta?: ReactNode;
 };
 
@@ -83,6 +84,18 @@ export const Link = (props: LinkProps) => {
     </Tooltip.Root>
   );
 };
+
+type RespondingProps = {
+  /** 返答を作っている途中であることを伝える字（「返答中」など） */
+  children: string;
+};
+
+export const Responding = (props: RespondingProps) => (
+  <span className={styles.responding}>
+    <LoaderCircleIcon aria-hidden />
+    {props.children}
+  </span>
+);
 
 type ActionProps = {
   /** 会話の操作の Menu を 1 つ。押す部品は小さい IconButton にする */

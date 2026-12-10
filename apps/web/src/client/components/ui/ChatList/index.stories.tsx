@@ -7,9 +7,9 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import {
+  CircleCheckIcon,
   ClockIcon,
   EllipsisIcon,
-  LoaderCircleIcon,
   MessageSquareIcon,
   PencilIcon,
   Trash2Icon,
@@ -74,10 +74,7 @@ const ChatMeta = ({ chat }: { chat: Chat }) => (
       {chat.time}
     </span>
     {chat.isResponding === true ? (
-      <span>
-        <LoaderCircleIcon />
-        返答中
-      </span>
+      <ChatList.Responding>返答中</ChatList.Responding>
     ) : (
       <span>
         <MessageSquareIcon />
@@ -98,6 +95,10 @@ const ChatAction = ({ chatName, isOpen = false }: { chatName: string; isOpen?: b
         }
       />
       <Menu.Popup>
+        <Menu.Item>
+          <CircleCheckIcon />
+          対応済みにする
+        </Menu.Item>
         <Menu.Item>
           <PencilIcon />
           名前を変える
