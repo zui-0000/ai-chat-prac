@@ -48,6 +48,17 @@ jobs:
             vite-task-${{ runner.os }}-${{ runner.arch }}-
 
       # どれかが落ちても残りを回し、1 回の実行で全部の結果を見られるようにする
+      # vp add は lockfile の optional な peer を vp install と違う形で書き、--frozen-lockfile は中身が同じなら通すので、書き方のずれはここで止める。
+      # frozen でない install は解き直して、あとから deprecated になった版に deprecated の行を足すので、その行は比べない
+      - name: lockfile の書き方
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          vp install --lockfile-only --no-frozen-lockfile
+          if ! git diff --exit-code --stat -I '^[[:space:]]*deprecated: ' -- pnpm-lock.yaml; then
+            echo "::error file=pnpm-lock.yaml::pnpm-lock.yaml が vp install の書き方になっていない。ルートで vp install を回し、書き直された pnpm-lock.yaml をコミットする"
+            exit 1
+          fi
+
       - name: フォーマット・lint・型
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: vp check --continue-on-error
