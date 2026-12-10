@@ -1,7 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useRender } from "@base-ui/react/use-render";
-import { useId, useRef, type ReactElement, type ReactNode } from "react";
+import { useRef, type ReactElement, type ReactNode } from "react";
 
 import * as Tooltip from "#/client/components/ui/Tooltip/index.tsx";
 
@@ -12,7 +12,7 @@ import styles from "./index.module.css";
 type RootProps = {
   /** 一覧の名前（「会話」など）。読み上げで、どのナビゲーションかを伝える */
   "aria-label": string;
-  /** `ChatList.Group` を、上に出したい順に並べて渡す */
+  /** `ChatList.Item` を、上に出したい順に並べて渡す */
   children: ReactNode;
 };
 
@@ -22,7 +22,7 @@ export const Root = (props: RootProps) => (
       <ScrollArea.Root className={styles.scrollArea}>
         <ScrollArea.Viewport className={styles.viewport}>
           <ScrollArea.Content className={styles.content}>
-            <div className={styles.groups}>{props.children}</div>
+            <ul className={styles.list}>{props.children}</ul>
           </ScrollArea.Content>
         </ScrollArea.Viewport>
         <ScrollArea.Scrollbar className={styles.scrollbar}>
@@ -32,25 +32,6 @@ export const Root = (props: RootProps) => (
     </Tooltip.Provider>
   </nav>
 );
-
-type GroupProps = {
-  /** まとまりの見出し（「今日」「昨日」など）。読み上げでも、まとまりの名前になる */
-  label: string;
-  /** `ChatList.Item` を、上に出したい順に並べて渡す */
-  children: ReactNode;
-};
-
-export const Group = (props: GroupProps) => {
-  const labelId = useId();
-  return (
-    <div className={styles.group} role="group" aria-labelledby={labelId}>
-      <div className={styles.groupLabel} id={labelId}>
-        {props.label}
-      </div>
-      <ul className={styles.list}>{props.children}</ul>
-    </div>
-  );
-};
 
 type ItemProps = {
   /** `ChatList.Link` を 1 つと、要るなら `ChatList.Action` を 1 つ */
@@ -63,8 +44,10 @@ export const Item = (props: ItemProps) => <li className={styles.item}>{props.chi
 type LinkProps = {
   /** TanStack Router の `Link` を 1 つ（`<Link to="/chats/$chatId" params={{ chatId }} />`）。開いている会話には、`Link` が `aria-current="page"` を付ける */
   render: ReactElement;
-  /** 会話の名前。1 行に収まらなければ、末尾を薄くして切り、乗せたときに全部をツールチップで出す */
+  /** 会話の名前。1 行に収まらなければ末尾を切り、乗せたときに全部をツールチップで出す */
   children: string;
+  /** 名前の下の段に小さく出す補足。左に最後に話した時刻（「12分前」など）、要るなら右に状態（返答中・発言の数など）の 2 つまでを、要素に分けて渡す。読み上げでは名前に続けて読むので、アイコンだけにせず字を添える */
+  meta?: ReactNode;
 };
 
 export const Link = (props: LinkProps) => {
@@ -76,9 +59,12 @@ export const Link = (props: LinkProps) => {
       { className: styles.link },
       {
         children: (
-          <span ref={nameRef} className={styles.name}>
-            {props.children}
-          </span>
+          <>
+            <span ref={nameRef} className={styles.name}>
+              {props.children}
+            </span>
+            {props.meta !== undefined && <span className={styles.meta}>{props.meta}</span>}
+          </>
         ),
       },
     ),

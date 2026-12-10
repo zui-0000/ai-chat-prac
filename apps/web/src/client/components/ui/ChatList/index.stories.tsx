@@ -6,7 +6,14 @@ import {
   Link,
   RouterProvider,
 } from "@tanstack/react-router";
-import { EllipsisIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import {
+  ClockIcon,
+  EllipsisIcon,
+  LoaderCircleIcon,
+  MessageSquareIcon,
+  PencilIcon,
+  Trash2Icon,
+} from "lucide-react";
 
 import { IconButton } from "../IconButton";
 import * as Menu from "../Menu";
@@ -39,27 +46,46 @@ const withSidebar: Decorator = (Story) => (
   </div>
 );
 
-const CHAT_GROUPS = [
-  { label: "今日", names: ["週末の旅行の計画", "TypeScript の型の質問"] },
-  { label: "昨日", names: ["1 週間の献立を考える"] },
-  { label: "7 日以内", names: ["英語のメールを直す", "Kotlin と Spring Boot の始め方"] },
+type Chat = {
+  name: string;
+  time: string;
+  messageCount: number;
+  isResponding?: boolean;
+};
+
+const CHATS: Chat[] = [
+  { name: "週末の旅行の計画", time: "12分前", messageCount: 4, isResponding: true },
+  { name: "TypeScript の型の質問", time: "1時間前", messageCount: 8 },
+  { name: "1 週間の献立を考える", time: "昨日", messageCount: 3 },
+  { name: "英語のメールを直す", time: "3日前", messageCount: 5 },
+  { name: "Kotlin と Spring Boot の始め方", time: "5日前", messageCount: 15 },
 ];
 
-const CHAT_NAMES = CHAT_GROUPS.flatMap((group) => group.names);
-
-const MANY_CHAT_GROUPS = [
-  { label: "今日", length: 3 },
-  { label: "昨日", length: 5 },
-  { label: "7 日以内", length: 12 },
-  { label: "30 日以内", length: 20 },
-].map((group, groupIndex) => ({
-  label: group.label,
-  names: Array.from(
-    { length: group.length },
-    (_, index) =>
-      `${CHAT_NAMES[(groupIndex + index) % CHAT_NAMES.length]}（${group.label}・${index + 1}）`,
-  ),
+const MANY_CHATS: Chat[] = Array.from({ length: 40 }, (_, index) => ({
+  name: `${CHATS[index % CHATS.length].name}（${index + 1}）`,
+  time: index === 0 ? "12分前" : `${index}日前`,
+  messageCount: (index % 9) + 1,
 }));
+
+const ChatMeta = ({ chat }: { chat: Chat }) => (
+  <>
+    <span>
+      <ClockIcon />
+      {chat.time}
+    </span>
+    {chat.isResponding === true ? (
+      <span>
+        <LoaderCircleIcon />
+        返答中
+      </span>
+    ) : (
+      <span>
+        <MessageSquareIcon />
+        {chat.messageCount} 件
+      </span>
+    )}
+  </>
+);
 
 const ChatAction = ({ chatName, isOpen = false }: { chatName: string; isOpen?: boolean }) => (
   <ChatList.Action>
@@ -87,17 +113,20 @@ const ChatAction = ({ chatName, isOpen = false }: { chatName: string; isOpen?: b
 );
 
 const ChatItemWithoutRouter = ({
-  name,
+  chat,
   isCurrent = false,
 }: {
-  name: string;
+  chat: Chat;
   isCurrent?: boolean;
 }) => (
   <ChatList.Item>
-    <ChatList.Link render={<a href="#chat" aria-current={isCurrent ? "page" : undefined} />}>
-      {name}
+    <ChatList.Link
+      render={<a href="#chat" aria-current={isCurrent ? "page" : undefined} />}
+      meta={<ChatMeta chat={chat} />}
+    >
+      {chat.name}
     </ChatList.Link>
-    <ChatAction chatName={name} />
+    <ChatAction chatName={chat.name} />
   </ChatList.Item>
 );
 
@@ -105,16 +134,8 @@ export const Default: Story = {
   decorators: [withSidebar],
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
-      {CHAT_GROUPS.map((group, groupIndex) => (
-        <ChatList.Group key={group.label} label={group.label}>
-          {group.names.map((name, index) => (
-            <ChatItemWithoutRouter
-              key={name}
-              name={name}
-              isCurrent={groupIndex === 0 && index === 1}
-            />
-          ))}
-        </ChatList.Group>
+      {CHATS.map((chat, index) => (
+        <ChatItemWithoutRouter key={chat.name} chat={chat} isCurrent={index === 1} />
       ))}
     </ChatList.Root>
   ),
@@ -124,16 +145,8 @@ export const Many: Story = {
   decorators: [withSidebar],
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
-      {MANY_CHAT_GROUPS.map((group, groupIndex) => (
-        <ChatList.Group key={group.label} label={group.label}>
-          {group.names.map((name, index) => (
-            <ChatItemWithoutRouter
-              key={name}
-              name={name}
-              isCurrent={groupIndex === 0 && index === 0}
-            />
-          ))}
-        </ChatList.Group>
+      {MANY_CHATS.map((chat, index) => (
+        <ChatItemWithoutRouter key={chat.name} chat={chat} isCurrent={index === 0} />
       ))}
     </ChatList.Root>
   ),
@@ -143,14 +156,22 @@ export const LongName: Story = {
   decorators: [withSidebar],
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
-      <ChatList.Group label="今日">
-        <ChatItemWithoutRouter name="とても長い会話の名前は、1 行に収まらないので、末尾を薄くして切る" />
-        <ChatItemWithoutRouter
-          name="開いている会話も、長い名前は同じように末尾を薄くして切る"
-          isCurrent
-        />
-        <ChatItemWithoutRouter name="短い名前" />
-      </ChatList.Group>
+      <ChatItemWithoutRouter
+        chat={{
+          name: "とても長い会話の名前は、1 行に収まらないので末尾を切る",
+          time: "12分前",
+          messageCount: 2,
+        }}
+      />
+      <ChatItemWithoutRouter
+        chat={{
+          name: "開いている会話も、長い名前は同じように末尾を切る",
+          time: "1時間前",
+          messageCount: 6,
+        }}
+        isCurrent
+      />
+      <ChatItemWithoutRouter chat={{ name: "短い名前", time: "昨日", messageCount: 1 }} />
     </ChatList.Root>
   ),
 };
@@ -159,15 +180,13 @@ export const ActionOpen: Story = {
   decorators: [withSidebar],
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
-      {MANY_CHAT_GROUPS.map((group, groupIndex) => (
-        <ChatList.Group key={group.label} label={group.label}>
-          {group.names.map((name, index) => (
-            <ChatList.Item key={name}>
-              <ChatList.Link render={<a href="#chat" />}>{name}</ChatList.Link>
-              <ChatAction chatName={name} isOpen={groupIndex === 1 && index === 0} />
-            </ChatList.Item>
-          ))}
-        </ChatList.Group>
+      {MANY_CHATS.map((chat, index) => (
+        <ChatList.Item key={chat.name}>
+          <ChatList.Link render={<a href="#chat" />} meta={<ChatMeta chat={chat} />}>
+            {chat.name}
+          </ChatList.Link>
+          <ChatAction chatName={chat.name} isOpen={index === 2} />
+        </ChatList.Item>
       ))}
     </ChatList.Root>
   ),
@@ -193,16 +212,18 @@ export const RouterLink: Story = {
   decorators: [withSidebar, withRouter],
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
-      <ChatList.Group label="今日">
-        <ChatList.Item>
-          <ChatList.Link render={<Link to="/" />}>今の URL の会話</ChatList.Link>
-          <ChatAction chatName="今の URL の会話" />
-        </ChatList.Item>
-        <ChatList.Item>
-          <ChatList.Link render={<Link to="/about" />}>ほかの URL の会話</ChatList.Link>
-          <ChatAction chatName="ほかの URL の会話" />
-        </ChatList.Item>
-      </ChatList.Group>
+      <ChatList.Item>
+        <ChatList.Link render={<Link to="/" />} meta={<ChatMeta chat={CHATS[1]} />}>
+          今の URL の会話
+        </ChatList.Link>
+        <ChatAction chatName="今の URL の会話" />
+      </ChatList.Item>
+      <ChatList.Item>
+        <ChatList.Link render={<Link to="/about" />} meta={<ChatMeta chat={CHATS[2]} />}>
+          ほかの URL の会話
+        </ChatList.Link>
+        <ChatAction chatName="ほかの URL の会話" />
+      </ChatList.Item>
     </ChatList.Root>
   ),
 };

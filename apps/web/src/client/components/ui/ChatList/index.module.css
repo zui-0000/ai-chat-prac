@@ -24,40 +24,19 @@
 
 /* スクロール領域は外に出た輪を切るので、上下は輪の幅と離す幅のぶんをあける。
    左右の余白は、スクロールバーを帯の右端に出すため、置く側でなくここで持つ */
-.groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-16);
-  padding-block: calc(var(--border-width-ring) * 2);
-  padding-inline: var(--spacing-8);
-}
-
-/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
-.scrollArea[data-has-overflow-y] .groups {
-  padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
-}
-
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-4);
-}
-
-.groupLabel {
-  padding-inline: var(--spacing-12);
-  color: var(--color-muted-foreground);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-400);
-  line-height: var(--line-height-body);
-}
-
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4);
   margin: 0;
-  padding: 0;
+  padding-block: calc(var(--border-width-ring) * 2);
+  padding-inline: var(--spacing-8);
   list-style: none;
+}
+
+/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
+.scrollArea[data-has-overflow-y] .list {
+  padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
 }
 
 .item {
@@ -102,10 +81,13 @@
 }
 
 .link {
+  display: grid;
   flex: 1;
+  gap: var(--spacing-2);
   min-inline-size: 0;
   min-block-size: var(--size-touch-target);
   align-content: center;
+  padding-block: var(--spacing-8);
   padding-inline: var(--spacing-12);
   border-radius: var(--border-radius-8);
   color: inherit;
@@ -124,12 +106,35 @@
   }
 }
 
-/* リンクの輪を切らないよう、薄くして切るのはリンクでなく名前の字にする。マスクは塗りの濃さだけを見るので、色は何でもよい */
 .name {
-  display: block;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
-  mask-image: linear-gradient(to right, currentColor calc(100% - var(--spacing-24)), transparent);
+}
+
+/* 開いている行は名前を太くするが、補足は太くしない */
+.meta {
+  display: flex;
+  gap: var(--spacing-8);
+  justify-content: space-between;
+  min-inline-size: 0;
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-12);
+  font-weight: var(--font-weight-400);
+  white-space: nowrap;
+
+  & > * {
+    display: inline-flex;
+    gap: var(--spacing-4);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  & svg {
+    flex: none;
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
+  }
 }
 
 .action {
