@@ -57,7 +57,7 @@ const CHATS: Chat[] = [
   { name: "TypeScript の型の質問", time: "1時間前", messageCount: 8 },
   { name: "1 週間の献立を考える", time: "昨日", messageCount: 3 },
   { name: "英語のメールを直す", time: "3日前", messageCount: 5 },
-  { name: "Kotlin と Spring Boot の始め方", time: "5日前", messageCount: 15 },
+  { name: "Solid 2.0 のリアクティビティを調べる", time: "5日前", messageCount: 15 },
 ];
 
 const MANY_CHATS: Chat[] = Array.from({ length: 40 }, (_, index) => ({
