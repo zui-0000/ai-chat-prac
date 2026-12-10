@@ -109,4 +109,5 @@ type EmptyProps = {
   children: ReactNode;
 };
 
+/** 会話が 1 つも無いときに、`ChatList.Root` の代わりに置く。`Root` の中には入れない */
 export const Empty = (props: EmptyProps) => <p className={styles.empty}>{props.children}</p>;
