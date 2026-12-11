@@ -1,10 +1,10 @@
-# モックの BE
+# Mock の BE
 
 ## 開発サーバー
 
 `vp run dev` で FE と BE が立ち上がる。開くのは <http://localhost:5173/> だけでよい。
 
-- 画面は、いつもモックの BE（MSW）と話す。本物の BE を確かめるときは、`vp run build` してから `vp run preview` を使う
+- 画面は、いつも Mock の BE（MSW）と疎通する。本物の BE を確かめるときは、`vp run build` してから `vp run preview` を使う
 - 起動時に DB のマイグレーションが流れる。ローカルの D1 は `apps/web/.void/v3/d1/` にあり、消すと空に戻る
 
 ## 失敗の画面を見る
