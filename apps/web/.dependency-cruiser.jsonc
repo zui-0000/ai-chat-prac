@@ -46,7 +46,7 @@
       "to": { "path": "^src/client/mocks/", "pathNot": "^src/client/mocks/(browser|node)\\.ts$" }
     },
 
-    // src/client の向き: main.tsx → App.tsx → routes → components → hooks → stores・api → utils → constants。
+    // src/client の向き: main.tsx → App.tsx → routes → components → hooks → atoms・api → utils → constants。
     // 下から上は読まない。テストは外す
     {
       "name": "client-entry-not-imported",
@@ -70,19 +70,19 @@
       "to": { "path": "^src/client/(components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
-      // サーバーのデータは TanStack Query だけが持ち、ストアにコピーしない
-      "name": "stores-not-to-upper",
-      "comment": "stores から api・hooks・components・routes を読んでいます。ストアには UI の状態だけを置いてください",
+      // サーバーのデータは TanStack Query だけが持ち、atom にコピーしない
+      "name": "atoms-not-to-upper",
+      "comment": "atoms から api・hooks・components・routes を読んでいます。atom には UI の状態だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/stores/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/client/atoms/", "pathNot": "/__tests__/" },
       "to": { "path": "^src/client/(api/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       "name": "api-not-to-upper",
-      "comment": "api から stores・hooks・components・routes を読んでいます",
+      "comment": "api から atoms・hooks・components・routes を読んでいます",
       "severity": "error",
       "from": { "path": "^src/client/api/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/(stores/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
+      "to": { "path": "^src/client/(atoms/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       "name": "utils-pure",
@@ -90,7 +90,7 @@
       "severity": "error",
       "from": { "path": "^src/client/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|zustand|lucide-react)/)"
+        "path": "(^src/client/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
       }
     },
     {
@@ -99,7 +99,7 @@
       "severity": "error",
       "from": { "path": "^src/client/hooks/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|zustand|lucide-react)/)"
+        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
       }
     },
     {
@@ -108,8 +108,34 @@
       "severity": "error",
       "from": { "path": "^src/client/constants/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|zustand|lucide-react)/)"
+        "path": "(^src/client/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
       }
+    },
+    {
+      // atom が部品や hook の中に散らばらないように、atom を作る口（jotai・jotai/vanilla・jotai/utils）は atoms で読む。
+      // 部品と hook は jotai/react・jotai/react/utils だけを読む。ストアを作る App.tsx と、その型を書く __root.tsx は外す。
+      // jotai のサブパスは exports にしか無く、解決できずに名前のまま残るので、名前とパスの両方で止める
+      "name": "atoms-only-in-atoms",
+      "comment": "atoms の外で、atom を作る口（jotai・jotai/vanilla・jotai/utils）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react で読んでください",
+      "severity": "error",
+      "from": {
+        "path": "^src/client/",
+        "pathNot": "(^src/client/atoms/|^src/client/App\\.tsx$|^src/client/routes/__root\\.tsx$|^src/client/__setup__/|/__tests__/)"
+      },
+      "to": {
+        "path": "(^jotai$|^jotai/utils$|^jotai/vanilla$|^jotai/vanilla/utils$|node_modules/jotai/dist/(index|utils|vanilla)\\.js$|node_modules/jotai/dist/vanilla/)"
+      }
+    },
+    {
+      // devtools は画面の部品（Mantine）を丸ごと抱えている。開発のときだけ動的 import で読み、本番のバンドルに入れない
+      "name": "jotai-devtools-only-in-provider",
+      "comment": "jotai-devtools を読んでいます。読んでよいのは components/providers/JotaiDevTools だけです",
+      "severity": "error",
+      "from": {
+        "path": "^src/client/",
+        "pathNot": "^src/client/components/providers/JotaiDevTools/"
+      },
+      "to": { "path": "(^jotai-devtools(/|$)|node_modules/jotai-devtools/)" }
     },
     {
       // モックは契約だけを見て作る。FE のコードに寄りかかると、契約とのずれに気づけない
