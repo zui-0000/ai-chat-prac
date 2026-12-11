@@ -46,6 +46,32 @@
       "to": { "path": "^src/client/mocks/", "pathNot": "^src/client/mocks/(browser|node)\\.ts$" }
     },
 
+    // ライブラリを読んでよい場所
+    {
+      // 型だけの import（routes/__root.tsx の Store など）では atom を作れないので通す
+      "name": "atoms-only-in-atoms",
+      "comment": "atoms の外で、jotai/react・jotai/react/utils のほかの jotai の口（atom・ストアを作る jotai/vanilla など）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react・jotai/react/utils で読んでください",
+      "severity": "error",
+      "from": {
+        "path": "^src/client/",
+        "pathNot": "(^src/client/atoms/|^src/client/App\\.tsx$|/__tests__/)"
+      },
+      "to": {
+        "path": "(node_modules/jotai/dist/(index|utils|vanilla)\\.js$|node_modules/jotai/dist/vanilla/)",
+        "dependencyTypesNot": ["type-only"]
+      }
+    },
+    {
+      "name": "jotai-devtools-only-in-app-and-provider",
+      "comment": "jotai-devtools を読んでいます。読んでよいのは App.tsx と components/providers/JotaiDevToolsProvider だけです",
+      "severity": "error",
+      "from": {
+        "path": "^src/client/",
+        "pathNot": "^src/client/(App\\.tsx$|components/providers/JotaiDevToolsProvider/)"
+      },
+      "to": { "path": "node_modules/jotai-devtools/" }
+    },
+
     // src/client の向き: main.tsx → App.tsx → routes → components → hooks → atoms・api → utils → constants。
     // 下から上は読まない。テストは外す
     {
@@ -90,7 +116,7 @@
       "severity": "error",
       "from": { "path": "^src/client/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
+        "path": "(^src/client/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
     },
     {
@@ -99,7 +125,7 @@
       "severity": "error",
       "from": { "path": "^src/client/hooks/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
+        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
     },
     {
@@ -108,31 +134,8 @@
       "severity": "error",
       "from": { "path": "^src/client/constants/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/|^jotai(/|$))"
+        "path": "(^src/client/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
-    },
-    {
-      // jotai のサブパスは exports にしか無く、解決できずに名前のまま残るので、名前とパスの両方で止める
-      "name": "atoms-only-in-atoms",
-      "comment": "atoms の外で、atom を作る口（jotai・jotai/vanilla・jotai/utils・jotai/vanilla/utils）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react で読んでください",
-      "severity": "error",
-      "from": {
-        "path": "^src/client/",
-        "pathNot": "(^src/client/atoms/|^src/client/App\\.tsx$|^src/client/routes/__root\\.tsx$|^src/client/__setup__/|/__tests__/)"
-      },
-      "to": {
-        "path": "(^jotai$|^jotai/utils$|^jotai/vanilla$|^jotai/vanilla/utils$|node_modules/jotai/dist/(index|utils|vanilla)\\.js$|node_modules/jotai/dist/vanilla/)"
-      }
-    },
-    {
-      "name": "jotai-devtools-only-in-app-and-provider",
-      "comment": "jotai-devtools を読んでいます。読んでよいのは App.tsx と components/providers/JotaiDevToolsProvider だけです",
-      "severity": "error",
-      "from": {
-        "path": "^src/client/",
-        "pathNot": "^src/client/(App\\.tsx$|components/providers/JotaiDevToolsProvider/)"
-      },
-      "to": { "path": "(^jotai-devtools(/|$)|node_modules/jotai-devtools/)" }
     },
     {
       // モックは契約だけを見て作る。FE のコードに寄りかかると、契約とのずれに気づけない
@@ -250,6 +253,11 @@
     // TypeScript 7 では、既定の parser が 1 ファイルも読めず「違反なし」で通ってしまう
     "parser": "swc",
     "doNotFollow": { "path": "node_modules" },
-    "tsConfig": { "fileName": "tsconfig.app.json" }
+    "tsConfig": { "fileName": "tsconfig.app.json" },
+    // package.json の exports にしか無いサブパス（jotai/vanilla など）も、ファイルまでたどる
+    "enhancedResolveOptions": {
+      "exportsFields": ["exports"],
+      "conditionNames": ["import", "browser", "default"]
+    }
   }
 }

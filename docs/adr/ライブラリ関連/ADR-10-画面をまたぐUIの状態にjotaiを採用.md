@@ -65,14 +65,14 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - Good, because テストと Storybook は、ストアを毎回作るだけで、値が混ざらない。後片付けを書かない（storage に置く atom は、テストの準備で storage を消す）
 - Good, because ルートの `beforeLoad` から、context の `atomStore` で atom を読み書きできる
 - Good, because 値を atom ごとに持つので、読む部品だけが描き直される。セレクターを書かずに済む
-- Bad, because どこでも `atom()` を書けるので、atom が部品の中に散らばりやすい。`lint:deps` で、atom を作る口（`jotai`・`jotai/vanilla`・`jotai/utils`・`jotai/vanilla/utils`）を `atoms/` の外から読めないようにして防ぐ
+- Bad, because どこでも `atom()` を書けるので、atom が部品の中に散らばりやすい。`lint:deps` で、`jotai/react`・`jotai/react/utils` のほかの jotai の口（atom を作る `jotai/vanilla` など）を、`atoms/` の外から読めないようにして防ぐ
 - Bad, because jotai 3 は 2026-09 に出たばかりで、jotai 2 の記事のコード（`atomFamily`・`loadable` など、jotai 3 で別のパッケージに移ったもの）がそのまま動かないことがある
 - Bad, because jotai-devtools はまだ 0.x で、画面の部品に Mantine を抱えていて大きい。開発のときに読み込むたびに、コンソールに予告の警告が出る
 - Bad, because `debugLabel` を atom ごとに手で書く
 
 ### 確認方法 (Confirmation)
 
-- `lint:deps` の `atoms-only-in-atoms` が、`atoms/` の外（`App.tsx` と `routes/__root.tsx`、テストとテストの準備を除く）で atom を作る口を読むと止める。`atoms-not-to-upper` が、atom から `api/`・`hooks/`・`components/`・`routes/` を読むと止める
+- `lint:deps` の `atoms-only-in-atoms` が、`atoms/` の外（`App.tsx` とテストを除く）で `jotai/react`・`jotai/react/utils` のほかの jotai の口を読むと止める。型だけの import は通す。`atoms-not-to-upper` が、atom から `api/`・`hooks/`・`components/`・`routes/` を読むと止める
 - `lint:deps` の `jotai-devtools-only-in-app-and-provider` が、devtools を読む場所を `App.tsx`（ストアを作る前の読み込み）と devtools の部品に絞る
 - lint の `no-restricted-imports` が、`jotai`・`jotai/react`・`jotai/vanilla` から読む `useAtomValueRawSync` と `getDefaultStore` を止める
 - 本番のビルドに jotai-devtools が入っていないことは、ビルドの成果物で確かめた。依存を上げたときは、見直す
