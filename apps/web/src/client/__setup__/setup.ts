@@ -6,6 +6,9 @@ server.listen({ onUnhandledFrame: "error" });
 afterEach(() => {
   server.resetHandlers();
   resetMockData();
+  // jsdom の storage はファイルの中のテストをまたいで残り、atomWithStorage の atom はマウントしたときに読み直す
+  sessionStorage.clear();
+  localStorage.clear();
 });
 
 afterAll(() => server.close());

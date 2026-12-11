@@ -93,6 +93,32 @@ export default defineConfig({
                   message:
                     "React Compiler がメモ化するので使わないでください。値を作る計算は utils/ の関数にします",
                 },
+                {
+                  // useSyncExternalStore で読むので、startTransition の中で書き換えても前の画面を残せない
+                  name: "jotai/react",
+                  importNames: ["useAtomValueRawSync"],
+                  message:
+                    "Transition が効かなくなるので使わないでください。useAtomValue・useAtom で読みます",
+                },
+                {
+                  // 既定のストアはモジュールに 1 つだけで、テストと Storybook のあいだで値が残る
+                  name: "jotai/vanilla",
+                  importNames: ["getDefaultStore"],
+                  message:
+                    "既定のストアは使わないでください。React の中は Provider のストアを、ルートではルーターの context の atomStore を使います",
+                },
+                {
+                  name: "jotai",
+                  importNames: ["useAtomValueRawSync"],
+                  message:
+                    "Transition が効かなくなるので使わないでください。useAtomValue・useAtom で読みます",
+                },
+                {
+                  name: "jotai",
+                  importNames: ["getDefaultStore"],
+                  message:
+                    "既定のストアは使わないでください。React の中は Provider のストアを、ルートではルーターの context の atomStore を使います",
+                },
               ],
               // 2 つ以上上のフォルダへの相対パスは、#/（apps/web/src。apps/web/package.json の imports）から書く
               patterns: [

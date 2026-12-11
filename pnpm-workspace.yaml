@@ -67,6 +67,8 @@ catalog:
   vite-plus: 1.10.0
   void: 1.14.0
   vitest: 5.1.2
+  jotai: 3.1.0
+  jotai-devtools: 0.15.1
 
 overrides:
   # 依存が読む vite も Vite+ の core にし、Vite が 2 つ入らないようにする
