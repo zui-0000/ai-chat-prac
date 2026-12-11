@@ -8,17 +8,15 @@ TODO: 構成の図を貼る（最終的に生成した図に置き換える）
 
 ## セットアップ（初回のみ）
 
-Node.js と pnpm は `vp` が用意する。
-
-- 必要なのは Git と `vp` だけ
+- Node.js と pnpm は `vp` が用意する
 - GitHub Actions のワークフローを検査する（`vp run lint:actions`）ときだけ、[uv](https://docs.astral.sh/uv/) も要る
 
 ```zsh
-curl -fsSL https://vite.plus | bash               # vp を入れる。終わったら新しいターミナルを開く
-vp env install                                    # ルートの package.json（devEngines）に書いた版の Node.js と pnpm を入れる
-vp install                                        # 依存を入れる。Git フックも有効になる
-vp hooks status                                   # 「Hooks dir: .vite-hooks」と出れば OK
-curl -LsSf https://astral.sh/uv/install.sh | sh   # uv を入れる。vp run lint:actions を回すときだけ要る
+curl -fsSL https://vite.plus | bash   # vp を入れる。終わったら新しいターミナルを開く
+vp env install                        # ルートの package.json（devEngines）に書いた版の Node.js と pnpm を入れる
+vp install                            # 依存を入れる。Git フックも有効になる
+vp hooks status                       # 「Hooks dir: .vite-hooks」と出れば OK
+brew install uv                       # uv を入れる。vp run lint:actions を回すときだけ要る
 ```
 
 ### VS Code を使うとき
@@ -37,7 +35,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh   # uv を入れる。vp run lin
 | やりたいこと                     | コマンド                              | 補足                                                                                                                    |
 | -------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | 開発サーバーを起動する           | `vp run dev`                          | 画面はローカル Mock Server（MSW）と疎通する                                                                             |
-| 本番用にビルドする               | `vp run build`                        | 出力先は `apps/web/dist/`（`client/` と `ssr/`）                                                                        |
+| 本番用にビルドする               | `vp run build`                        | 出力先は `apps/web/dist/client/`                                                                                        |
 | ビルドしたものを確かめる         | `vp run preview`                      | <http://localhost:4173/>。画面は本物の BE と疎通する。先に `vp run build` する                                          |
 | lint + フォーマット + 型チェック | `vp check`                            | 確認だけ。`vp check --fix` で自動修正                                                                                   |
 | 各パッケージの型チェック         | `vp run typecheck`                    | 各パッケージの `tsrs --noEmit`（TypeScript の Rust 版）                                                                 |
