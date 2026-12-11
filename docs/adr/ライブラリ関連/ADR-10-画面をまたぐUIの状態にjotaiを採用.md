@@ -47,8 +47,10 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
   - 1 ファイルに、基になる atom を 1 つ置く。それだけを読み書きする派生の atom と書き込み専用の atom は、同じファイルに置いてよい。2 つ以上の atom にまたがる atom は、その名前で別のファイルにする
   - atom が 1 つだけのドメインでも、フォルダを切る。あとで移すと、import のパスが全部変わるため
   - フォルダを機能ごとに作り、ファイルを `atoms.ts` にまとめる形は採らない。同じ名前のファイルが並び、エディタのタブとファイル名の検索で見分けられないため
+  - 機能に属さない、アプリ全体の UI の状態（共通のエラーのダイアログなど）も、その UI の名前でフォルダを切る（`errorDialog/`）。`common/`・`app/` は作らない。何が入るか名前から読めず、何でも入る置き場になるため
 - 更新に決まりがあるときは、基になる atom を export せず、読み取り用の atom と書き込み専用の atom だけを出す
 - 使うのは `atom`（値を持つもの・派生・書き込み専用）、`atomWithReset`、`atomWithStorage`。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持ち、jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。`selectAtom`・`splitAtom` も、派生の atom で書けるので使わない
+- `atomWithStorage` の storage は sessionStorage にする。localStorage は、タブを 2 つ開くと 1 つの値を奪い合い、送らなかった入力が端末に残り続けるため。ブラウザを閉じても残す理由があるものだけ、localStorage にする
 - ストアは `createStore()` で作って jotai の `Provider` に渡し、ルーターの context にも `atomStore` として渡す。`queryClient` と同じ扱いにする。jotai は `Provider` が無くても、中に 1 つだけ持つ既定のストアで動くが、使わない。既定のストアはテストの間で値が残り、全部を初期値に戻す手段も無いため
 - テストは、毎回 `createStore()` で新しいストアを作る。Storybook は、ストアを渡さない `Provider` で包み、ストーリーごとに新しいストアを作らせる
 
@@ -64,8 +66,10 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 
 開発のときだけ、jotai-devtools で atom の値と変化を見る。本番のバンドルには入れない。
 
-- devtools は、読み込んだときに jotai の `createStore` を差し替え、そのあとに作ったストアの中だけを見られる。そのため、ストアを作る前に読み込みを待つ。遅れて読み込むと、devtools は開くが atom が 1 つも出ない
-- 名前の無い atom は devtools で `<unlabeled-atom40>` のように出る。名前を付ける babel の plugin は、jotai 3 で jotai 本体から別のパッケージ（jotai-babel）に移ったが、入れずに手で付ける
+- devtools は、読み込んだときに jotai の `createStore` を差し替え、そのあとに作ったストアの中だけを見られる。ストアをあとから devtools につなぐ API も無い。そのため、ストアを作る前に読み込みを待つ。遅れて読み込むと、devtools は開くが atom が 1 つも出ない
+  - 読み込みは、`App.tsx` の `createStore()` のすぐ上に直に書く。devtools の部品の一部ではなく、App の初期化の手順のため。`utils/` は純粋な関数の置き場で、部品のフォルダの `utils/` はその部品だけが読むので、どちらにも切り出さない
+- 名前の無い atom は devtools で `<unlabeled-atom40>` のように出る。そのため、値を持つ基の atom も含めて、atom には全部 `debugLabel` を手で付ける
+  - 名前を自動で付ける Babel の plugin（jotai 3 で jotai 本体から jotai-babel に移った）は入れない。`@vitejs/plugin-react` 6 は Babel をやめて oxc で変換していて、Babel の plugin を渡す口が無い。入れるには `@rolldown/plugin-babel` と `@babel/core` を足し、ファイルにもう一度 Babel を通すことになる。SWC の plugin も同じ理由で使えない
 
 ### 結果 (Consequences)
 
