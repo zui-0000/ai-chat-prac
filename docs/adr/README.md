@@ -23,6 +23,7 @@
 | [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                   | アイコンに Lucide を採用                    | client   | accepted   | 2026-11-26 |
 | [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)   | 返答の Markdown に TanStack Markdown を採用 | client   | accepted   | 2026-12-05 |
 | [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)  | コードの色付けに TanStack Highlight を採用  | client   | accepted   | 2026-12-05 |
+| [ADR-10](./ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)        | 画面をまたぐ UI の状態に jotai を採用       | client   | accepted   | 2026-12-11 |
 
 ### 設計関連
 
