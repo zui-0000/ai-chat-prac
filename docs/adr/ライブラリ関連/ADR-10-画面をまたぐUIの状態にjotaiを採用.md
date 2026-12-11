@@ -41,32 +41,14 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 
 小さな値を atom で 1 つずつ持つ作りも、この使い道に合う。
 
-### 置き場所と書き方
+### 決定から出てくる形
 
-- atom は `src/client/atoms/<機能>/<atom の名前>.ts` に置く。機能のフォルダの名前は `components/features/<機能>/` とそろえ、atom と部品を同じ名前で探せるようにする
-  - 部品や機能のフォルダの中に置かず、`atoms/` に集める。画面をまたぐ状態は、いくつもの機能から読む。`components/features/<機能>/` に置くと、機能同士で読み合うのを止める `lint:deps` の `features-not-to-other-features` のために、ほかの機能から読めなくなる。ルートの `beforeLoad` からも、ストア越しに読む
-  - フォルダの名前は `atoms/` にする。`hooks/` に hook、`utils/` に純粋な関数を置くのと同じく、中に何が入っているかで名前を付ける。中身は jotai の atom だけで、どのファイルも名前を `〜Atom` で終える
-  - `jotai/` は採らない。中身でなくライブラリの名前になり、ライブラリを替えると名前も替わる。`import ... from "jotai/vanilla"` と `#/client/jotai/...` が並ぶと、どちらがライブラリでどちらが自分たちのコードか読み間違えやすい
-  - `states/` は採らない。状態は TanStack Query・URL の search・`useState`・atom の 4 か所に分けて持つので、`states/` だと状態なら何でも置く場所に読め、何でも入る置き場になる
-  - `stores/` は採らない。zustand のときの名前で、jotai では「ストア」は `createStore()` で作る値の入れ物（`atomStore`）を指す。atom を置くフォルダに付けると、2 つを取り違える
-  - 1 ファイルに、基になる atom を 1 つ置く。それだけを読み書きする派生の atom と書き込み専用の atom は、同じファイルに置いてよい。2 つ以上の atom にまたがる atom は、その名前で別のファイルにする
-  - atom が 1 つだけでも、フォルダを切る。あとで移すと、import のパスが全部変わるため
-  - フォルダを機能ごとに作り、ファイルを `atoms.ts` にまとめる形は採らない。同じ名前のファイルが並び、エディタのタブとファイル名の検索で見分けられないため
-  - 機能に属さない、アプリ全体の UI の状態（共通のエラーのダイアログなど）も、その UI の名前でフォルダを切る（`errorDialog/`）。`common/`・`app/` は作らない。何が入るか名前から読めず、何でも入る置き場になるため
-- 更新に決まりがあるときは、基になる atom を export せず、読み取り用の atom と書き込み専用の atom だけを出す
-- 使うのは `atom`（値を持つもの・派生・書き込み専用）、`atomWithReset`、`atomWithStorage`。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持ち、jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。`selectAtom`・`splitAtom` も、派生の atom で書けるので使わない
-- `atomWithStorage` の storage は sessionStorage にする。localStorage は、タブを 2 つ開くと 1 つの値を奪い合い、送らなかった入力が端末に残り続けるため。ブラウザを閉じても残す理由があるものだけ、localStorage にする
-  - キーは、storage ごとに `constants/sessionStorage.ts`（localStorage なら `constants/localStorage.ts`）に並べる。アプリが storage に置くものを 1 か所で見渡せるようにし、キーが重ならないようにするため。キーの頭には `ai-chat:` を付ける。開発中の `localhost:5173` のように、同じオリジンのほかのアプリと storage を共有することがあるため
-- ストアは `createStore()` で作って jotai の `Provider` に渡し、ルーターの context にも `atomStore` として渡す。`queryClient` と同じ扱いにする。jotai は `Provider` が無くても、中に 1 つだけ持つ既定のストアで動くが、使わない。既定のストアはテストの間で値が残り、全部を初期値に戻す手段も無いため
-- テストは、毎回 `createStore()` で新しいストアを作る。Storybook は、ストアを渡さない `Provider` で包み、ストーリーごとに新しいストアを作らせる
-
-### Async React と合わせる
-
-- atom の値を `useSuspenseQuery` のキーに使うときは、書き換えを `startTransition` で包む
-- 部品は `useAtomValue`・`useSetAtom`・`useAtom` で読む。jotai 3 で増えた `useAtomValueRawSync` は `useSyncExternalStore` で読むので、使わない
-- 入力の atom から重い描画が走るときは、`useDeferredValue` で受ける
-- 楽観的な更新は `useOptimistic` で行い、atom で行わない。API は atom から呼ばず、mutation を Action から呼ぶ
-- 非同期の atom は使わない。サーバーのデータは TanStack Query だけが持つため。同じ理由で、jotai-tanstack-query・`unwrap`・jotai-eager も使わない
+- atom は `src/client/atoms/` に集め、部品や機能のフォルダの中に置かない。画面をまたぐ状態は、いくつもの機能から読む。`components/features/<機能>/` に置くと、機能同士で読み合うのを止める `lint:deps` の `features-not-to-other-features` のために、ほかの機能から読めなくなる。ルートの `beforeLoad` からも、ストア越しに読む。フォルダの名前と中の分け方は、設計関連/ADR-15 で決める
+- ストアは `createStore()` で作って jotai の `Provider` に渡し、ルーターの context にも `atomStore` として渡す。`queryClient` と同じ扱いにする。jotai は `Provider` が無くても、中に 1 つだけ持つ既定のストアで動くが、使わない。既定のストアはテストの間で値が残り、全部を初期値に戻す手段も無いため。テストと Storybook は、毎回新しいストアで動かす
+- 部品は `useAtomValue`・`useSetAtom`・`useAtom` で読む。jotai 3 で増えた `useAtomValueRawSync` は `useSyncExternalStore` で読み、この決定の決め手（Transition と噛み合う）が効かなくなるので使わない
+- 非同期の atom は使わない。サーバーのデータは TanStack Query だけが持つため（設計関連/ADR-12）。同じ理由で、jotai-tanstack-query・`unwrap`・jotai-eager も使わない
+- jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持てるため
+- 読み込み直しでも残したい値は、`atomWithStorage` で storage に置く。どの storage に置き、キーをどこで決めるかは、設計関連/ADR-16 で決める
 
 ### devtools
 
@@ -141,4 +123,4 @@ TanStack の各ライブラリ（Router・Form など）が中で使う、値を
 - [jotai](https://jotai.org/)・[jotai-devtools](https://github.com/jotaijs/jotai-devtools)・[Jotai 3.0 の InfoQ の記事](https://www.infoq.com/news/2026/09/jotai-3-released/)
 - React: [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore)（Transition の中で書き換えたときの動き）
 - [Jotaiで複雑なフロントエンドを構築する実践テクニック](https://ics.media/entry/261210/)（読み取りと書き込みの atom を分け、基になる atom を外に出さない考え方。atom は機能のフォルダに置いているが、ここでは `atoms/` に集める）
-- 関係する ADR: 設計関連/ADR-12（FE は Async React に沿った作りにする）
+- 関係する ADR: 設計関連/ADR-12（FE は Async React に沿った作りにする）、設計関連/ADR-15（atom のフォルダは atoms とし機能ごとに分ける）、設計関連/ADR-16（ブラウザに残す値は sessionStorage に置きキーは constants に集める）
