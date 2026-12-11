@@ -2,9 +2,10 @@ import { atom } from "jotai/vanilla";
 import { atomWithStorage, createJSONStorage, RESET } from "jotai/vanilla/utils";
 
 import { CHAT_DRAFT } from "#/client/constants/chatDraft.ts";
+import { SESSION_STORAGE } from "#/client/constants/sessionStorage.ts";
 
 const chatDraftBaseAtom = atomWithStorage(
-  "chatDraft",
+  SESSION_STORAGE.keys.chatDraft,
   "",
   // サイトのデータを止めたブラウザでは sessionStorage を読むと例外になるので、何も残さない storage で動かす
   createJSONStorage<string>(() => {

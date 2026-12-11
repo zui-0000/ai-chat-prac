@@ -56,6 +56,7 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - 更新に決まりがあるときは、基になる atom を export せず、読み取り用の atom と書き込み専用の atom だけを出す
 - 使うのは `atom`（値を持つもの・派生・書き込み専用）、`atomWithReset`、`atomWithStorage`。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持ち、jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。`selectAtom`・`splitAtom` も、派生の atom で書けるので使わない
 - `atomWithStorage` の storage は sessionStorage にする。localStorage は、タブを 2 つ開くと 1 つの値を奪い合い、送らなかった入力が端末に残り続けるため。ブラウザを閉じても残す理由があるものだけ、localStorage にする
+  - キーは、storage ごとに `constants/sessionStorage.ts`（localStorage なら `constants/localStorage.ts`）に並べる。アプリが storage に置くものを 1 か所で見渡せるようにし、キーが重ならないようにするため。キーの頭には `ai-chat:` を付ける。開発中の `localhost:5173` のように、同じオリジンのほかのアプリと storage を共有することがあるため
 - ストアは `createStore()` で作って jotai の `Provider` に渡し、ルーターの context にも `atomStore` として渡す。`queryClient` と同じ扱いにする。jotai は `Provider` が無くても、中に 1 つだけ持つ既定のストアで動くが、使わない。既定のストアはテストの間で値が残り、全部を初期値に戻す手段も無いため
 - テストは、毎回 `createStore()` で新しいストアを作る。Storybook は、ストアを渡さない `Provider` で包み、ストーリーごとに新しいストアを作らせる
 

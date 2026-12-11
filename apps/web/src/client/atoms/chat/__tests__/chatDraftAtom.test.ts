@@ -7,6 +7,7 @@ import {
   updateChatDraftAtom,
 } from "#/client/atoms/chat/chatDraftAtom.ts";
 import { CHAT_DRAFT } from "#/client/constants/chatDraft.ts";
+import { SESSION_STORAGE } from "#/client/constants/sessionStorage.ts";
 
 type UpdateCase = {
   case: string;
@@ -28,7 +29,7 @@ describe("chatDraftAtom", () => {
   });
 
   test("sessionStorage に下書きが残っている場合、マウントしたときにそれを返すこと", () => {
-    sessionStorage.setItem("chatDraft", JSON.stringify("こんにちは"));
+    sessionStorage.setItem(SESSION_STORAGE.keys.chatDraft, JSON.stringify("こんにちは"));
     const store = createStore();
 
     store.sub(chatDraftAtom, () => {});
@@ -43,7 +44,9 @@ describe("updateChatDraftAtom", () => {
 
     store.set(updateChatDraftAtom, "こんにちは");
 
-    expect(sessionStorage.getItem("chatDraft")).toBe(JSON.stringify("こんにちは"));
+    expect(sessionStorage.getItem(SESSION_STORAGE.keys.chatDraft)).toBe(
+      JSON.stringify("こんにちは"),
+    );
   });
 
   test.each`
