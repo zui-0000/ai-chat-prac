@@ -3,11 +3,17 @@ import { atomWithStorage, createJSONStorage, RESET } from "jotai/vanilla/utils";
 
 import { CHAT_DRAFT } from "#/client/constants/chatDraft.ts";
 
-// 書き込みは updateChatDraftAtom で長さをそろえたいので、外に出さない
 const chatDraftBaseAtom = atomWithStorage(
   "chatDraft",
   "",
-  createJSONStorage<string>(() => sessionStorage),
+  // サイトのデータを止めたブラウザでは sessionStorage を読むと例外になるので、何も残さない storage で動かす
+  createJSONStorage<string>(() => {
+    try {
+      return sessionStorage;
+    } catch {
+      return { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+    }
+  }),
   // 既定では、最初の描画が空の下書きで出て、マウントのあとに保存した値へ差し替わり、ちらつく
   { getOnInit: true },
 );
