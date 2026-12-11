@@ -20,7 +20,32 @@ type EmptyCase = {
   expected: boolean;
 };
 
+describe("chatDraftAtom", () => {
+  test("保存した下書きが無い場合、空を返すこと", () => {
+    const store = createStore();
+
+    expect(store.get(chatDraftAtom)).toBe("");
+  });
+
+  test("sessionStorage に下書きが残っている場合、マウントしたときにそれを返すこと", () => {
+    sessionStorage.setItem("chatDraft", JSON.stringify("こんにちは"));
+    const store = createStore();
+
+    store.sub(chatDraftAtom, () => {});
+
+    expect(store.get(chatDraftAtom)).toBe("こんにちは");
+  });
+});
+
 describe("updateChatDraftAtom", () => {
+  test("書き込んだ下書きを sessionStorage に残すこと", () => {
+    const store = createStore();
+
+    store.set(updateChatDraftAtom, "こんにちは");
+
+    expect(sessionStorage.getItem("chatDraft")).toBe(JSON.stringify("こんにちは"));
+  });
+
   test.each`
     case                            | draft                                           | expected
     ${"上限の長さまで"}             | ${"あ".repeat(CHAT_DRAFT.maxLength)}            | ${"あ".repeat(CHAT_DRAFT.maxLength)}
