@@ -5,9 +5,10 @@
 決めたことの理由は、次の ADR にある。
 
 - jotai を選んだ理由と、ストア・devtools の決めごと: [ライブラリ関連/ADR-10（画面をまたぐ UI の状態に jotai を採用）](../../../../../docs/adr/ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)
-- フォルダの名前と分け方: [設計関連/ADR-15（atom のフォルダは atoms とし機能ごとに分ける）](../../../../../docs/adr/設計関連/ADR-15-atomのフォルダはatomsとし機能ごとに分ける.md)
+- フォルダの名前: [設計関連/ADR-15（atom のフォルダの名前は atoms にする）](../../../../../docs/adr/設計関連/ADR-15-atomのフォルダの名前はatomsにする.md)
+- フォルダの中の分け方: [設計関連/ADR-18（atom は機能ごとのフォルダに atom ごとのファイルで置く）](../../../../../docs/adr/設計関連/ADR-18-atomは機能ごとのフォルダにatomごとのファイルで置く.md)
 - storage の選び方: [設計関連/ADR-16（読み込み直しで残す UI の状態は sessionStorage に置く）](../../../../../docs/adr/設計関連/ADR-16-読み込み直しで残すUIの状態はsessionStorageに置く.md)
-- storage のキーの置き場所: [設計関連/ADR-17（ブラウザに置く値のキーは置き場所ごとに constants に集める）](../../../../../docs/adr/設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)
+- ブラウザに置く値のキーの置き場所: [設計関連/ADR-17（ブラウザに置く値のキーは置き場所ごとに constants に集める）](../../../../../docs/adr/設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)
 
 ## 置き方
 
@@ -22,7 +23,7 @@ atoms/
     └── resetSidebarAtom.ts      2 つの atom にまたがる書き込み専用の atom
 ```
 
-- `atoms/<機能>/<atom の名前>.ts` に置く。機能のフォルダの名前は `components/features/<機能>/` とそろえる。atom が 1 つだけでも、フォルダを切る
+- `atoms/<機能>/<atom の名前>.ts` に置く。機能の名前は `components/features/<機能>/` と同じにし、書き方はロウワーキャメルにする（`features/Chat/` なら `atoms/chat/`）。atom が 1 つだけでも、フォルダを切る
 - 機能のフォルダの中でなく、ここに集める。画面をまたぐ状態は、いくつもの機能から読む。`components/features/<機能>/` に置くと、機能同士で読み合うのを止める `lint:deps` の `features-not-to-other-features` のために、ほかの機能から読めなくなるため
 - 機能に属さない、アプリ全体の UI の状態（共通のエラーのダイアログなど）も、その UI の名前でフォルダを切る（`errorDialog/`）。`common/`・`app/` のような、何が入るか読めない名前にしない
 - 一緒に変わる値（ダイアログを開いているかと、出す文言など）は、atom を分けず 1 つにまとめる（`{ message: string } | null` の `null` を閉じているとする）
