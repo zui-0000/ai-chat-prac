@@ -1,4 +1,4 @@
-# Mock の BE
+# ローカル Mock Server
 
 ## 開発サーバー
 
