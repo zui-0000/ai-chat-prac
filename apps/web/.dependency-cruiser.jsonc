@@ -125,12 +125,12 @@
       }
     },
     {
-      "name": "jotai-devtools-only-in-provider",
-      "comment": "jotai-devtools を読んでいます。読んでよいのは components/providers/JotaiDevTools だけです",
+      "name": "jotai-devtools-only-in-app-and-provider",
+      "comment": "jotai-devtools を読んでいます。読んでよいのは App.tsx と components/providers/JotaiDevToolsProvider だけです",
       "severity": "error",
       "from": {
         "path": "^src/client/",
-        "pathNot": "^src/client/components/providers/JotaiDevTools/"
+        "pathNot": "^src/client/(App\\.tsx$|components/providers/JotaiDevToolsProvider/)"
       },
       "to": { "path": "(^jotai-devtools(/|$)|node_modules/jotai-devtools/)" }
     },

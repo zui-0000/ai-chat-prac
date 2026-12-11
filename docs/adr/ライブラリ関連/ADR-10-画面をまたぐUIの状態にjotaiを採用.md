@@ -81,7 +81,7 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 ### 確認方法 (Confirmation)
 
 - `lint:deps` の `atoms-only-in-atoms` が、`atoms/` の外（`App.tsx` と `routes/__root.tsx`、テストとテストの準備を除く）で atom を作る口を読むと止める。`atoms-not-to-upper` が、atom から `api/`・`hooks/`・`components/`・`routes/` を読むと止める
-- `lint:deps` の `jotai-devtools-only-in-provider` が、devtools を読む場所を 1 つに絞る
+- `lint:deps` の `jotai-devtools-only-in-app-and-provider` が、devtools を読む場所を `App.tsx`（ストアを作る前の読み込み）と devtools の部品に絞る
 - lint の `no-restricted-imports` が、`jotai`・`jotai/react`・`jotai/vanilla` から読む `useAtomValueRawSync` と `getDefaultStore` を止める
 - 本番のビルドに jotai-devtools が入っていないことは、ビルドの成果物で確かめた。依存を上げたときは、見直す
 
