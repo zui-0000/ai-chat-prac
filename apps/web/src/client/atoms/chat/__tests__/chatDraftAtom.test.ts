@@ -22,9 +22,11 @@ type EmptyCase = {
 
 describe("updateChatDraftAtom", () => {
   test.each`
-    case                    | draft                                    | expected
-    ${"上限の長さまで"}     | ${"あ".repeat(CHAT_DRAFT.maxLength)}     | ${"あ".repeat(CHAT_DRAFT.maxLength)}
-    ${"上限の長さを超える"} | ${"あ".repeat(CHAT_DRAFT.maxLength + 1)} | ${"あ".repeat(CHAT_DRAFT.maxLength)}
+    case                            | draft                                           | expected
+    ${"上限の長さまで"}             | ${"あ".repeat(CHAT_DRAFT.maxLength)}            | ${"あ".repeat(CHAT_DRAFT.maxLength)}
+    ${"上限の長さを超える"}         | ${"あ".repeat(CHAT_DRAFT.maxLength + 1)}        | ${"あ".repeat(CHAT_DRAFT.maxLength)}
+    ${"上限の位置で絵文字が割れる"} | ${"あ".repeat(CHAT_DRAFT.maxLength - 1) + "😀"} | ${"あ".repeat(CHAT_DRAFT.maxLength - 1)}
+    ${"上限の位置で絵文字が終わる"} | ${"あ".repeat(CHAT_DRAFT.maxLength - 2) + "😀"} | ${"あ".repeat(CHAT_DRAFT.maxLength - 2) + "😀"}
   `("「$case」の場合、上限の長さまでを下書きにすること", ({ draft, expected }: UpdateCase) => {
     const store = createStore();
 
