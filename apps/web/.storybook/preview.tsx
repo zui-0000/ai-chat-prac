@@ -1,6 +1,7 @@
 import "#/client/styles/main.css";
 import "./preview.css";
 import type { Preview } from "@storybook/react-vite";
+import { Provider as JotaiProvider } from "jotai/react";
 import { GLOBALS_UPDATED, SET_GLOBALS } from "storybook/internal/core-events";
 import { addons } from "storybook/preview-api";
 import { themes } from "storybook/theming";
@@ -44,7 +45,12 @@ const preview: Preview = {
   decorators: [
     (Story, { globals }) => {
       applyColorScheme(globals.colorScheme);
-      return <Story />;
+      // ストアを渡さないと、Provider がストーリーごとに新しいストアを作る。ストーリーの間で atom の値が混ざらない
+      return (
+        <JotaiProvider>
+          <Story />
+        </JotaiProvider>
+      );
     },
   ],
   parameters: {
