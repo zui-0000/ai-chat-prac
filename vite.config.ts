@@ -109,6 +109,12 @@ export default defineConfig({
                 },
                 {
                   name: "jotai",
+                  importNames: ["useAtomValueRawSync"],
+                  message:
+                    "Transition が効かなくなるので使わないでください。useAtomValue・useAtom で読みます",
+                },
+                {
+                  name: "jotai",
                   importNames: ["getDefaultStore"],
                   message:
                     "既定のストアは使わないでください。React の中は Provider のストアを、ルートではルーターの context の atomStore を使います",

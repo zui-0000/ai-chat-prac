@@ -112,11 +112,9 @@
       }
     },
     {
-      // atom が部品や hook の中に散らばらないように、atom を作る口（jotai・jotai/vanilla・jotai/utils）は atoms で読む。
-      // 部品と hook は jotai/react・jotai/react/utils だけを読む。ストアを作る App.tsx と、その型を書く __root.tsx は外す。
       // jotai のサブパスは exports にしか無く、解決できずに名前のまま残るので、名前とパスの両方で止める
       "name": "atoms-only-in-atoms",
-      "comment": "atoms の外で、atom を作る口（jotai・jotai/vanilla・jotai/utils）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react で読んでください",
+      "comment": "atoms の外で、atom を作る口（jotai・jotai/vanilla・jotai/utils・jotai/vanilla/utils）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react で読んでください",
       "severity": "error",
       "from": {
         "path": "^src/client/",
@@ -127,7 +125,6 @@
       }
     },
     {
-      // devtools は画面の部品（Mantine）を丸ごと抱えている。開発のときだけ動的 import で読み、本番のバンドルに入れない
       "name": "jotai-devtools-only-in-provider",
       "comment": "jotai-devtools を読んでいます。読んでよいのは components/providers/JotaiDevTools だけです",
       "severity": "error",
