@@ -15,4 +15,4 @@ URL に `?scenario=<名前>` を付けると、MSW が失敗の応答を返す�
 http://localhost:5173/?scenario=message.create.error
 ```
 
-名前は `<API>.<状態>`（例: `message.list.many`・`chat.stream.slow`）。各 API のシナリオは、このフォルダの `api/<API>/scenarios.ts` にある。知らない名前を付けると、正常系で動きつつ、使える名前の一覧をコンソールに出す。
+名前は `<API>.<状態>`（例: `message.list.many`・`chat.stream.slow`）。各 API のシナリオは、このフォルダの `api/` の下の、API の名前の `.` を `/` にしたフォルダの `scenarios.ts` にある（`message.list` なら `api/message/list/scenarios.ts`）。知らない名前を付けると、正常系で動きつつ、使える名前の一覧をコンソールに出す。
