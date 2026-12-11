@@ -8,13 +8,17 @@ TODO: 構成の図を貼る（最終的に生成した図に置き換える）
 
 ## セットアップ（初回のみ）
 
-Node.js と pnpm は `vp` が用意する。必要なのは Git と `vp` だけ。GitHub Actions のワークフローを検査する（`vp run lint:actions`）ときだけ、[uv](https://docs.astral.sh/uv/) も要る。
+Node.js と pnpm は `vp` が用意する。
+
+- 必要なのは Git と `vp` だけ
+- GitHub Actions のワークフローを検査する（`vp run lint:actions`）ときだけ、[uv](https://docs.astral.sh/uv/) も要る
 
 ```zsh
-curl -fsSL https://vite.plus | bash   # vp を入れる。終わったら新しいターミナルを開く
-vp env install                        # ルートの package.json（devEngines）に書いた版の Node.js と pnpm を入れる
-vp install                            # 依存を入れる。Git フックも有効になる
-vp hooks status                       # 「Hooks dir: .vite-hooks」と出れば OK
+curl -fsSL https://vite.plus | bash               # vp を入れる。終わったら新しいターミナルを開く
+vp env install                                    # ルートの package.json（devEngines）に書いた版の Node.js と pnpm を入れる
+vp install                                        # 依存を入れる。Git フックも有効になる
+vp hooks status                                   # 「Hooks dir: .vite-hooks」と出れば OK
+curl -LsSf https://astral.sh/uv/install.sh | sh   # uv を入れる。vp run lint:actions を回すときだけ要る
 ```
 
 ### VS Code を使うとき
