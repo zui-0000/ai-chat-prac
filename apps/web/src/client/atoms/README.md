@@ -33,4 +33,4 @@ atoms/
 - API の応答や、それを写したもの
 - 非同期の atom（Promise を返す atom）
 - 部品の中だけで済む状態（`useState` で持つ）
-- 共有や読み込み直しで残したい状態（URL の search に置く）
+- 共有したい状態や、戻るで戻したい状態（URL の search に置く）

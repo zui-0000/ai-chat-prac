@@ -11,11 +11,11 @@ informed:
 
 ## 背景と課題 (Context and Problem Statement)
 
-FE の状態は、置き場所ごとに持ち方が決まっている。サーバーのデータは TanStack Query だけが持つ（設計関連/ADR-12）。共有や読み込み直しで残したいもの（選んでいるタブなど）は、TanStack Router の URL の search に置く。部品の中だけで済むものは `useState` で持つ。
+FE の状態は、置き場所ごとに持ち方が決まっている。サーバーのデータは TanStack Query だけが持つ（設計関連/ADR-12）。共有したいものや、戻るで戻したいもの（選んでいるタブなど）は、TanStack Router の URL の search に置く。部品の中だけで済むものは `useState` で持つ。
 
-残るのは、画面をまたぐ UI の状態（入力の下書き、開いているパネルなど）である。小さな値がいくつかあるだけで、API の応答のような大きなオブジェクトは持たない。これを持つライブラリを決める。
+残るのは、画面をまたぐ UI の状態（入力の下書き、開いているパネルなど）である。URL に出さずに読み込み直しでも残したいもの（入力の下書きなど）も、ここに入る。小さな値がいくつかあるだけで、API の応答のような大きなオブジェクトは持たない。これを持つライブラリを決める。
 
-これまでのエージェント用の決まりは zustand を使うとしていたが、選んだ理由と比べた候補は、どこにも残っていなかった。
+これまでは zustand を使う前提だったが、選んだ理由と比べた候補は、どこにも残っていなかった。
 
 ## 決定要因 (Decision Drivers)
 
@@ -46,9 +46,9 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - atom は `src/client/atoms/<ドメイン>/<atom の名前>.ts` に置く。部品や機能のフォルダの中に置かない
   - 1 ファイルに、基になる atom を 1 つ置く。それだけを読み書きする派生の atom と書き込み専用の atom は、同じファイルに置いてよい。2 つ以上の atom にまたがる atom は、その名前で別のファイルにする
   - atom が 1 つだけのドメインでも、フォルダを切る。あとで移すと、import のパスが全部変わるため
-  - atom の名前からドメインを外さない（`sidebar/` の中でも `isSidebarOpenAtom`）。使う側では名前しか見えないため
   - フォルダを機能ごとに作り、ファイルを `atoms.ts` にまとめる形は採らない。同じ名前のファイルが並び、エディタのタブとファイル名の検索で見分けられないため
 - 更新に決まりがあるときは、基になる atom を export せず、読み取り用の atom と書き込み専用の atom だけを出す
+- 使うのは `atom`（値を持つもの・派生・書き込み専用）、`atomWithReset`、`atomWithStorage`。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持ち、jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。`selectAtom`・`splitAtom` も、派生の atom で書けるので使わない
 - ストアは `createStore()` で作って jotai の `Provider` に渡し、ルーターの context にも `atomStore` として渡す。`queryClient` と同じ扱いにする。jotai は `Provider` が無くても、中に 1 つだけ持つ既定のストアで動くが、使わない。既定のストアはテストの間で値が残り、全部を初期値に戻す手段も無いため
 - テストは、毎回 `createStore()` で新しいストアを作る。Storybook は、ストアを渡さない `Provider` で包み、ストーリーごとに新しいストアを作らせる
 
@@ -57,7 +57,6 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - atom の値を `useSuspenseQuery` のキーに使うときは、書き換えを `startTransition` で包む
 - 部品は `useAtomValue`・`useSetAtom`・`useAtom` で読む。jotai 3 で増えた `useAtomValueRawSync` は `useSyncExternalStore` で読むので、使わない
 - 入力の atom から重い描画が走るときは、`useDeferredValue` で受ける
-- `atomWithStorage` には `getOnInit: true` を付ける。既定では、最初の描画が初期値で出て、マウントのあとに保存した値へ差し替わり、ちらつく
 - 楽観的な更新は `useOptimistic` で行い、atom で行わない。API は atom から呼ばず、mutation を Action から呼ぶ
 - 非同期の atom は使わない。サーバーのデータは TanStack Query だけが持つため。同じ理由で、jotai-tanstack-query・`unwrap`・jotai-eager も使わない
 
@@ -66,12 +65,12 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 開発のときだけ、jotai-devtools で atom の値と変化を見る。本番のバンドルには入れない。
 
 - devtools は、読み込んだときに jotai の `createStore` を差し替え、そのあとに作ったストアの中だけを見られる。そのため、ストアを作る前に読み込みを待つ。遅れて読み込むと、devtools は開くが atom が 1 つも出ない
-- 名前の無い atom は devtools で `<unlabeled-atom40>` のように出るので、atom には `debugLabel` に同じ名前を付ける。jotai 3 で jotai 本体から babel の plugin が無くなったので、手で付ける
+- 名前の無い atom は devtools で `<unlabeled-atom40>` のように出る。名前を付ける babel の plugin は、jotai 3 で jotai 本体から別のパッケージ（jotai-babel）に移ったが、入れずに手で付ける
 
 ### 結果 (Consequences)
 
 - Good, because 設計関連/ADR-12 の Transition の書き方が、atom に置いた値にもそのまま効く
-- Good, because テストと Storybook は、ストアを毎回作るだけで、値が混ざらない。後片付けを書かない
+- Good, because テストと Storybook は、ストアを毎回作るだけで、値が混ざらない。後片付けを書かない（storage に置く atom は、テストの準備で storage を消す）
 - Good, because ルートの `beforeLoad` から、context の `atomStore` で atom を読み書きできる
 - Good, because 値を atom ごとに持つので、読む部品だけが描き直される。セレクターを書かずに済む
 - Bad, because どこでも `atom()` を書けるので、atom が部品の中に散らばりやすい。`lint:deps` で、atom を作る口（`jotai`・`jotai/vanilla`・`jotai/utils`）を `atoms/` の外から読めないようにして防ぐ
@@ -81,9 +80,9 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 
 ### 確認方法 (Confirmation)
 
-- `lint:deps` の `atoms-only-in-atoms` が、`atoms/` の外（`App.tsx` と `routes/__root.tsx`、テストを除く）で atom を作る口を読むと止める。`atoms-not-to-upper` が、atom から `api/`・`hooks/`・`components/`・`routes/` を読むと止める
+- `lint:deps` の `atoms-only-in-atoms` が、`atoms/` の外（`App.tsx` と `routes/__root.tsx`、テストとテストの準備を除く）で atom を作る口を読むと止める。`atoms-not-to-upper` が、atom から `api/`・`hooks/`・`components/`・`routes/` を読むと止める
 - `lint:deps` の `jotai-devtools-only-in-provider` が、devtools を読む場所を 1 つに絞る
-- lint の `no-restricted-imports` が、`useAtomValueRawSync` と `getDefaultStore` を止める
+- lint の `no-restricted-imports` が、`jotai`・`jotai/react`・`jotai/vanilla` から読む `useAtomValueRawSync` と `getDefaultStore` を止める
 - 本番のビルドに jotai-devtools が入っていないことは、ビルドの成果物で確かめた。依存を上げたときは、見直す
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
