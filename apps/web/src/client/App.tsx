@@ -3,12 +3,14 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { Provider as JotaiProvider } from "jotai/react";
 import { createStore } from "jotai/vanilla";
 
-import { JotaiDevTools } from "./components/providers/JotaiDevTools";
-import { loadJotaiDevTools } from "./components/providers/JotaiDevTools/loadJotaiDevTools";
+import { JotaiDevToolsProvider } from "./components/providers/JotaiDevToolsProvider";
 import { ToastProvider } from "./components/providers/ToastProvider";
 import { routeTree } from "./routeTree.gen";
 
-await loadJotaiDevTools();
+// devtools は読み込んだときに jotai の createStore を差し替え、そのあとに作ったストアしか見られない
+if (import.meta.env.DEV) {
+  await import("jotai-devtools");
+}
 
 const queryClient = new QueryClient();
 const atomStore = createStore();
@@ -26,7 +28,7 @@ export const App = () => (
       <ToastProvider>
         <RouterProvider router={router} />
       </ToastProvider>
-      <JotaiDevTools />
+      <JotaiDevToolsProvider />
     </JotaiProvider>
   </QueryClientProvider>
 );

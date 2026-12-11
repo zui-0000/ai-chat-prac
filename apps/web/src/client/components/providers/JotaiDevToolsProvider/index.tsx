@@ -12,7 +12,7 @@ const LazyDevTools = import.meta.env.DEV
   : null;
 
 /** jotai の Provider の内側に置く。見るのは、その Provider に渡したストア。 */
-export const JotaiDevTools = () =>
+export const JotaiDevToolsProvider = () =>
   LazyDevTools === null ? null : (
     <Suspense>
       <LazyDevTools />
