@@ -75,6 +75,10 @@ overrides:
   vite@*: "catalog:"
   # 依存と vp test が同じ Vitest を使うようにする
   vitest@*: "catalog:"
+  # 更新の止まった @esbuild-kit が esbuild を 0.18 に固定するので、drizzle-kit 自身が使う版にそろえる。
+  # @esbuild-kit は transform しか呼ばないので、版が飛んでも動く
+  # TODO: void が drizzle-kit 1.0（@esbuild-kit を使わない）に上げたら外す
+  "@esbuild-kit/core-utils>esbuild": 0.25.12
 
 peerDependencyRules:
   allowedVersions:
