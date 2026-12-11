@@ -24,6 +24,7 @@
     "@tanstack/markdown": "catalog:",
     "@tanstack/react-query": "catalog:",
     "@tanstack/react-router": "catalog:",
+    "jotai": "catalog:",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
@@ -41,6 +42,7 @@
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "dependency-cruiser": "catalog:",
+    "jotai-devtools": "catalog:",
     "jsdom": "catalog:",
     "msw": "catalog:",
     "oxc-transform-react": "catalog:",
