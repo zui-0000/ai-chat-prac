@@ -26,13 +26,12 @@ export const isChatDraftEmptyAtom = atom((get) => get(chatDraftBaseAtom).trim() 
 isChatDraftEmptyAtom.debugLabel = "isChatDraftEmptyAtom";
 
 // 長さは入力欄の maxlength と同じ UTF-16 の単位で数える。上限の位置で絵文字などのサロゲートペアが割れるときは、その 1 文字を入れない
-const truncateChatDraft = (draft: string) => {
-  const isPairSplitAtEnd = (draft.codePointAt(CHAT_DRAFT.maxLength - 1) ?? 0) > 0xffff;
-  return draft.slice(0, isPairSplitAtEnd ? CHAT_DRAFT.maxLength - 1 : CHAT_DRAFT.maxLength);
-};
-
 export const updateChatDraftAtom = atom(null, (_get, set, draft: string) => {
-  set(chatDraftBaseAtom, truncateChatDraft(draft));
+  const isPairSplitAtEnd = (draft.codePointAt(CHAT_DRAFT.maxLength - 1) ?? 0) > 0xffff;
+  set(
+    chatDraftBaseAtom,
+    draft.slice(0, isPairSplitAtEnd ? CHAT_DRAFT.maxLength - 1 : CHAT_DRAFT.maxLength),
+  );
 });
 updateChatDraftAtom.debugLabel = "updateChatDraftAtom";
 
