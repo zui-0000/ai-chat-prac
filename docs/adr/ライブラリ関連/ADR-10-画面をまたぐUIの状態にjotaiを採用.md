@@ -46,7 +46,7 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - atom は `src/client/atoms/<機能>/<atom の名前>.ts` に置く。機能のフォルダの名前は `components/features/<機能>/` とそろえ、atom と部品を同じ名前で探せるようにする
   - 部品や機能のフォルダの中に置かず、`atoms/` に集める。画面をまたぐ状態は、いくつもの機能から読む。`components/features/<機能>/` に置くと、機能同士で読み合うのを止める `lint:deps` の `features-not-to-other-features` のために、ほかの機能から読めなくなる。ルートの `beforeLoad` からも、ストア越しに読む
   - フォルダの名前は `atoms/` にする。`hooks/` に hook、`utils/` に純粋な関数を置くのと同じく、中に何が入っているかで名前を付ける。中身は jotai の atom だけで、どのファイルも名前を `〜Atom` で終える
-  - `jotai/` は採らない。中身でなくライブラリの名前になり、ライブラリを替えると名前も替わる。`import ... from "jotai"` と `#/client/jotai/...` が並ぶと、どちらがライブラリでどちらが自分たちのコードか読み間違えやすい
+  - `jotai/` は採らない。中身でなくライブラリの名前になり、ライブラリを替えると名前も替わる。`import ... from "jotai/vanilla"` と `#/client/jotai/...` が並ぶと、どちらがライブラリでどちらが自分たちのコードか読み間違えやすい
   - `states/` は採らない。状態は TanStack Query・URL の search・`useState`・atom の 4 か所に分けて持つので、`states/` だと状態なら何でも置く場所に読め、何でも入る置き場になる
   - `stores/` は採らない。zustand のときの名前で、jotai では「ストア」は `createStore()` で作る値の入れ物（`atomStore`）を指す。atom を置くフォルダに付けると、2 つを取り違える
   - 1 ファイルに、基になる atom を 1 つ置く。それだけを読み書きする派生の atom と書き込み専用の atom は、同じファイルに置いてよい。2 つ以上の atom にまたがる atom は、その名前で別のファイルにする
@@ -83,7 +83,7 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - Good, because テストと Storybook は、ストアを毎回作るだけで、値が混ざらない。後片付けを書かない（storage に置く atom は、テストの準備で storage を消す）
 - Good, because ルートの `beforeLoad` から、context の `atomStore` で atom を読み書きできる
 - Good, because 値を atom ごとに持つので、読む部品だけが描き直される。セレクターを書かずに済む
-- Bad, because どこでも `atom()` を書けるので、atom が部品の中に散らばりやすい。`lint:deps` で、atom を作る口（`jotai`・`jotai/vanilla`・`jotai/utils`）を `atoms/` の外から読めないようにして防ぐ
+- Bad, because どこでも `atom()` を書けるので、atom が部品の中に散らばりやすい。`lint:deps` で、atom を作る口（`jotai`・`jotai/vanilla`・`jotai/utils`・`jotai/vanilla/utils`）を `atoms/` の外から読めないようにして防ぐ
 - Bad, because jotai 3 は 2026-09 に出たばかりで、jotai 2 の記事のコード（`atomFamily`・`loadable` など、jotai 3 で別のパッケージに移ったもの）がそのまま動かないことがある
 - Bad, because jotai-devtools はまだ 0.x で、画面の部品に Mantine を抱えていて大きい。開発のときに読み込むたびに、コンソールに予告の警告が出る
 - Bad, because `debugLabel` を atom ごとに手で書く
