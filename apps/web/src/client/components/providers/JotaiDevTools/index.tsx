@@ -11,11 +11,7 @@ const LazyDevTools = import.meta.env.DEV
     })
   : null;
 
-/**
- * 開発のときだけ、jotai の atom の値と変化を見る devtools を出す。
- *
- * jotai の Provider の内側に置く。見るのは、その Provider に渡したストア。
- */
+/** jotai の Provider の内側に置く。見るのは、その Provider に渡したストア。 */
 export const JotaiDevTools = () =>
   LazyDevTools === null ? null : (
     <Suspense>
