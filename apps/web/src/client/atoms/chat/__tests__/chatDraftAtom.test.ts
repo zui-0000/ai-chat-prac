@@ -1,0 +1,61 @@
+import { createStore } from "jotai/vanilla";
+
+import {
+  chatDraftAtom,
+  clearChatDraftAtom,
+  isChatDraftEmptyAtom,
+  updateChatDraftAtom,
+} from "#/client/atoms/chat/chatDraftAtom.ts";
+import { CHAT_DRAFT } from "#/client/constants/chatDraft.ts";
+
+type UpdateCase = {
+  case: string;
+  draft: string;
+  expected: string;
+};
+
+type EmptyCase = {
+  case: string;
+  draft: string;
+  expected: boolean;
+};
+
+describe("updateChatDraftAtom", () => {
+  test.each`
+    case                    | draft                                    | expected
+    ${"上限の長さまで"}     | ${"あ".repeat(CHAT_DRAFT.maxLength)}     | ${"あ".repeat(CHAT_DRAFT.maxLength)}
+    ${"上限の長さを超える"} | ${"あ".repeat(CHAT_DRAFT.maxLength + 1)} | ${"あ".repeat(CHAT_DRAFT.maxLength)}
+  `("「$case」の場合、上限の長さまでを下書きにすること", ({ draft, expected }: UpdateCase) => {
+    const store = createStore();
+
+    store.set(updateChatDraftAtom, draft);
+
+    expect(store.get(chatDraftAtom)).toBe(expected);
+  });
+});
+
+describe("isChatDraftEmptyAtom", () => {
+  test.each`
+    case                | draft           | expected
+    ${"何も無い"}       | ${""}           | ${true}
+    ${"空白と改行だけ"} | ${" \n　"}      | ${true}
+    ${"文がある"}       | ${"こんにちは"} | ${false}
+  `("「$case」の場合、$expected を返すこと", ({ draft, expected }: EmptyCase) => {
+    const store = createStore();
+
+    store.set(updateChatDraftAtom, draft);
+
+    expect(store.get(isChatDraftEmptyAtom)).toBe(expected);
+  });
+});
+
+describe("clearChatDraftAtom", () => {
+  test("下書きを空に戻すこと", () => {
+    const store = createStore();
+    store.set(updateChatDraftAtom, "こんにちは");
+
+    store.set(clearChatDraftAtom);
+
+    expect(store.get(chatDraftAtom)).toBe("");
+  });
+});
