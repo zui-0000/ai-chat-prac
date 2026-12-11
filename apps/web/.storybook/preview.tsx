@@ -45,7 +45,7 @@ const preview: Preview = {
   decorators: [
     (Story, { globals }) => {
       applyColorScheme(globals.colorScheme);
-      // ストアを渡さないと、Provider がストーリーごとに新しいストアを作る。ストーリーの間で atom の値が混ざらない
+      // ストアを渡さないと、Provider がストーリーごとに新しいストアを作る。ストーリーの間で atom の値が混ざらない（storage に置く atom を除く）
       return (
         <JotaiProvider>
           <Story />
