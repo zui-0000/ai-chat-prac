@@ -6,7 +6,8 @@
 
 - jotai を選んだ理由と、ストア・devtools の決めごと: [ライブラリ関連/ADR-10（画面をまたぐ UI の状態に jotai を採用）](../../../../../docs/adr/ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)
 - フォルダの名前と分け方: [設計関連/ADR-15（atom のフォルダは atoms とし機能ごとに分ける）](../../../../../docs/adr/設計関連/ADR-15-atomのフォルダはatomsとし機能ごとに分ける.md)
-- storage の選び方とキーの置き場所: [設計関連/ADR-16（ブラウザに残す値は sessionStorage に置きキーは constants に集める）](../../../../../docs/adr/設計関連/ADR-16-ブラウザに残す値はsessionStorageに置きキーはconstantsに集める.md)
+- storage の選び方: [設計関連/ADR-16（読み込み直しで残す UI の状態は sessionStorage に置く）](../../../../../docs/adr/設計関連/ADR-16-読み込み直しで残すUIの状態はsessionStorageに置く.md)
+- storage のキーの置き場所: [設計関連/ADR-17（ブラウザに置く値のキーは置き場所ごとに constants に集める）](../../../../../docs/adr/設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)
 
 ## 置き方
 

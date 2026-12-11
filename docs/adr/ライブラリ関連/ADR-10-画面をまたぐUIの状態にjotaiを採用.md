@@ -48,7 +48,7 @@ FE の状態は、置き場所ごとに持ち方が決まっている。サー�
 - 部品は `useAtomValue`・`useSetAtom`・`useAtom` で読む。jotai 3 で増えた `useAtomValueRawSync` は `useSyncExternalStore` で読み、この決定の決め手（Transition と噛み合う）が効かなくなるので使わない
 - 非同期の atom は使わない。サーバーのデータは TanStack Query だけが持つため（設計関連/ADR-12）。同じ理由で、jotai-tanstack-query・`unwrap`・jotai-eager も使わない
 - jotai-family（jotai 3 で `atomFamily` が移った先）は入れない。ID ごとの値は、1 つの atom の中に ID を鍵にしたオブジェクトで持てるため
-- 読み込み直しでも残したい値は、`atomWithStorage` で storage に置く。どの storage に置き、キーをどこで決めるかは、設計関連/ADR-16 で決める
+- 読み込み直しでも残したい値は、`atomWithStorage` で storage に置く。どの storage に置くかは設計関連/ADR-16、キーをどこで決めるかは設計関連/ADR-17 で決める
 
 ### devtools
 
@@ -123,4 +123,4 @@ TanStack の各ライブラリ（Router・Form など）が中で使う、値を
 - [jotai](https://jotai.org/)・[jotai-devtools](https://github.com/jotaijs/jotai-devtools)・[Jotai 3.0 の InfoQ の記事](https://www.infoq.com/news/2026/09/jotai-3-released/)
 - React: [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore)（Transition の中で書き換えたときの動き）
 - [Jotaiで複雑なフロントエンドを構築する実践テクニック](https://ics.media/entry/261210/)（読み取りと書き込みの atom を分け、基になる atom を外に出さない考え方。atom は機能のフォルダに置いているが、ここでは `atoms/` に集める）
-- 関係する ADR: 設計関連/ADR-12（FE は Async React に沿った作りにする）、設計関連/ADR-15（atom のフォルダは atoms とし機能ごとに分ける）、設計関連/ADR-16（ブラウザに残す値は sessionStorage に置きキーは constants に集める）
+- 関係する ADR: 設計関連/ADR-12（FE は Async React に沿った作りにする）、設計関連/ADR-15（atom のフォルダは atoms とし機能ごとに分ける）、設計関連/ADR-16（読み込み直しで残す UI の状態は sessionStorage に置く）、設計関連/ADR-17（ブラウザに置く値のキーは置き場所ごとに constants に集める）
