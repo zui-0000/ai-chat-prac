@@ -43,9 +43,10 @@
 | [ADR-12](./設計関連/ADR-12-FEはAsyncReactに沿った作りにする.md)                           | FE は Async React に沿った作りにする                       | client   | accepted   | 2026-12-09 |
 | [ADR-13](./設計関連/ADR-13-一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする.md) | 一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする | client   | accepted   | 2026-12-10 |
 | [ADR-14](./設計関連/ADR-14-緑を済み・できたことの印にも使う.md)                           | 緑を済み・できたことの印にも使う                           | client   | accepted   | 2026-12-10 |
-| [ADR-15](./設計関連/ADR-15-atomのフォルダはatomsとし機能ごとに分ける.md)                  | atom のフォルダは atoms とし機能ごとに分ける               | client   | accepted   | 2026-12-12 |
+| [ADR-15](./設計関連/ADR-15-atomのフォルダの名前はatomsにする.md)                          | atom のフォルダの名前は atoms にする                       | client   | accepted   | 2026-12-12 |
 | [ADR-16](./設計関連/ADR-16-読み込み直しで残すUIの状態はsessionStorageに置く.md)           | 読み込み直しで残す UI の状態は sessionStorage に置く       | client   | accepted   | 2026-12-12 |
 | [ADR-17](./設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)    | ブラウザに置く値のキーは置き場所ごとに constants に集める  | client   | accepted   | 2026-12-12 |
+| [ADR-18](./設計関連/ADR-18-atomは機能ごとのフォルダにatomごとのファイルで置く.md)         | atom は機能ごとのフォルダに atom ごとのファイルで置く      | client   | accepted   | 2026-12-12 |
 
 <!--
 カテゴリを追加したら、ここに見出しと表を足す。
