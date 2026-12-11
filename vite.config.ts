@@ -54,6 +54,7 @@ export default defineConfig({
       eqeqeq: ["error", "always"],
       "prefer-const": "error",
       "no-param-reassign": ["error", { props: true }],
+      "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
     },
     overrides: [
       {
@@ -103,6 +104,12 @@ export default defineConfig({
               ],
             },
           ],
+        },
+      },
+      {
+        files: ["**/__tests__/**", "**/__setup__/**"],
+        rules: {
+          "typescript/consistent-type-assertions": "off",
         },
       },
     ],
