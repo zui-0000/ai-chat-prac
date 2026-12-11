@@ -1,0 +1,36 @@
+# atoms
+
+画面をまたぐ UI の状態（入力の下書き、開いているパネルなど）を、jotai の atom で置くフォルダ。サーバーのデータは TanStack Query が持つので、ここに置かない。
+
+## 置き方
+
+```text
+atoms/
+├── chat/
+│   ├── chatDraftAtom.ts
+│   └── __tests__/chatDraftAtom.test.ts
+└── sidebar/
+    ├── isSidebarOpenAtom.ts
+    ├── sidebarWidthAtom.ts
+    └── resetSidebarAtom.ts      2 つの atom にまたがる書き込み専用の atom
+```
+
+- `atoms/<ドメイン>/<atom の名前>.ts` に置く。atom が 1 つだけのドメインでも、フォルダを切る
+- 1 ファイルに、基になる atom を 1 つ置く。それだけを読む派生の atom と、それだけを書く書き込み専用の atom は、同じファイルに置いてよい
+- 2 つ以上の atom にまたがる atom は、その atom の名前で別のファイルにし、同じドメインのフォルダに置く
+- 更新に決まりがあるとき（長さをそろえる、いくつかをまとめて変える）は、基になる atom を export せず、読み取り用と書き込み専用の atom だけを出す（`chat/chatDraftAtom.ts`）
+- テストは、派生や書き込みに処理を持つ atom にだけ書き、ドメインのフォルダの `__tests__/` に置く
+
+## 名前
+
+- atom は `〜Atom` で終える。真偽値は `is` で始める（`isSidebarOpenAtom`）
+- 名前からドメインを外さない（`sidebar/` の中でも `isOpenAtom` にしない）。使う側では名前しか見えないため
+- 書き込み専用の atom は、何をするかの動詞から始める（`clearChatDraftAtom`）
+- atom には、devtools で見分けられるよう `debugLabel` に同じ名前を付ける（export しない atom も）
+
+## 置かないもの
+
+- API の応答や、それを写したもの
+- 非同期の atom（Promise を返す atom）
+- 部品の中だけで済む状態（`useState` で持つ）
+- 共有や読み込み直しで残したい状態（URL の search に置く）
