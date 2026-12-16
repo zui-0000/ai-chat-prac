@@ -2,6 +2,7 @@ name: PR の大きさ
 
 on:
   pull_request:
+    # base を変えたときの edited は足さない。タイトルを直した edited が、下の concurrency でプッシュのぶんの実行を取り消すため
     types: [opened, synchronize, reopened]
 
 permissions: {}
@@ -39,7 +40,7 @@ jobs:
           set -euo pipefail
 
           files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" --jq '.[] | [.filename, .additions + .deletions] | @tsv')
-          generated=$(cut -f1 <<<"$files" | git check-attr linguist-generated --stdin | awk -F': ' '$3 == "set" { print $1 }')
+          generated=$(cut -f1 <<<"$files" | git -c core.quotePath=false check-attr linguist-generated --stdin | awk -F': ' '$3 == "set" { print $1 }')
           lines=$(awk -F'\t' 'NR == FNR { skip[$0] = 1; next } !($1 in skip) { sum += $2 } END { print sum + 0 }' \
             <(printf '%s\n' "$generated") <(printf '%s\n' "$files"))
 
@@ -55,7 +56,7 @@ jobs:
           current=$(gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" --jq '.[].name')
           while IFS= read -r name; do
             if [[ $name == size:* && $name != "$label" ]]; then
-              gh api -X DELETE "repos/$GH_REPO/issues/$PR_NUMBER/labels/${name//:/%3A}" >/dev/null
+              gh api -X DELETE "repos/$GH_REPO/issues/$PR_NUMBER/labels/${name//:/%3A}" >/dev/null || echo "::warning::${name} を外せなかった"
             fi
           done <<<"$current"
           if ! grep -qxF "$label" <<<"$current"; then
