@@ -1,0 +1,63 @@
+name: PR の大きさ
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  size:
+    name: size
+    # フォークの PR では GITHUB_TOKEN が読むだけになり、ラベルを付けられずに落ちるので、同じリポジトリの PR だけで動かす
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write # PR のラベルの付け外し
+    steps:
+      - name: 数えないファイルを決める .gitattributes だけを checkout する
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .gitattributes
+          sparse-checkout-cone-mode: false
+
+      - name: 大きさのラベルを付ける
+        env:
+          # GITHUB_TOKEN の操作は別のワークフローを起動しないので、labeled で動く claude-review は起きない
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        # gh pr edit は GraphQL で Projects の欄まで読み、pull-requests: write だけでは落ちる
+        run: |
+          set -euo pipefail
+
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" --jq '.[] | [.filename, .additions + .deletions] | @tsv')
+          generated=$(cut -f1 <<<"$files" | git check-attr linguist-generated --stdin | awk -F': ' '$3 == "set" { print $1 }')
+          lines=$(awk -F'\t' 'NR == FNR { skip[$0] = 1; next } !($1 in skip) { sum += $2 } END { print sum + 0 }' \
+            <(printf '%s\n' "$generated") <(printf '%s\n' "$files"))
+
+          if ((lines >= 1000)); then label=size:XXL
+          elif ((lines >= 500)); then label=size:XL
+          elif ((lines >= 100)); then label=size:L
+          elif ((lines >= 30)); then label=size:M
+          elif ((lines >= 10)); then label=size:S
+          else label=size:XS
+          fi
+          echo "${lines} 行（linguist-generated のファイルを除く）: ${label}"
+
+          current=$(gh api "repos/$GH_REPO/issues/$PR_NUMBER/labels" --jq '.[].name')
+          while IFS= read -r name; do
+            if [[ $name == size:* && $name != "$label" ]]; then
+              gh api -X DELETE "repos/$GH_REPO/issues/$PR_NUMBER/labels/${name//:/%3A}" >/dev/null
+            fi
+          done <<<"$current"
+          if ! grep -qxF "$label" <<<"$current"; then
+            gh api -X POST "repos/$GH_REPO/issues/$PR_NUMBER/labels" -f "labels[]=$label" >/dev/null
+          fi
