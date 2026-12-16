@@ -1,0 +1,5 @@
+# GitHub の PR の差分で最初から閉じる
+pnpm-lock.yaml linguist-generated
+.github/workflows/actions.lock linguist-generated
+apps/web/src/client/routeTree.gen.ts linguist-generated
+apps/web/src/server/db/migrations/meta/** linguist-generated
