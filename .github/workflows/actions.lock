@@ -17,6 +17,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
         - 'anthropics/claude-code-action@v1.0.296'
+    '.github/workflows/pr-size.yaml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/pr-title.yaml':
         - 'actions/checkout@v7.0.1'
         - 'voidzero-dev/setup-vp@v1.22.1'
