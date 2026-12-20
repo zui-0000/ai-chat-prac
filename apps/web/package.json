@@ -46,7 +46,6 @@
     "jsdom": "catalog:",
     "msw": "catalog:",
     "oxc-transform-react": "catalog:",
-    "react-docgen": "catalog:",
     "storybook": "catalog:",
     "stylelint": "catalog:",
     "stylelint-value-no-unknown-custom-properties": "catalog:",
