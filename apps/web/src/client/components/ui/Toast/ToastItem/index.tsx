@@ -23,7 +23,12 @@ export const ToastItem = ({ toast }: ToastItemProps) => (
       )}
     </div>
     <div className={styles.close}>
+      {/*
+        Base UI は、知らせるときに「閉じる」まで読まれないよう、マウスを乗せるかフォーカスが入るまで aria-hidden にする。
+        読み上げで閉じるボタンを見つけられないほうが困るので外す。割り込んで読むエラーのトーストは、親ごと隠れるので変わらない
+      */}
       <BaseToast.Close
+        aria-hidden={false}
         render={
           <IconButton aria-label="閉じる">
             <XIcon />
