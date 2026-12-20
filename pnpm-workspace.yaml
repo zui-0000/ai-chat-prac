@@ -20,35 +20,35 @@ catalogMode: prefer
 savePrefix: ""
 
 catalog:
-  "@base-ui/react": 1.9.0
+  "@base-ui/react": 1.10.0
   "@commitlint/cli": 21.3.0
   "@commitlint/config-conventional": 21.3.0
   "@commitlint/types": 21.3.0
   "@fontsource-variable/jetbrains-mono": 5.3.1
-  "@orpc/client": 1.17.3
-  "@orpc/contract": 1.17.3
-  "@orpc/server": 1.17.3
-  "@orpc/tanstack-query": 1.17.3
+  "@orpc/client": 1.17.4
+  "@orpc/contract": 1.17.4
+  "@orpc/server": 1.17.4
+  "@orpc/tanstack-query": 1.17.4
   "@storybook/addon-a11y": 11.0.7
   "@storybook/addon-docs": 11.0.7
   "@storybook/addon-mcp": 11.0.7
   "@storybook/react-vite": 11.0.7
-  "@swc/core": 1.16.30
+  "@swc/core": 1.16.31
   "@tanstack/highlight": 1.2.12
-  "@tanstack/markdown": 1.2.1
-  "@tanstack/react-query": 5.108.7
+  "@tanstack/markdown": 1.2.3
+  "@tanstack/react-query": 5.108.9
   "@tanstack/react-router": 1.171.0
   "@tanstack/router-plugin": 1.170.1
   "@testing-library/react": 16.3.3
-  "@types/node": 26.6.11
-  "@types/react": 19.3.3
+  "@types/node": 26.6.12
+  "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
   "@vitejs/plugin-react": 6.3.1
   "@vitest/coverage-v8": 5.1.2
   dependency-cruiser: 18.9.1
-  jsdom: 31.0.1
-  lucide-react: 1.89.0
-  msw: 3.0.10
+  jsdom: 31.3.0
+  lucide-react: 1.94.0
+  msw: 3.0.12
   oxc-transform-react: 0.156.0
   react: 19.3.1
   react-dom: 19.3.1
@@ -63,7 +63,7 @@ catalog:
   # プラグインの vite の peer の範囲をそのまま満たすので、検査を緩めなくてよい
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
-  void: 1.14.0
+  void: 1.18.1
   vitest: 5.1.2
   jotai: 3.1.0
   jotai-devtools: 0.15.1
