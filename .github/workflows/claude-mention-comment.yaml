@@ -1,0 +1,42 @@
+name: Claude Mention Comment
+
+# このワークフローは PR の側の YAML で動くので、秘密の値を渡さない
+on:
+  pull_request_review_comment:
+    types: [created, edited]
+
+permissions: {}
+
+jobs:
+  start:
+    name: start
+    # 公開のリポジトリでだれでもコメントできるので絞る。名前は変えられ、空いた名前をほかの人が取れるので、ID で比べる。
+    # 書き込み権限があればほかの人のコメントも直せるので、直した人（sender）も比べる
+    if: >-
+      github.event.comment.user.id == github.repository_owner_id &&
+      github.event.sender.id == github.repository_owner_id &&
+      contains(github.event.comment.body, '@claude') &&
+      (github.event.action == 'created' || !contains(github.event.changes.body.from, '@claude')) &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+      pull-requests: write
+    steps:
+      - name: 呼んだコメントに印を付ける
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh api "repos/$REPO/pulls/comments/$COMMENT_ID/reactions" -f content=eyes --silent
+
+      # GITHUB_TOKEN の操作はふつうワークフローを起動しないが、workflow_dispatch は例外
+      - name: 答えるワークフローを起動する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REF: ${{ github.event.repository.default_branch }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: gh workflow run claude-mention.yaml --ref "$REF" -f comment="$COMMENT_ID"
