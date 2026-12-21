@@ -1,312 +1,254 @@
 name: Claude Review
+run-name: "PR #${{ inputs.pr }} (${{ inputs.mode }})"
 
-# pull_request_target は使わない。秘密の値を持ったまま、フォークの PR のコードを扱うことになるため
+# 秘密の値は Environment に置き、既定のブランチだけで使えるようにしている。
+# pull_request で動かすと、PR の側の YAML で動くので使えない。ラベルは claude-review-label.yaml が受けて、これを起動する
 on:
-  pull_request:
-    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR の番号
+        type: number
+        required: true
+      mode:
+        description: 最初のレビューか、直したあとの再確認か
+        type: choice
+        options: [review, re-review]
+        required: true
 
 permissions: {}
 
+concurrency:
+  group: claude-review-${{ inputs.pr }}
+  cancel-in-progress: true
+
+env:
+  MODE: ${{ inputs.mode }}
+  PR: ${{ inputs.pr }}
+  REPO: ${{ github.repository }}
+
 jobs:
+  # App の秘密鍵を Claude が動くジョブに渡すと、ランナーのメモリから読まれうるので、鍵を使う処理は別のジョブに置く
+  review-start:
+    name: review-start
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: claude
+      # デプロイではないので、記録を残さない（Environment の秘密の値は使える）
+      deployment: false
+    permissions:
+      pull-requests: read
+    outputs:
+      head-sha: ${{ steps.pr.outputs.head-sha }}
+      base-ref: ${{ steps.pr.outputs.base-ref }}
+      app-slug: ${{ steps.app-token.outputs.app-slug }}
+      comment-id: ${{ steps.comment.outputs.id }}
+    steps:
+      - name: スクリプトを取り出す
+        timeout-minutes: 5
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/${{ secrets.REVIEW_TOOLS_REPO }}
+          ssh-key: ${{ secrets.REVIEW_TOOLS_DEPLOY_KEY }}
+          path: tools
+          persist-credentials: false
+
+      - name: スクリプトのフォルダへのリンクを作る
+        run: ln -s "$PWD/$(find tools -type d -path '*/review/ci/claude-review')" "$RUNNER_TEMP/claude-review"
+
+      # 書き込みできる人なら、claude-review-label.yaml を通さずに好きな番号で起動できるので、そこで見た条件も確かめ直す
+      - id: pr
+        name: レビューしてよい PR かを確かめる
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$RUNNER_TEMP/claude-review/check-pr.sh"
+
+      - id: app-token
+        name: PR に書き込むトークンを作る
+        timeout-minutes: 2
+        uses: actions/create-github-app-token@v3.5.0
+        with:
+          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+
+      - id: comment
+        name: レビュー中のコメントを付ける
+        timeout-minutes: 2
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: bash "$RUNNER_TEMP/claude-review/start-comment.sh"
+
   review:
     name: review
-    # フォークの PR には秘密の値が渡らないので、同じリポジトリのブランチの PR だけで動かす。
-    # レビューの手順は PR の状態と向き先を見ず、既定のブランチとの差分を取るので、
-    # 既定のブランチに向いた、開いていて下書きでない PR だけにする
-    if: >-
-      github.event.label.name == 'claude-review' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == github.event.repository.default_branch &&
-      github.event.pull_request.state == 'open' &&
-      !github.event.pull_request.draft
+    needs: review-start
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    # ワークフローに書くと、関係ないラベルを貼っただけで動いているレビューが取り消される
-    concurrency:
-      group: claude-review-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    # Claude に渡すトークンは読むだけ。PR に書くのは App のトークンで、Claude には渡さない
+    # ジョブの時間切れは取り消しの扱いになり、PR に知らせが出ないので、時間のかかるステップを先に時間切れで落とす
+    timeout-minutes: 40
+    environment:
+      name: claude
+      deployment: false
     permissions:
       contents: read
       pull-requests: read
+    env:
+      # 付けないと、Claude の Bash の環境変数に、Claude の認証のトークンが入る
+      CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
     outputs:
-      claude: ${{ steps.claude.outcome }}
       result: ${{ steps.result.outputs.result }}
-      marker: ${{ steps.marker.outputs.id }}
     steps:
-      # 指摘の行番号を PR の差分と合わせるため、マージ後の形ではなく PR の最新のコミットを置く。
-      # レビューの手順は、既定のブランチとの分かれ目から差分を取るので、履歴を全部取ってくる
-      - uses: actions/checkout@v7.0.1
+      - name: スクリプトを取り出す
+        timeout-minutes: 5
+        uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.repository_owner }}/${{ secrets.REVIEW_TOOLS_REPO }}
+          ssh-key: ${{ secrets.REVIEW_TOOLS_DEPLOY_KEY }}
+          path: tools
+          persist-credentials: false
+
+      # 作業フォルダの中に残すと、次の checkout で消える
+      - name: スクリプトを作業フォルダの外に移して、リンクを作る
+        run: |
+          mv tools "$RUNNER_TEMP/tools"
+          ln -s "$(find "$RUNNER_TEMP/tools" -type d -path '*/review/ci/claude-review')" "$RUNNER_TEMP/claude-review"
+
+      # PR の向き先との差分を取るので、ほかのブランチも含めて履歴を全部取ってくる
+      - name: PR の最新のコミットを取り出す
+        timeout-minutes: 5
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.review-start.outputs.head-sha }}
           fetch-depth: 0
           persist-credentials: false
 
-      # レビューの手順は非公開のリポジトリにある。そのリポジトリだけを、読むだけで取ってくる
-      - id: skills-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          repositories: ${{ secrets.SKILLS_REPO }}
-          permission-contents: read
-
-      # 作業フォルダの中に置くと、まだ追跡していないファイルとしてレビューの差分に混ざるので、外に置く。
-      # 取ってきたら、このトークンはすぐ取り消す（後始末でも取り消す）
-      - name: レビューの手順を取ってくる
+      - id: prepare
+        name: Claude に渡すものを用意する
+        timeout-minutes: 2
         env:
-          GH_TOKEN: ${{ steps.skills-token.outputs.token }}
-          SKILLS: ${{ github.repository_owner }}/${{ secrets.SKILLS_REPO }}
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.review-start.outputs.base-ref }}
+          BOT: ${{ needs.review-start.outputs.app-slug }}
+          TOOLS: ${{ runner.temp }}/tools
+          HIDE_MARKETPLACE: ${{ secrets.REVIEW_TOOLS_MARKETPLACE }}
+        run: bash "$RUNNER_TEMP/claude-review/prepare.sh"
+
+      # 入れないと、Claude の Bash が、/proc からほかのプロセスの環境変数を読める
+      - name: Claude の Bash を隔離する道具を入れる
+        timeout-minutes: 5
+        if: ${{ steps.prepare.outputs.run == 'true' }}
         run: |
-          trap 'gh api -X DELETE installation/token --silent' EXIT
-          gh repo clone "$SKILLS" "$RUNNER_TEMP/skills" -- --depth 1 --quiet
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap socat
+          # 制限したままだと、bubblewrap が隔離した環境を作れない
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
-      # App はレビューを頼む相手にできないので、レビュー中であることをコメントで見せる。付けられなくてもレビューは続ける
-      - id: marker-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          permission-pull-requests: write
-
-      # 印を付けたら、このトークンはすぐ取り消す。Claude が動いているあいだ、書き込めるトークンを残さない。
-      # 後始末でも取り消すので、印を付ける前にジョブが止まってもトークンは残らない（取り消し済みなら警告だけ出る）
-      - id: marker
-        name: レビュー中の印を付ける
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ steps.marker-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          trap 'gh api -X DELETE installation/token --silent' EXIT
-          id=$(gh api "repos/$REPO/issues/$PR/comments" -f body="レビューするわ！まかせなさい！" --jq .id)
-          echo "id=$id" >>"$GITHUB_OUTPUT"
-
-      # 非公開のリポジトリの名前はログに出さないので、秘密の値から渡す（ログでは伏せられる）
       - id: claude
+        name: Claude を動かす
+        if: ${{ steps.prepare.outputs.run == 'true' }}
+        timeout-minutes: 15
         uses: anthropics/claude-code-action@v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          plugin_marketplaces: ${{ runner.temp }}/skills
-          plugins: |
-            review@${{ secrets.SKILLS_MARKETPLACE }}
-            ai-chat-prac@${{ secrets.SKILLS_MARKETPLACE }}
-          # 指摘は構造化出力で受け取る。ファイルを書く道具は禁じる
-          prompt: /review:code medium
-          claude_args: |
-            --model opus
-            --append-system-prompt-file .github/claude-review/persona.md
-            --disallowedTools "Bash(gh pr comment:*)" Edit Write NotebookEdit
-            --json-schema '{"type":"object","properties":{"status":{"type":"string","enum":["reviewed","skipped"]},"skip_reason":{"type":"string"},"summary":{"type":"string"},"findings":{"type":"array","items":{"type":"object","properties":{"path":{"type":"string"},"line":{"type":"integer"},"start_line":{"type":"integer"},"body":{"type":"string"}},"required":["path","line","body"]}}},"required":["status","summary","findings"]}'
+          github_token: ${{ github.token }}
+          # GITHUB_TOKEN で起動すると、起動した人がこのボットになり、書かないと Action が止まる
+          allowed_bots: github-actions[bot]
+          plugin_marketplaces: ${{ steps.prepare.outputs.marketplaces }}
+          plugins: ${{ steps.prepare.outputs.plugins }}
+          prompt: ${{ steps.prepare.outputs.prompt }}
+          claude_args: ${{ steps.prepare.outputs.claude_args }}
 
       # 秘密の値を含む outputs は GitHub が落とすので、名前を伏せてから渡す
       - id: result
-        name: レビューの結果を渡す
+        name: 結果を次のジョブに渡す
+        timeout-minutes: 2
         if: ${{ steps.claude.outcome == 'success' }}
         env:
-          RESULT: ${{ steps.claude.outputs.structured_output }}
-          HIDE_REPO: ${{ secrets.SKILLS_REPO }}
-          HIDE_MARKETPLACE: ${{ secrets.SKILLS_MARKETPLACE }}
-        run: |
-          delimiter="EOF_$(openssl rand -hex 16)"
-          {
-            echo "result<<$delimiter"
-            jq -c -L .github/claude-review --arg repo "$HIDE_REPO" --arg marketplace "$HIDE_MARKETPLACE" \
-              'include "hide-names"; hide_review([$repo, $marketplace])' <<<"$RESULT"
-            echo "$delimiter"
-          } >>"$GITHUB_OUTPUT"
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+          HIDE_REPO: ${{ secrets.REVIEW_TOOLS_REPO }}
+          HIDE_MARKETPLACE: ${{ secrets.REVIEW_TOOLS_MARKETPLACE }}
+        run: bash "$RUNNER_TEMP/claude-review/extract-result.sh"
 
-  # Claude は Bash を使えるので、同じランナーのファイルや道具を書き換えられる。
-  # 書き込める App のトークンは、Claude が動いたランナーでは使わず、新しいランナーのこのジョブで使う
+  # Claude が動いたランナーでは、道具やファイルが書き換えられているかもしれないので、書き込めるトークンは新しいランナーで使う
   review-post:
     name: review-post
-    needs: review
-    # 失敗・取り消しのときも、印を消すために動かす
-    if: ${{ always() && needs.review.result != 'skipped' }}
+    needs: [review-start, review]
+    if: ${{ always() && needs.review-start.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
+    timeout-minutes: 15
+    environment:
+      name: claude
+      deployment: false
+    permissions: {}
+    outputs:
+      reported: ${{ steps.post.outputs.reported }}
+      approved: ${{ steps.post.outputs.approved }}
     steps:
-      # レビューしたコミットのスクリプトを動かす
-      - uses: actions/checkout@v7.0.1
+      - name: スクリプトを取り出す
+        timeout-minutes: 5
+        uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 1
-          persist-credentials: false
-          sparse-checkout: .github/claude-review
-
-      - id: app-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          permission-pull-requests: write
-
-      - name: レビューを PR に出す
-        if: ${{ needs.review.outputs.claude == 'success' }}
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          RESULT: ${{ needs.review.outputs.result }}
-          HIDE_REPO: ${{ secrets.SKILLS_REPO }}
-          HIDE_MARKETPLACE: ${{ secrets.SKILLS_MARKETPLACE }}
-        run: bash .github/claude-review/post-review.sh
-
-      # 失敗・取り消しのときも消す
-      - name: レビュー中の印を消す
-        if: ${{ always() && needs.review.outputs.marker != '' && steps.app-token.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          ID: ${{ needs.review.outputs.marker }}
-        run: gh api -X DELETE "repos/$REPO/issues/comments/$ID" --silent || echo "::warning::印を消せなかった"
-
-  re-review:
-    name: re-review
-    if: >-
-      github.event.label.name == 'claude-re-review' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.state == 'open' &&
-      !github.event.pull_request.draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    concurrency:
-      group: claude-review-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 1
+          repository: ${{ github.repository_owner }}/${{ secrets.REVIEW_TOOLS_REPO }}
+          ssh-key: ${{ secrets.REVIEW_TOOLS_DEPLOY_KEY }}
+          path: tools
           persist-credentials: false
 
-      # 再確認でも、レビューと同じ決まりで見るため、決まりを置いた非公開のリポジトリを読むだけで取ってくる
-      - id: skills-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          repositories: ${{ secrets.SKILLS_REPO }}
-          permission-contents: read
+      - name: スクリプトのフォルダへのリンクを作る
+        run: ln -s "$PWD/$(find tools -type d -path '*/review/ci/claude-review')" "$RUNNER_TEMP/claude-review"
 
-      - name: 決まりを取ってくる
-        env:
-          GH_TOKEN: ${{ steps.skills-token.outputs.token }}
-          SKILLS: ${{ github.repository_owner }}/${{ secrets.SKILLS_REPO }}
-        run: |
-          trap 'gh api -X DELETE installation/token --silent' EXIT
-          gh repo clone "$SKILLS" "$RUNNER_TEMP/skills" -- --depth 1 --quiet
-
-      # slug（App の名前）は、このトークンの出力を使って、App の指摘を見分けるのにも使う
-      - id: marker-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          permission-pull-requests: write
-
-      # 印を付けたら、このトークンはすぐ取り消す。Claude が動いているあいだ、書き込めるトークンを残さない。
-      # 後始末でも取り消すので、印を付ける前にジョブが止まってもトークンは残らない（取り消し済みなら警告だけ出る）
-      - id: marker
-        name: レビュー中の印を付ける
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ steps.marker-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          trap 'gh api -X DELETE installation/token --silent' EXIT
-          id=$(gh api "repos/$REPO/issues/$PR/comments" -f body="再レビューね！まかせなさい！" --jq .id)
-          echo "id=$id" >>"$GITHUB_OUTPUT"
-
-      - id: threads
-        name: まだ解決していない指摘を集める
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          BOT: ${{ steps.marker-token.outputs.app-slug }}
-          OUT: claude-re-review-threads.json
-        run: bash .github/claude-review/collect-threads.sh
-
-      - id: claude
-        if: ${{ steps.threads.outputs.count != '0' }}
-        uses: anthropics/claude-code-action@v1.0.298
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          # レビューの手順は使わないので、決まりだけを入れる
-          plugin_marketplaces: ${{ runner.temp }}/skills
-          plugins: |
-            ai-chat-prac@${{ secrets.SKILLS_MARKETPLACE }}
-          prompt: |
-            前のレビューの指摘が直っているかを、指摘ごとに確かめなさい。
-
-            - 確かめる指摘は `claude-re-review-threads.json` にある。どれも、まだ解決していないレビューのスレッド（id・path・line・最初のコメントの body・返事の replies）
-            - 作業フォルダは、PR の最新のコミット。PR の差分は `gh pr diff ${{ github.event.pull_request.number }}` で見られる
-            - ファイルは書き換えない
-            - `threads` には、ファイルのスレッドを 1 つずつ全部入れる。`id` はファイルの値をそのまま使う
-          claude_args: |
-            --model opus
-            --append-system-prompt-file .github/claude-review/persona.md
-            --allowedTools "Read,Grep,Glob,Bash(gh pr diff:*)"
-            --json-schema '{"type":"object","properties":{"summary":{"type":"string"},"threads":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"fixed":{"type":"boolean"},"comment":{"type":"string"}},"required":["id","fixed","comment"]}}},"required":["summary","threads"]}'
-
-      # 書き込むトークンは Claude が終わってから作る
       - id: app-token
-        if: ${{ always() }}
-        uses: actions/create-github-app-token@v3.4.0
+        name: PR に書き込むトークンを作る
+        timeout-minutes: 2
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
           private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          permission-pull-requests: write
-
-      # スレッドの解決（resolveReviewThread）は Contents の書き込みを求めるので、結果を出すステップだけ別のトークンにする
-      - id: resolver-token
-        if: ${{ steps.claude.outcome == 'success' || steps.claude.outcome == 'skipped' }}
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ vars.REVIEWER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
-          permission-contents: write
+          # この権限が無いと、再確認で直った指摘のスレッドを解決済みにできない
+          permission-contents: ${{ env.MODE == 're-review' && 'write' || '' }}
           permission-pull-requests: write
 
       - id: post
-        name: 再確認の結果を PR に出す
-        if: ${{ steps.claude.outcome == 'success' || steps.claude.outcome == 'skipped' }}
-        env:
-          GH_TOKEN: ${{ steps.resolver-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          REVIEWED: ${{ steps.threads.outputs.reviewed }}
-          THREADS: claude-re-review-threads.json
-          RESULT: ${{ steps.claude.outputs.structured_output }}
-          HIDE_REPO: ${{ secrets.SKILLS_REPO }}
-          HIDE_MARKETPLACE: ${{ secrets.SKILLS_MARKETPLACE }}
-        run: bash .github/claude-review/post-re-review.sh
-
-      # 承認しなかったときだけ外し、直したあとにもう一度貼れるようにする
-      - name: ラベルを外す
-        if: ${{ always() && steps.app-token.outcome == 'success' && steps.post.outputs.approved != 'true' }}
+        name: 結果を PR に出す
+        timeout-minutes: 5
+        # always() が無いと、投稿の途中で次のラベルに取り消されたときに、投稿が途中で切れる
+        if: ${{ always() && steps.app-token.outcome == 'success' && needs.review.result != 'cancelled' }}
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ needs.review-start.outputs.head-sha }}
+          BOT: ${{ steps.app-token.outputs.app-slug }}
+          RESULT: ${{ needs.review.outputs.result }}
+          HIDE_REPO: ${{ secrets.REVIEW_TOOLS_REPO }}
+          HIDE_MARKETPLACE: ${{ secrets.REVIEW_TOOLS_MARKETPLACE }}
+        run: bash "$RUNNER_TEMP/claude-review/post-$MODE.sh"
+
+  # App のトークンを作れなかったときにも動くように、GITHUB_TOKEN を使う
+  finish:
+    name: finish
+    needs: [review-start, review-post]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # workflow_dispatch の実行は PR の Checks に出ないので、知らせないと、失敗に気づけない
+      - name: レビューを終えられなかったことを PR に知らせる
+        if: ${{ contains(needs.*.result, 'failure') && needs.review-post.outputs.reported != 'true' }}
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh pr comment "$PR" --repo "$REPO" --body "レビューを終えられませんでした。[Actions のログ]($RUN_URL)を確かめてください。"
+
+      # 付いたままのラベルは、貼り直しても labeled のイベントが起きない
+      - name: 承認しなかったときに claude-re-review のラベルを外す
+        if: ${{ always() && env.MODE == 're-review' && needs.review-post.outputs.approved != 'true' }}
         run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/claude-re-review" --silent || echo "::warning::ラベルを外せなかった"
 
-      - name: レビュー中の印を消す
-        if: ${{ always() && steps.marker.outputs.id != '' && steps.app-token.outcome == 'success' }}
+      - name: レビュー中のコメントを消す
+        if: ${{ always() && needs.review-start.outputs.comment-id != '' }}
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          REPO: ${{ github.repository }}
-          ID: ${{ steps.marker.outputs.id }}
-        run: gh api -X DELETE "repos/$REPO/issues/comments/$ID" --silent || echo "::warning::印を消せなかった"
+          COMMENT_ID: ${{ needs.review-start.outputs.comment-id }}
+        run: gh api -X DELETE "repos/$REPO/issues/comments/$COMMENT_ID" --silent || echo "::warning::レビュー中のコメントを消せなかった"

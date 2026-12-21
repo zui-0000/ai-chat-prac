@@ -1,0 +1,32 @@
+name: Claude Review Label
+
+# このワークフローは PR の側の YAML で動くので、秘密の値を渡さない
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  start:
+    name: start
+    if: >-
+      contains(fromJSON('["claude-review", "claude-re-review"]'), github.event.label.name) &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch &&
+      github.event.pull_request.state == 'open' &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      # GITHUB_TOKEN の操作はふつうワークフローを起動しないが、workflow_dispatch は例外
+      - name: レビューを起動する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REF: ${{ github.event.repository.default_branch }}
+          PR: ${{ github.event.pull_request.number }}
+          MODE: ${{ github.event.label.name == 'claude-re-review' && 're-review' || 'review' }}
+        run: gh workflow run claude-review.yaml --ref "$REF" -f pr="$PR" -f mode="$MODE"
