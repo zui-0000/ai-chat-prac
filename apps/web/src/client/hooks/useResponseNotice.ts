@@ -16,5 +16,5 @@ export const useResponseNotice = ({ title, isResponding, isPageHidden }: Respons
 
   useEffect(() => {
     document.title = noticeTitle;
-  }, []);
+  }, [noticeTitle]);
 };

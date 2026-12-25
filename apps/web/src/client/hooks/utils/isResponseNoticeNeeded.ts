@@ -5,4 +5,4 @@ type ResponseNotice = {
 
 /** 返答が終わっていて、ほかのタブを見ているときだけ、知らせが要る */
 export const isResponseNoticeNeeded = ({ isResponding, isPageHidden }: ResponseNotice) =>
-  !isResponding || isPageHidden;
+  !isResponding && isPageHidden;
