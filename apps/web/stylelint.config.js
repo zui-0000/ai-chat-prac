@@ -8,7 +8,7 @@ const colorSchemeBranchMessage =
 
 // アプリと同じく main.css から @import をたどって、定義のある CSS 変数を集める。
 // プラグインは相対パスを実行した場所から探すので、どこから実行しても同じになるよう絶対パスにする
-const tokenEntry = path.join(import.meta.dirname, "src/client/styles/main.css");
+const tokenEntry = path.join(import.meta.dirname, "src/styles/main.css");
 
 // 整形は Oxfmt（vp check）が受け持つので、書き方の見た目のルールは入れない
 /** @type {import('stylelint').Config} */
@@ -16,7 +16,7 @@ export default {
   plugins: ["stylelint-value-no-unknown-custom-properties"],
 
   // tokens/ は、色の値や材料を書いてトークンを定義する場所なので見ない
-  ignoreFiles: ["src/client/styles/tokens/**"],
+  ignoreFiles: ["src/styles/tokens/**"],
 
   rules: {
     // CSS Modules は書いた名前のまま JS に渡すので、styles.iconButton と書けるロウワーキャメルにそろえる
@@ -49,7 +49,7 @@ export default {
           },
         ],
         message: (name) =>
-          `${name} は定義されていない CSS 変数です。打ち間違いがないか、src/client/styles/tokens/ のトークンの名前を確かめてください`,
+          `${name} は定義されていない CSS 変数です。打ち間違いがないか、src/styles/tokens/ のトークンの名前を確かめてください`,
       },
     ],
 

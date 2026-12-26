@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-10
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -64,7 +64,7 @@ informed:
 
 ### 確認方法 (Confirmation)
 
-`apps/web/src/client/components/ui/ChatList/` の `index.tsx`（パーツ）と `index.guide.mdx`（組み立て方）。レビューで、`ui/` の部品がデータの配列を props で受け取っていないかを見る。
+`apps/web/src/components/ui/ChatList/` の `index.tsx`（パーツ）と `index.guide.mdx`（組み立て方）。レビューで、`ui/` の部品がデータの配列を props で受け取っていないかを見る。
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 

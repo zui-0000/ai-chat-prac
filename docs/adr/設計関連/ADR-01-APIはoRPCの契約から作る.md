@@ -59,7 +59,7 @@ AI チャットでは、さらに次のことが効いた。
 ### 確認方法 (Confirmation)
 
 - 契約から手続きを 1 つ消すと、BE とモックの BE の両方が型エラーになること
-- `vp run lint:deps` が、FE から BE のコードを読むのを止めること
+- `vp run lint:deps` が、FE から BE のコードを読むのを止めること（ADR-20 でアプリを分け、別のパッケージにすることで守る形に替えた）
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 

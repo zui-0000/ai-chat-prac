@@ -2,7 +2,7 @@
 
 このアプリの見た目の決まり。画面や部品を作る前に読む。
 
-色や大きさの値は、ここには書かない。値は `src/client/styles/tokens/` のトークン（CSS 変数）だけに置き、ここではトークンの名前で指す。
+色や大きさの値は、ここには書かない。値は `src/styles/tokens/` のトークン（CSS 変数）だけに置き、ここではトークンの名前で指す。
 
 ## 1. Visual Theme & Atmosphere
 
@@ -128,7 +128,7 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 
 ## 4. Component Stylings
 
-部品ができたら、その部品の見た目の正しい答えは、部品の CSS（`src/client/components/ui/<部品>/index.module.css`）にする。ここには言葉で書き写さない。
+部品ができたら、その部品の見た目の正しい答えは、部品の CSS（`src/components/ui/<部品>/index.module.css`）にする。ここには言葉で書き写さない。
 
 - 見た目は、Storybook の `UI/<部品>` のストーリーで、状態ごと・配色ごとに見る。いつ使うかは、同じ部品の Guide にある
 - 値と、その値にした理由は、部品の CSS とそのコメントにある

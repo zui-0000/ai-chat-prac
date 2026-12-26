@@ -1,4 +1,4 @@
-import "#/client/styles/main.css";
+import "~/styles/main.css";
 import "./preview.css";
 import type { Preview } from "@storybook/react-vite";
 import { Provider as JotaiProvider } from "jotai/react";

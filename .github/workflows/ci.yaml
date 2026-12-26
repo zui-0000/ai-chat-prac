@@ -75,10 +75,10 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: vp run lint:css
 
-      - name: テスト（client）
-        id: test-client
+      - name: テスト（web）
+        id: test-web
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: vp run test:client:coverage
+        run: vp run test:web:coverage
 
       - name: テスト（server）
         id: test-server
@@ -86,13 +86,13 @@ jobs:
         run: vp run test:server:coverage
 
       # 全体のレポートをジョブのサマリーに出す。PR にはコメントしない
-      - name: カバレッジのレポート（client）
-        if: ${{ !cancelled() && steps.test-client.outcome == 'success' }}
+      - name: カバレッジのレポート（web）
+        if: ${{ !cancelled() && steps.test-web.outcome == 'success' }}
         uses: davelosert/vitest-coverage-report-action@v2.13.2
         with:
-          name: client
-          json-summary-path: apps/web/coverage/client/coverage-summary.json
-          json-final-path: apps/web/coverage/client/coverage-final.json
+          name: web
+          json-summary-path: apps/web/coverage/coverage-summary.json
+          json-final-path: apps/web/coverage/coverage-final.json
           vite-config-path: apps/web/vite.config.ts
           file-coverage-mode: all
           comment-on: none
@@ -102,9 +102,9 @@ jobs:
         uses: davelosert/vitest-coverage-report-action@v2.13.2
         with:
           name: server
-          json-summary-path: apps/web/coverage/server/coverage-summary.json
-          json-final-path: apps/web/coverage/server/coverage-final.json
-          vite-config-path: apps/web/vite.config.ts
+          json-summary-path: apps/server/coverage/coverage-summary.json
+          json-final-path: apps/server/coverage/coverage-final.json
+          vite-config-path: apps/server/vite.config.ts
           file-coverage-mode: all
           comment-on: none
 
@@ -145,7 +145,7 @@ jobs:
 
       # ジョブのログの最後から、サマリーのカバレッジのレポートへ飛べるようにする
       - name: カバレッジのレポートのリンク
-        if: ${{ !cancelled() && (steps.test-client.outcome == 'success' || steps.test-server.outcome == 'success') }}
+        if: ${{ !cancelled() && (steps.test-web.outcome == 'success' || steps.test-server.outcome == 'success') }}
         env:
           REPORT_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

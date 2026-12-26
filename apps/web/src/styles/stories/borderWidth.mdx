@@ -1,0 +1,13 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import tokenCss from "~/styles/tokens/borderWidth.css?raw";
+
+import { ScaleTokens } from "./blocks/ScaleTokens";
+
+<Meta title="DesignTokens/BorderWidth" />
+
+# 線の太さ
+
+`src/styles/tokens/borderWidth.css` のトークン。見本は、その太さの線で囲んだ四角。
+
+<ScaleTokens css={tokenCss} prefix="--border-width-" kind="borderWidth" />

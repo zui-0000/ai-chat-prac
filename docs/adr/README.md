@@ -16,38 +16,40 @@
 | ----------------------------------------------------------------------------- | ------------------------------------------- | -------- | ---------- | ---------- |
 | [ADR-01](./ライブラリ関連/ADR-01-土台にVoidを採用.md)                         | 土台に Void を採用                          | all      | accepted   | 2026-11-08 |
 | [ADR-02](./ライブラリ関連/ADR-02-型チェックにtsrsを採用.md)                   | 型チェックに tsrs を採用                    | all      | accepted   | 2026-11-08 |
-| [ADR-03](./ライブラリ関連/ADR-03-部品にBaseUIとCSSModulesを採用.md)           | 部品に Base UI と CSS Modules を採用        | client   | accepted   | 2026-11-14 |
+| [ADR-03](./ライブラリ関連/ADR-03-部品にBaseUIとCSSModulesを採用.md)           | 部品に Base UI と CSS Modules を採用        | web      | accepted   | 2026-11-14 |
 | [ADR-04](./ライブラリ関連/ADR-04-認証にBetterAuthを採用し最初の版に入れる.md) | 認証に Better Auth を採用し最初の版に入れる | all      | accepted   | 2026-11-15 |
 | [ADR-05](./ライブラリ関連/ADR-05-契約のスキーマにvalibotを採用.md)            | 契約のスキーマに valibot を採用             | contract | accepted   | 2026-11-23 |
-| [ADR-06](./ライブラリ関連/ADR-06-clientの単体テストはjsdomで動かす.md)        | client の単体テストは jsdom で動かす        | client   | accepted   | 2026-11-26 |
-| [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                   | アイコンに Lucide を採用                    | client   | accepted   | 2026-11-26 |
-| [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)   | 返答の Markdown に TanStack Markdown を採用 | client   | accepted   | 2026-12-05 |
-| [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)  | コードの色付けに TanStack Highlight を採用  | client   | accepted   | 2026-12-05 |
-| [ADR-10](./ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)        | 画面をまたぐ UI の状態に jotai を採用       | client   | accepted   | 2026-12-11 |
+| [ADR-06](./ライブラリ関連/ADR-06-webの単体テストはjsdomで動かす.md)           | web の単体テストは jsdom で動かす           | web      | accepted   | 2026-11-26 |
+| [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                   | アイコンに Lucide を採用                    | web      | accepted   | 2026-11-26 |
+| [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)   | 返答の Markdown に TanStack Markdown を採用 | web      | accepted   | 2026-12-05 |
+| [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)  | コードの色付けに TanStack Highlight を採用  | web      | accepted   | 2026-12-05 |
+| [ADR-10](./ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)        | 画面をまたぐ UI の状態に jotai を採用       | web      | accepted   | 2026-12-11 |
 
 ### 設計関連
 
 | #                                                                                               | タイトル                                                           | 対象     | ステータス | 決定日     |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ---------- | ---------- |
 | [ADR-01](./設計関連/ADR-01-APIはoRPCの契約から作る.md)                                          | API は oRPC の契約から作る                                         | contract | accepted   | 2026-11-08 |
-| [ADR-02](./設計関連/ADR-02-開発サーバーの画面はいつもモックのBEと話す.md)                       | 開発サーバーの画面はいつもモックの BE と話す                       | client   | accepted   | 2026-11-08 |
+| [ADR-02](./設計関連/ADR-02-開発サーバーの画面はいつもモックのBEと話す.md)                       | 開発サーバーの画面はいつもモックの BE と話す                       | web      | accepted   | 2026-11-08 |
 | [ADR-03](./設計関連/ADR-03-GenerativeUIはカタログ型にする.md)                                   | Generative UI はカタログ型にする                                   | all      | accepted   | 2026-11-14 |
 | [ADR-04](./設計関連/ADR-04-識別子はUUIDv7とし公開IDも兼ねる.md)                                 | 識別子は UUIDv7 とし公開 ID も兼ねる                               | all      | accepted   | 2026-11-23 |
 | [ADR-05](./設計関連/ADR-05-日時はDateで運びDBにはUNIXミリ秒で持つ.md)                           | 日時は Date で運び DB には UNIX ミリ秒で持つ                       | all      | accepted   | 2026-11-23 |
 | [ADR-06](./設計関連/ADR-06-ほかのサイトからの書き込みはオリジンを見て弾く.md)                   | ほかのサイトからの書き込みはオリジンを見て弾く                     | server   | accepted   | 2026-11-23 |
-| [ADR-07](./設計関連/ADR-07-見た目は暗い面を赤い線で囲み緑は1か所にする.md)                      | 見た目は暗い面を赤い線で囲み緑は 1 か所にする                      | client   | accepted   | 2026-11-24 |
-| [ADR-08](./設計関連/ADR-08-見た目の部品は機能を知らなければuiに置く.md)                         | 見た目の部品は機能を知らなければ ui に置く                         | client   | accepted   | 2026-11-25 |
-| [ADR-09](./設計関連/ADR-09-重なりはDOMの順で決めz-indexは10刻みのトークンにする.md)             | 重なりは DOM の順で決め z-index は 10 刻みのトークンにする         | client   | accepted   | 2026-12-04 |
-| [ADR-10](./設計関連/ADR-10-uiの部品はほかの部品を読むかで分けない.md)                           | ui の部品はほかの部品を読むかで分けない                            | client   | accepted   | 2026-12-07 |
-| [ADR-11](./設計関連/ADR-11-部品の名前はshadcnを手本にする.md)                                   | 部品の名前は shadcn を手本にする                                   | client   | accepted   | 2026-12-08 |
-| [ADR-12](./設計関連/ADR-12-FEはAsyncReactに沿った作りにする.md)                                 | FE は Async React に沿った作りにする                               | client   | accepted   | 2026-12-09 |
-| [ADR-13](./設計関連/ADR-13-一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする.md)       | 一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする         | client   | accepted   | 2026-12-10 |
-| [ADR-14](./設計関連/ADR-14-緑を済み・できたことの印にも使う.md)                                 | 緑を済み・できたことの印にも使う                                   | client   | accepted   | 2026-12-10 |
-| [ADR-15](./設計関連/ADR-15-atomのフォルダの名前はatomsにする.md)                                | atom のフォルダの名前は atoms にする                               | client   | accepted   | 2026-12-12 |
-| [ADR-16](./設計関連/ADR-16-読み込み直しで残すUIの状態はsessionStorageに置く.md)                 | 読み込み直しで残す UI の状態は sessionStorage に置く               | client   | accepted   | 2026-12-12 |
-| [ADR-17](./設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)          | ブラウザに置く値のキーは置き場所ごとに constants に集める          | client   | accepted   | 2026-12-12 |
-| [ADR-18](./設計関連/ADR-18-atomは機能ごとのフォルダにatomごとのファイルで置く.md)               | atom は機能ごとのフォルダに atom ごとのファイルで置く              | client   | accepted   | 2026-12-12 |
-| [ADR-19](./設計関連/ADR-19-ブラウザに置く値のキーはai-chat.を頭に付けロウワーキャメルで書く.md) | ブラウザに置く値のキーは ai-chat. を頭に付けロウワーキャメルで書く | client   | accepted   | 2026-12-12 |
+| [ADR-07](./設計関連/ADR-07-見た目は暗い面を赤い線で囲み緑は1か所にする.md)                      | 見た目は暗い面を赤い線で囲み緑は 1 か所にする                      | web      | accepted   | 2026-11-24 |
+| [ADR-08](./設計関連/ADR-08-見た目の部品は機能を知らなければuiに置く.md)                         | 見た目の部品は機能を知らなければ ui に置く                         | web      | accepted   | 2026-11-25 |
+| [ADR-09](./設計関連/ADR-09-重なりはDOMの順で決めz-indexは10刻みのトークンにする.md)             | 重なりは DOM の順で決め z-index は 10 刻みのトークンにする         | web      | accepted   | 2026-12-04 |
+| [ADR-10](./設計関連/ADR-10-uiの部品はほかの部品を読むかで分けない.md)                           | ui の部品はほかの部品を読むかで分けない                            | web      | accepted   | 2026-12-07 |
+| [ADR-11](./設計関連/ADR-11-部品の名前はshadcnを手本にする.md)                                   | 部品の名前は shadcn を手本にする                                   | web      | accepted   | 2026-12-08 |
+| [ADR-12](./設計関連/ADR-12-FEはAsyncReactに沿った作りにする.md)                                 | FE は Async React に沿った作りにする                               | web      | accepted   | 2026-12-09 |
+| [ADR-13](./設計関連/ADR-13-一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする.md)       | 一覧の部品は入れ物と行をパーツに分け並べるのは使う側にする         | web      | accepted   | 2026-12-10 |
+| [ADR-14](./設計関連/ADR-14-緑を済み・できたことの印にも使う.md)                                 | 緑を済み・できたことの印にも使う                                   | web      | accepted   | 2026-12-10 |
+| [ADR-15](./設計関連/ADR-15-atomのフォルダの名前はatomsにする.md)                                | atom のフォルダの名前は atoms にする                               | web      | accepted   | 2026-12-12 |
+| [ADR-16](./設計関連/ADR-16-読み込み直しで残すUIの状態はsessionStorageに置く.md)                 | 読み込み直しで残す UI の状態は sessionStorage に置く               | web      | accepted   | 2026-12-12 |
+| [ADR-17](./設計関連/ADR-17-ブラウザに置く値のキーは置き場所ごとにconstantsに集める.md)          | ブラウザに置く値のキーは置き場所ごとに constants に集める          | web      | accepted   | 2026-12-12 |
+| [ADR-18](./設計関連/ADR-18-atomは機能ごとのフォルダにatomごとのファイルで置く.md)               | atom は機能ごとのフォルダに atom ごとのファイルで置く              | web      | accepted   | 2026-12-12 |
+| [ADR-19](./設計関連/ADR-19-ブラウザに置く値のキーはai-chat.を頭に付けロウワーキャメルで書く.md) | ブラウザに置く値のキーは ai-chat. を頭に付けロウワーキャメルで書く | web      | accepted   | 2026-12-12 |
+| [ADR-20](./設計関連/ADR-20-FEとBEを別のアプリに分け1つのWorkerで配る.md)                        | FE と BE を別のアプリに分け 1 つの Worker で配る                   | all      | accepted   | 2026-12-26 |
+| [ADR-21](./設計関連/ADR-21-importのエイリアスはtsconfigのpathsで作り拡張子を書かない.md)        | import のエイリアスは tsconfig の paths で作り拡張子を書かない     | all      | accepted   | 2026-12-26 |
 
 <!--
 カテゴリを追加したら、ここに見出しと表を足す。
@@ -65,7 +67,7 @@
 ---
 status: {proposed | rejected | accepted | deprecated | superseded by ...}
 date: {YYYY-MM-DD}
-scope: {all | client | server | contract}
+scope: {all | web | server | contract}
 decision-makers: {決定した人}
 consulted: {意見を求めた相手（双方向のやりとりがあった人）}
 informed: {結果を共有する相手（一方向）}
@@ -104,8 +106,8 @@ informed: {結果を共有する相手（一方向）}
 | 値         | 意味                                                        |
 | ---------- | ----------------------------------------------------------- |
 | `all`      | リポジトリ全体。土台・ツール・FE と BE の両方に効く決定など |
-| `client`   | `apps/web/src/client` だけ                                  |
-| `server`   | `apps/web/src/server` だけ                                  |
+| `web`      | `apps/web` だけ                                             |
+| `server`   | `apps/server` だけ                                          |
 | `contract` | `packages/contract` が主題。両端に効くが決定は契約側にある  |
 
 **層でフォルダを分けない。** 分類はトピック（ライブラリ / 設計など）の 1 軸に保ち、
@@ -155,6 +157,9 @@ ADR-{NN}-{タイトル}.md
 | `superseded by ライブラリ関連/ADR-05` | 別の ADR に置き換わった |
 
 新しい ADR 側には、何を覆したのかを書く。
+
+一部の行だけが別の ADR に置き換わったときは、その行を当時のまま残し、「（ADR-08 で置き換えた）」のように注を付ける。
+フォルダを動かしたときは、今も生きている行のパスを、今のパスに書き換える（決めた中身は変えない）。
 
 ### 書く粒度
 

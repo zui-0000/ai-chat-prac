@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-11-14
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -37,7 +37,7 @@ AI チャット向けの UI ライブラリはいくつかあるが、どれも 
 
 決め手は、**振る舞いは Base UI に任せ、見た目はトークンと CSS Modules で、元にするデザインシステムの作り方のまま書ける**こと。チャットの見た目も、素の CSS（`field-sizing`・`overflow-anchor`・`@starting-style`・View Transitions・コンテナークエリ・`light-dark()`）で作れる。
 
-- 部品は `apps/web/src/client/components/` に置き、別のパッケージ（`packages/ui`）には分けない
+- 部品は `apps/web/src/components/` に置き、別のパッケージ（`packages/ui`）には分けない
 - 部品の状態とアニメーションは、Base UI が付ける data 属性で CSS に書く
 
 ### 結果 (Consequences)
