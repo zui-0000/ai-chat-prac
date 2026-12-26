@@ -30,8 +30,8 @@ AI チャットを、いずれ Cloudflare で動かしたい。元にした desi
 
 決め手は、**`void deploy` の 1 つで、ビルド・リソースの用意・マイグレーション・アップロードまで済む**こと。使うリソースは import から推測されるので、`wrangler.jsonc` を手で書かなくてよい。
 
-- FE は `apps/web/src/client/`、BE は `apps/web/src/server/` に置く
-- Void が読むのは `src/server` の下だけにする（`sourceDir`）。`src` にすると `src/routes` が API のルートになり、TanStack Router のルートとぶつかる
+- FE は `apps/web/src/client/`、BE は `apps/web/src/server/` に置く（置き場所は設計関連/ADR-20 で置き換えた）
+- Void が読むのは `src/server` の下だけにする（`sourceDir`）。`src` にすると `src/routes` が API のルートになり、TanStack Router のルートとぶつかる（設計関連/ADR-20 で置き換えた）
 
 ### 結果 (Consequences)
 
@@ -39,7 +39,7 @@ AI チャットを、いずれ Cloudflare で動かしたい。元にした desi
 - Good, because workerd とローカルの D1 で、本番と同じランタイムで動く。FE と同じオリジンなので CORS の設定も要らない
 - Good, because ツールチェーンの既定が Vite+ で、検査・テスト・ビルドを `vp` 1 つで回せる
 - Bad, because BE を FE と別にデプロイ・スケールできない
-- Bad, because Void の作法に寄せることになる。Void の plugin は今いるフォルダを自分のアプリとみなすので、テストや検査は `apps/web` の中で動かす
+- Bad, because Void の作法に寄せることになる。Void の plugin は今いるフォルダを自分のアプリとみなすので、テストや検査は `apps/web` の中で動かす（設計関連/ADR-20 からは、それぞれのアプリの中で動かす。Void の都合が残るのは `apps/server` だけ）
 
 ### 確認方法 (Confirmation)
 
@@ -54,6 +54,8 @@ AI チャットを、いずれ Cloudflare で動かしたい。元にした desi
 - Bad, because 公式の道から外れること（oRPC を載せるなど）は、自分で組む（設計関連/ADR-01）
 
 ### FE と BE を別のアプリにする
+
+別々にデプロイする形のこと。フォルダとパッケージだけを分け、1 つの Worker で配る形は、設計関連/ADR-20 で採用した。
 
 - Good, because BE を FE と別にデプロイ・スケールできる
 - Good, because どちらの道具も自由に選べる

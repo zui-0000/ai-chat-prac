@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-04
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -54,7 +54,7 @@ informed:
 
 ### 確認方法 (Confirmation)
 
-- z-index の値は `apps/web/src/client/styles/tokens/zIndex.css` にだけ置き、部品の CSS では `var(--z-index-*)` を使う
+- z-index の値は `apps/web/src/styles/tokens/zIndex.css` にだけ置き、部品の CSS では `var(--z-index-*)` を使う
 - Storybook の `UI/Toast` の `OverDialog` で、トーストがダイアログより上に出ることを見る。`UI/Menu` と `UI/AlertDialog` のストーリーで、z-index を持つ要素があっても、ポップアップが上に出ることを見る
 
 ## 各選択肢の評価 (Pros and Cons of the Options)

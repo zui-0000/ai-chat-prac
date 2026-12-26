@@ -1,24 +1,24 @@
 ---
 status: accepted
 date: 2026-11-26
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
 ---
 
-# client の単体テストは jsdom で動かす
+# web の単体テストは jsdom で動かす
 
 ## 背景と課題 (Context and Problem Statement)
 
-`apps/web/src/client` の単体テストは、jsdom の上で動いている。これから hook のテスト（`renderHook`）とルートのテストが増えるので、その前に DOM の環境を比べた。
+`apps/web/src` の単体テストは、jsdom の上で動いている。これから hook のテスト（`renderHook`）とルートのテストが増えるので、その前に DOM の環境を比べた。
 
-このリポジトリでは、部品を描くテストは書かない。見た目は Storybook で見て、通しの動きは E2E で確かめる。client の単体テストが確かめるのは、hook・関数・ルーターになる。API を呼ぶテストでは、モックの BE（MSW）を Node の中で立て、開発サーバーの画面と同じシナリオを使う（シナリオは設計関連/ADR-02）。
+このリポジトリでは、部品を描くテストは書かない。見た目は Storybook で見て、通しの動きは E2E で確かめる。web の単体テストが確かめるのは、hook・関数・ルーターになる。API を呼ぶテストでは、モックの BE（MSW）を Node の中で立て、開発サーバーの画面と同じシナリオを使う（シナリオは設計関連/ADR-02）。
 
 ## 決定要因 (Decision Drivers)
 
 - 今のテストが、MSW を通るものも含めて、そのまま通ること
-- Vite+ の `vp test`（Vitest 5.1.1）と Void の plugin で動くこと
+- Vite+ の `vp test`（Vitest 5.1.1）と Void の plugin で動くこと（設計関連/ADR-20 で `apps/web` は Void を使わなくなり、Void の条件は要らなくなった）
 - 速いこと
 - ブラウザの機能をどこまで持っているか
 - 依存の重さと、保守の状況
@@ -46,12 +46,12 @@ informed:
 
 ### 確認方法 (Confirmation)
 
-- `apps/web/vite.config.ts` で、client の project の `environment` が `jsdom` であること
+- `apps/web/vite.config.ts` で、`test.environment` が `jsdom` であること
 - DOM が要る hook のテスト（`renderHook`）が、`vp run test` で通ること
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 
-3 つの環境で、client の単体テストをそれぞれ 6 回ずつ動かして測った。ローカルの macOS で測り、終了コードは全部 0 だった。値は、1 回目の変換のキャッシュが効いたあとのもの。
+3 つの環境で、web の単体テストをそれぞれ 6 回ずつ動かして測った。ローカルの macOS で測り、終了コードは全部 0 だった。値は、1 回目の変換のキャッシュが効いたあとのもの。
 
 | 測ったもの                                    | jsdom             | happy-dom         | ブラウザモード    |
 | --------------------------------------------- | ----------------- | ----------------- | ----------------- |
