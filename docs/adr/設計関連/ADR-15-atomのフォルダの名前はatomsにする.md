@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-12
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -41,12 +41,12 @@ zustand を使う前提だったころは、`stores/` という名前だった�
 ### 結果 (Consequences)
 
 - Good, because フォルダの名前だけで、jotai の atom の置き場だと分かる
-- Good, because `#/client/atoms/...` と、ライブラリの `jotai/vanilla` などの import を見分けやすい
+- Good, because `~/atoms/...` と、ライブラリの `jotai/vanilla` などの import を見分けやすい
 - Bad, because jotai の言葉（atom）がフォルダの名前に出るので、atom という考え方の無いライブラリに替えたときは、名前も替える
 
 ### 確認方法 (Confirmation)
 
-- フォルダの名前は、検査では確かめない。`apps/web/src/client/atoms/README.md` に置き場所として書き、レビューで見る
+- フォルダの名前は、検査では確かめない。`apps/web/src/atoms/README.md` に置き場所として書き、レビューで見る
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 
@@ -59,7 +59,7 @@ zustand を使う前提だったころは、`stores/` という名前だった�
 ### `jotai/`
 
 - Good, because どのライブラリのものかが、名前で分かる
-- Bad, because `import ... from "jotai/vanilla"` と `#/client/jotai/...` が並ぶと、どちらがライブラリでどちらが自分たちのコードか読み間違えやすい
+- Bad, because `import ... from "jotai/vanilla"` と `~/jotai/...` が並ぶと、どちらがライブラリでどちらが自分たちのコードか読み間違えやすい
 - Neutral, because ライブラリを替えたときは、名前も替える（`atoms/` も同じ）
 
 ### `states/`

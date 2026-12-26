@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-12
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -34,7 +34,7 @@ atom は、いくつもの機能から読む。使う側から、どの機能の
 
 決め手は、**機能の名前で atom と部品を行き来でき、1 つの atom をファイル名で探せる**こと。
 
-- atom は `src/client/atoms/<機能>/<atom の名前>.ts` に置く
+- atom は `apps/web/src/atoms/<機能>/<atom の名前>.ts` に置く
 - 機能の名前は、機能の部品のフォルダ（`components/features/<機能>/`、設計関連/ADR-08）と同じにし、書き方はロウワーキャメルにする（`features/Chat/` なら `atoms/chat/`）。パスカルケースにするのは部品のフォルダだけで、atom のフォルダは部品のフォルダではないため。機能の部品のフォルダがまだ無い機能も、その機能の名前で切る
 - 機能に属さない、アプリ全体の UI の状態（共通のエラーのダイアログなど）は、その UI の名前でフォルダを切る（`errorDialog/`）。`common/`・`app/` は作らない。何が入るか名前から読めず、何でも入る置き場になるため
 - atom が 1 つだけでも、フォルダを切る。あとで移すと、import のパスが全部変わるため
@@ -50,7 +50,7 @@ atom は、いくつもの機能から読む。使う側から、どの機能の
 
 ### 確認方法 (Confirmation)
 
-- フォルダとファイルの分け方は、検査では確かめない。`apps/web/src/client/atoms/README.md` に書き、レビューで見る
+- フォルダとファイルの分け方は、検査では確かめない。`apps/web/src/atoms/README.md` に書き、レビューで見る
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 

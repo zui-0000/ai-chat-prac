@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-11-26
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
