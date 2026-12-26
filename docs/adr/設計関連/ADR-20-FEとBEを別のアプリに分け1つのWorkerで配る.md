@@ -11,7 +11,7 @@ informed:
 
 ## 背景と課題 (Context and Problem Statement)
 
-ライブラリ関連/ADR-01 では、1 つの Void のアプリ（`apps/web`）の中を、`src/client`（FE）と `src/server`（BE）に分けていた。
+ライブラリ関連/ADR-01 では、1 つの Void のアプリ（`apps/web`）の中を、`src/client`（FE）と `src/server`（BE）に分けていた。画面とサーバーのコードを 1 つのプロジェクトに書くのは、Void の標準の形である。
 
 1 つのアプリなので、依存・tsconfig・`vite.config.ts` を FE と BE で共有していた。FE の型に Workers の型が、BE の型に DOM の型が混ざり、テストも設定の中で 2 つに分けていた。FE から BE のコードを読めてしまうので、それを止める検査のルールも要った。`apps/web` という名前から、中に BE があることも読み取れない。
 
@@ -20,6 +20,7 @@ informed:
 ## 決定要因 (Decision Drivers)
 
 - FE と BE の境目が、フォルダと `package.json` を見れば分かること
+- FE と BE を別々の人が進めても、触る場所と設定がぶつかりにくいこと
 - `void deploy` の 1 つで、画面と API を配れること（ライブラリ関連/ADR-01 の決め手）
 - 画面と API が同じオリジンのままで、CORS の設定が要らないこと
 
@@ -35,6 +36,8 @@ informed:
 
 決め手は、**境目をアプリの単位にしながら、1 つの Worker・1 つのオリジンで配る良さを残せる**こと。
 
+Void の使い方としては、1 つのプロジェクトにまとめる標準の形のほうが素直である。それでも分けるのは、Void に沿うことより、開発するときの分かりやすさを取ったため。どこを触ればよいかがアプリの単位で決まり、チームで FE と BE を分担しやすい。
+
 - FE は `apps/web/src/` に置く。Void を使わない、Vite と React の SPA にする
 - BE は `apps/server/src/` に置く。Void のアプリはこちらで、`sourceDir` は `src` にする。TanStack Router のルートは別のアプリにあるので、Void の API のルートとぶつからない
 - `apps/server` は、`apps/web` のビルドの出力を `publicDir` として読み、Worker の静的ファイルに入れる。`apps/server` のビルドは、`apps/web` のビルドを先に走らせる
@@ -44,9 +47,10 @@ informed:
 
 ### 結果 (Consequences)
 
-- Good, because FE と BE が、依存・tsconfig・`vite.config.ts`・テストの設定を別々に持ち、それぞれ自分の分だけになる
+- Good, because FE と BE が、依存・tsconfig・`vite.config.ts`・テストの設定を別々に持ち、それぞれ自分の分だけになる。片方の設定を変えても、もう片方に響かない
 - Good, because FE から BE のコードに届くエイリアスも依存も無くなり、FE と BE の間の import を止める検査のルールが要らなくなる。相対パスで読もうとしても、`../../` の import は lint で止まる（ADR-21）
 - Good, because デプロイは 1 回のままで、CORS の設定も要らない
+- Bad, because Void の標準の形から外れる。docs の例を読み替えることになり、FE では `void/client`（型付きの `fetch` や認証のクライアント）を使えない
 - Bad, because 2 つのアプリをつなぐ設定（`publicDir`・ビルドの順番・`void deploy` のビルドのコマンド・開発サーバーの中継）が要る
 - Bad, because Void が長期のキャッシュを付けるのは自分がビルドしたファイルだけなので、画面の JS・CSS は、開くたびに変わっていないかを確かめに行く。`/assets/*` にまとめて付けると、無くなったファイルの応答まで長く残るので、付けない
 - Bad, because 開発サーバーが 2 つになり、`/rpc` の中継先のポートを固定する（wrangler の既定と同じ 8787）
@@ -68,7 +72,7 @@ informed:
 
 ### 1 つのアプリのまま、中を `src/client` と `src/server` に分ける
 
-これまでの形。Void の標準の置き方に近い。
+これまでの形。1 つのプロジェクトに FE と BE を書く、Void の標準の形にあたる。
 
 - Good, because 開発サーバーもビルドも 1 つで、つなぐ設定が要らない
 - Good, because Void の docs の例をそのまま使え、SSR も足しやすい
@@ -83,5 +87,6 @@ informed:
 
 ## 補足情報 (More Information)
 
+- 別にビルドした画面を `publicDir` で渡すやり方は、Void の docs の Adding a backend to a static site（`guide/app-types.md`）にもある
 - ソースでなくビルドの出力を渡すのは、Void の `sourceDir` がプロジェクトの中しか指せないため。`apps/web` に Void を置いて `apps/server` のソースを読ませる形にもできない
 - 関係する ADR: ライブラリ関連/ADR-01（土台に Void を採用）、ADR-01（API は oRPC の契約から作る）、ADR-02（開発サーバーの画面はいつもモックの BE と話す）、ADR-21（import のエイリアスは tsconfig の paths で作り拡張子を書かない）
