@@ -17,7 +17,7 @@ export default defineConfig({
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
-      // tsrs はファイルの読み込みを Vite Task が追える。Go の tsc に戻すと追えず、型エラーを見逃すので cache: false にする
+      // tsrs は読んだファイルを Vite Task が追えるので、キャッシュしてよい。Go の tsc に戻すときは、追えずに型エラーを見逃すので cache: false を足す
       typecheck: "tsrs --noEmit -p tsconfig.app.json && tsrs --noEmit -p tsconfig.test.json",
       "lint:deps": "depcruise src --config .dependency-cruiser.jsonc --output-type err-long",
       test: {
