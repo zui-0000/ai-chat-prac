@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-11-08
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -37,7 +37,7 @@ informed:
 
 決め手は、**モックも契約を `implement` するので、契約とずれると型エラーになる**こと。
 
-- 画面の oRPC のクライアントは本物のまま、ブラウザの MSW の中で oRPC の受け口を動かして、BE の側をモックにする。モックは `apps/web/src/client/mocks/` に置く
+- 画面の oRPC のクライアントは本物のまま、ブラウザの MSW の中で oRPC の受け口を動かして、BE の側をモックにする。モックは `apps/web/src/mocks/` に置く
 - 本物の BE は、`vp run build` してから `vp run preview` で見る
 - 失敗などの状態は、URL の `?scenario=<API>.<状態>` で 1 つ選ぶ。単体テストでも同じシナリオを使う
 - Service Worker のファイルは、MSW 3 の Vite の plugin が、入れた `msw` から配る。`public/` に置かず、コミットもしない
@@ -47,7 +47,7 @@ informed:
 
 - Good, because 契約とずれたモックは、型エラーで止まる
 - Good, because 画面とテストで、同じシナリオを使える
-- Bad, because 開発サーバーの画面から、本物の BE は確かめられない
+- Bad, because 開発サーバーの画面から、本物の BE は確かめられない（ADR-20 からは、MSW が受けなかった `/rpc` だけが `apps/server` に届く）
 - Bad, because モックの中でだけ、BE のライブラリ（`@orpc/server`）を読むのを許した
 
 ### 確認方法 (Confirmation)
@@ -60,7 +60,7 @@ informed:
 
 - Good, because モックが契約を守る
 - Good, because ストリーミングも、本物と同じ oRPC の仕組みで流れる
-- Bad, because tsconfig が DOM と Workers の両方の型を読むので、MSW から受け口に渡す `Request` の型を合わせる手間がある
+- Bad, because tsconfig が DOM と Workers の両方の型を読むので、MSW から受け口に渡す `Request` の型を合わせる手間がある（ADR-20 でアプリを分け、要らなくなった）
 
 ### API ごとに生の MSW でモックを書く
 

@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-11-25
-scope: client
+scope: web
 decision-makers: zui
 consulted: Claude
 informed:
@@ -32,7 +32,7 @@ ADR-03 では、Generative UI の部品をチャットの機能の中（`feature
 
 決め手は、**見た目の部品が、使う機能の数に関係なく `UI/` にそろい、Storybook と MCP で探せる**こと。
 
-- 特定の機能も契約（`@ai-chat/contract`）も知らない見た目の部品は、使う機能が 1 つだけ（チャットだけ、など）でも `components/ui/` に置く
+- 特定の機能も契約（`@/contract`）も知らない見た目の部品は、使う機能が 1 つだけ（チャットだけ、など）でも `components/ui/` に置く
 - `ui/` の部品は、props の型を自分で持つ。契約の型を import しない
 - 契約の形を `ui/` の props に詰め替える薄い部品、道具の名前から部品を選ぶカタログ、呼んでいる途中・結果・失敗の描き分けは、`features/Chat/ToolPart/` に置く
 - 返答は、文字のパーツと道具のパーツに分けて描く。文字のパーツは `ui/` の Markdown の部品で、道具のパーツは `ToolPart/` で描く
@@ -48,7 +48,7 @@ ADR-03 では、Generative UI の部品をチャットの機能の中（`feature
 
 ### 確認方法 (Confirmation)
 
-`apps/web/.dependency-cruiser.jsonc` のルールが、`components/ui/` から `features/`・`layouts/`・`pages/` と `@ai-chat/contract` を読むことを止める（`vp run lint:deps`）。
+`apps/web/.dependency-cruiser.jsonc` のルールが、`components/ui/` から `features/`・`layouts/`・`pages/` と `@/contract` を読むことを止める（`vp run lint:deps`）。
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 

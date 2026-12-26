@@ -1,60 +1,44 @@
-// apps/web の中の import の向き。パッケージをまたぐ向きは package.json の依存で守る。
-// .jsonc は既定の設定ファイル名に無いので --config で渡す。渡さないと、決まりを読まずに「違反なし」で通る
+// apps/web の中の import の向き。packages/ のうち読んでよいものは tsconfig.app.json の paths で決める。
+// .jsonc は既定の設定ファイル名に無いので --config で渡す
 {
   "forbidden": [
     {
-      "name": "client-not-to-server",
-      "comment": "src/client から src/server を読んでいます（import type も止めます）。FE は @ai-chat/contract の契約だけを使ってください",
-      "severity": "error",
-      "from": { "path": "^src/client/" },
-      "to": { "path": "^src/server/" }
-    },
-    {
-      // @schema・void/db は Void の paths で当てた名前で、ファイルまでたどれないので名前で止める。
       // モックは契約を実装するので @orpc/server を許す
-      "name": "client-not-to-server-modules",
-      "comment": "src/client から BE 専用のモジュール（@schema・void/db・@orpc/server など）を読んでいます。FE は @ai-chat/contract と @orpc/client だけを使ってください",
+      "name": "orpc-server-only-in-mocks",
+      "comment": "BE のライブラリ（@orpc/server）を読んでいます。読んでよいのはモックだけです。FE は @/contract と @orpc/client だけを使ってください",
       "severity": "error",
-      "from": { "path": "^src/client/", "pathNot": "^src/client/mocks/" },
-      "to": { "path": "^(@schema|void/db|void/schema-|@orpc/server)" }
-    },
-    {
-      // 本物の DB に寄りかかると、契約とのずれに気づけない
-      "name": "mocks-not-to-db",
-      "comment": "モックの BE から本物の DB を読んでいます。モックは @ai-chat/contract の契約だけを見て作ってください",
-      "severity": "error",
-      "from": { "path": "^src/client/mocks/" },
-      "to": { "path": "^(@schema|void/db|void/schema-)" }
+      "from": { "path": "^src/", "pathNot": "^src/mocks/" },
+      "to": { "path": "(^@orpc/server|node_modules/@orpc/server/)" }
     },
     {
       // モックを本番のバンドルに入れない。main.tsx は開発のときだけ動的 import で読む
-      "name": "client-not-to-mocks",
+      "name": "mocks-only-from-main-and-tests",
       "comment": "モックの BE を読んでいます。読んでよいのは main.tsx とテストだけです",
       "severity": "error",
       "from": {
-        "path": "^src/client/",
-        "pathNot": "(^src/client/main\\.tsx$|^src/client/mocks/|^src/client/__setup__/|/__tests__/)"
+        "path": "^src/",
+        "pathNot": "(^src/main\\.tsx$|^src/mocks/|^src/__setup__/|/__tests__/)"
       },
-      "to": { "path": "^src/client/mocks/" }
+      "to": { "path": "^src/mocks/" }
     },
     {
       // 中の並べ方を変えても、外を直さずに済むように
       "name": "mocks-entry-only",
       "comment": "モックの BE の中を直接読んでいます。外からは入口（browser.ts・node.ts）だけを読んでください",
       "severity": "error",
-      "from": { "path": "^src/", "pathNot": "^src/client/mocks/" },
-      "to": { "path": "^src/client/mocks/", "pathNot": "^src/client/mocks/(browser|node)\\.ts$" }
+      "from": { "path": "^src/", "pathNot": "^src/mocks/" },
+      "to": { "path": "^src/mocks/", "pathNot": "^src/mocks/(browser|node)\\.ts$" }
     },
 
     // ライブラリを読んでよい場所
     {
       // 型だけの import（routes/__root.tsx の Store など）では atom を作れないので通す
       "name": "atoms-only-in-atoms",
-      "comment": "atoms の外で、jotai/react・jotai/react/utils のほかの jotai の口（atom・ストアを作る jotai/vanilla など）を読んでいます。atom は src/client/atoms に置き、部品と hook からは jotai/react・jotai/react/utils で読んでください",
+      "comment": "atoms の外で、jotai/react・jotai/react/utils のほかの jotai の口（atom・ストアを作る jotai/vanilla など）を読んでいます。atom は src/atoms に置き、部品と hook からは jotai/react・jotai/react/utils で読んでください",
       "severity": "error",
       "from": {
-        "path": "^src/client/",
-        "pathNot": "(^src/client/atoms/|^src/client/App\\.tsx$|/__tests__/)"
+        "path": "^src/",
+        "pathNot": "(^src/atoms/|^src/App\\.tsx$|/__tests__/)"
       },
       "to": {
         "path": "(node_modules/jotai/dist/(index|utils|vanilla)\\.js$|node_modules/jotai/dist/vanilla/)",
@@ -66,84 +50,84 @@
       "comment": "jotai-devtools を読んでいます。読んでよいのは App.tsx と components/providers/JotaiDevToolsProvider だけです",
       "severity": "error",
       "from": {
-        "path": "^src/client/",
-        "pathNot": "^src/client/(App\\.tsx$|components/providers/JotaiDevToolsProvider/)"
+        "path": "^src/",
+        "pathNot": "^src/(App\\.tsx$|components/providers/JotaiDevToolsProvider/)"
       },
       "to": { "path": "node_modules/jotai-devtools/" }
     },
 
-    // src/client の向き: main.tsx → App.tsx → routes → components → hooks → atoms・api → utils → constants。
+    // src の向き: main.tsx → App.tsx → routes → components → hooks → atoms・api → utils → constants。
     // 下から上は読まない。テストは外す
     {
-      "name": "client-entry-not-imported",
+      "name": "entry-not-imported",
       "comment": "main.tsx・App.tsx を読んでいます。入口はほかから読まないでください",
       "severity": "error",
-      "from": { "path": "^src/client/", "pathNot": "(^src/client/main\\.tsx$|/__tests__/)" },
-      "to": { "path": "^src/client/(main|App)\\.tsx$" }
+      "from": { "path": "^src/", "pathNot": "(^src/main\\.tsx$|/__tests__/)" },
+      "to": { "path": "^src/(main|App)\\.tsx$" }
     },
     {
       "name": "components-not-to-routes",
       "comment": "components から routes を読んでいます。ルートの情報が要るときは getRouteApi を使ってください",
       "severity": "error",
-      "from": { "path": "^src/client/components/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/(routes/|routeTree\\.gen\\.ts$)" }
+      "from": { "path": "^src/components/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/(routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       "name": "hooks-not-to-upper",
       "comment": "hooks から components・routes を読んでいます",
       "severity": "error",
-      "from": { "path": "^src/client/hooks/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/(components/|routes/|routeTree\\.gen\\.ts$)" }
+      "from": { "path": "^src/hooks/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/(components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       // サーバーのデータは TanStack Query だけが持ち、atom にコピーしない
       "name": "atoms-not-to-upper",
       "comment": "atoms から api・hooks・components・routes を読んでいます。atom には UI の状態だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/atoms/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/(api/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
+      "from": { "path": "^src/atoms/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/(api/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       "name": "api-not-to-upper",
       "comment": "api から atoms・hooks・components・routes を読んでいます",
       "severity": "error",
-      "from": { "path": "^src/client/api/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/(atoms/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
+      "from": { "path": "^src/api/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/(atoms/|hooks/|components/|routes/|routeTree\\.gen\\.ts$)" }
     },
     {
       "name": "utils-pure",
       "comment": "utils から constants のほかのフォルダか、React とその仲間のライブラリを読んでいます。utils には純粋な関数だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/utils/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
+        "path": "(^src/(?!utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
     },
     {
       "name": "hooks-utils-pure",
       "comment": "hooks/utils から、hooks/utils・utils・constants のほかのフォルダか、React とその仲間のライブラリを読んでいます。hooks/utils には純粋な関数だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/hooks/utils/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/hooks/utils/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
+        "path": "(^src/(?!hooks/utils/|utils/|constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
     },
     {
       "name": "constants-pure",
       "comment": "constants からほかのフォルダか、React とその仲間のライブラリを読んでいます。constants には値だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/constants/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/constants/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "(^src/client/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
+        "path": "(^src/(?!constants/)|node_modules/(react|react-dom|@tanstack/react-[^/]+|jotai|lucide-react)/)"
       }
     },
     {
       // モックは契約だけを見て作る。FE のコードに寄りかかると、契約とのずれに気づけない
-      "name": "mocks-not-to-client",
-      "comment": "モックの BE から src/client のほかのフォルダを読んでいます。モックは @ai-chat/contract の契約だけを見て作ってください",
+      "name": "mocks-only-to-contract",
+      "comment": "モックの BE から src のほかのフォルダを読んでいます。モックは @/contract の契約だけを見て作ってください",
       "severity": "error",
-      "from": { "path": "^src/client/mocks/" },
-      "to": { "path": "^src/client/(?!mocks/)" }
+      "from": { "path": "^src/mocks/" },
+      "to": { "path": "^src/(?!mocks/)" }
     },
 
     // 部品の向き: routes → pages・layouts → features → ui。下から上は読まない
@@ -151,91 +135,86 @@
       "name": "ui-not-to-upper",
       "comment": "components/ui から providers・features・layouts・pages を読んでいます。ui には、特定の機能や契約を知らない見た目の部品だけを置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/components/ui/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/components/(providers|features|layouts|pages)/" }
+      "from": { "path": "^src/components/ui/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/components/(providers|features|layouts|pages)/" }
     },
     {
       "name": "providers-only-to-ui",
       "comment": "components/providers から features・layouts・pages を読んでいます。providers は ui の部品を組み立てるだけにしてください",
       "severity": "error",
-      "from": { "path": "^src/client/components/providers/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/components/(features|layouts|pages)/" }
+      "from": { "path": "^src/components/providers/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/components/(features|layouts|pages)/" }
     },
     {
       "name": "providers-only-from-app",
       "comment": "components/providers を読んでいます。アプリ全体に 1 つだけ置くものなので、読んでよいのは App.tsx だけです",
       "severity": "error",
       "from": {
-        "path": "^src/client/",
-        "pathNot": "(^src/client/App\\.tsx$|^src/client/components/providers/|/__tests__/)"
+        "path": "^src/",
+        "pathNot": "(^src/App\\.tsx$|^src/components/providers/|/__tests__/)"
       },
-      "to": { "path": "^src/client/components/providers/" }
+      "to": { "path": "^src/components/providers/" }
     },
     {
       "name": "app-not-to-ui",
       "comment": "App.tsx から components/ui を直に読んでいます。アプリ全体に置くものは components/providers で組み立ててください",
       "severity": "error",
-      "from": { "path": "^src/client/App\\.tsx$" },
-      "to": { "path": "^src/client/components/ui/" }
+      "from": { "path": "^src/App\\.tsx$" },
+      "to": { "path": "^src/components/ui/" }
     },
     {
       // API の形が変わっても、見た目の部品を直さずに済むように。
       // 契約は、解決できないと名前のまま、解決できると packages/contract のパスになるので、両方で止める
       "name": "ui-not-to-contract",
-      "comment": "components/ui から契約（@ai-chat/contract）を読んでいます。ui の部品は props の型を自分で持ち、契約の形への詰め替えは features でしてください",
+      "comment": "components/ui から契約（@/contract）を読んでいます。ui の部品は props の型を自分で持ち、契約の形への詰め替えは features でしてください",
       "severity": "error",
-      "from": { "path": "^src/client/components/ui/", "pathNot": "/__tests__/" },
-      "to": { "path": "(^@ai-chat/contract|^\\.\\./\\.\\./packages/contract/)" }
+      "from": { "path": "^src/components/ui/", "pathNot": "/__tests__/" },
+      "to": { "path": "(^@/contract|^\\.\\./\\.\\./packages/contract/)" }
     },
     {
       "name": "features-not-to-upper",
       "comment": "components/features から layouts・pages を読んでいます",
       "severity": "error",
-      "from": { "path": "^src/client/components/features/", "pathNot": "/__tests__/" },
-      "to": { "path": "^src/client/components/(layouts|pages)/" }
+      "from": { "path": "^src/components/features/", "pathNot": "/__tests__/" },
+      "to": { "path": "^src/components/(layouts|pages)/" }
     },
     {
       // 別の機能でも要る見た目の部品は ui に下ろす。特定の機能や契約を知る部品は ui に下ろさない
       "name": "features-not-to-other-features",
       "comment": "components/features の機能から、ほかの機能を読んでいます。両方で要るもののうち、特定の機能も契約も知らない見た目の部品は components/ui に下ろしてください",
       "severity": "error",
-      "from": { "path": "^src/client/components/features/([^/]+)/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/components/features/([^/]+)/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "^src/client/components/features/",
-        "pathNot": "^src/client/components/features/$1/"
+        "path": "^src/components/features/",
+        "pathNot": "^src/components/features/$1/"
       }
     },
     {
       "name": "pages-and-layouts-apart",
       "comment": "components/pages と components/layouts が、お互いを読んでいます。共通のものは features か ui に置いてください",
       "severity": "error",
-      "from": { "path": "^src/client/components/(pages|layouts)/", "pathNot": "/__tests__/" },
+      "from": { "path": "^src/components/(pages|layouts)/", "pathNot": "/__tests__/" },
       "to": {
-        "path": "^src/client/components/(pages|layouts)/",
-        "pathNot": "^src/client/components/$1/"
+        "path": "^src/components/(pages|layouts)/",
+        "pathNot": "^src/components/$1/"
       }
     },
 
     {
-      "name": "server-not-to-client",
-      "comment": "src/server から src/client を読んでいます",
-      "severity": "error",
-      "from": { "path": "^src/server/" },
-      "to": { "path": "^src/client/" }
-    },
-    {
       "name": "no-test-runner-in-app",
       "comment": "アプリのコードから vite-plus/test・vitest を読んでいます。テストの道具は __tests__ と __setup__ の中だけで使ってください",
       "severity": "error",
-      "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/client/__setup__/)" },
-      "to": { "path": "(^vite-plus/test|/node_modules/(vitest|@vitest/[^/]+)/)" }
+      "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/__setup__/)" },
+      "to": {
+        "path": "(^vite-plus/test|/node_modules/vite-plus/dist/test/|/node_modules/(vitest|@vitest/[^/]+)/)"
+      }
     },
     {
       "name": "no-test-support-in-app",
       "comment": "アプリのコードから __setup__ を読んでいます",
       "severity": "error",
-      "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/client/__setup__/)" },
-      "to": { "path": "^src/client/__setup__/" }
+      "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/__setup__/)" },
+      "to": { "path": "^src/__setup__/" }
     },
     {
       "name": "no-circular",
@@ -250,7 +229,7 @@
     }
   ],
   "options": {
-    // TypeScript 7 では、既定の parser が 1 ファイルも読めず「違反なし」で通ってしまう
+    // 既定の parser は import type を読み飛ばし、型だけの違反が「違反なし」で通ってしまう
     "parser": "swc",
     "doNotFollow": { "path": "node_modules" },
     "tsConfig": { "fileName": "tsconfig.app.json" },

@@ -1,7 +1,9 @@
 import { eventIterator, oc } from "@orpc/contract";
 
-import { HttpMethod } from "#/shared/constants/index.ts";
-import { AiFailedError, BadRequestError, UnauthorizedError } from "#/shared/errors/index.ts";
+import { HttpMethod } from "#/shared/constants/HttpMethod";
+import { AiFailedError } from "#/shared/errors/AiFailedError";
+import { BadRequestError } from "#/shared/errors/BadRequestError";
+import { UnauthorizedError } from "#/shared/errors/UnauthorizedError";
 
 import { StreamChatRequestSchema } from "./StreamChatRequest";
 import { StreamChatResponseSchema } from "./StreamChatResponse";

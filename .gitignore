@@ -39,4 +39,10 @@ dist-ssr
 # Vitest 5 が出すレポートや添付（失敗時のスクリーンショットなど）
 .vitest/
 
-apps/web/coverage/
+apps/*/coverage/
+
+# Void と Cloudflare のローカルの状態
+.void
+.wrangler
+.cloudflare
+.void-wrangler.jsonc
