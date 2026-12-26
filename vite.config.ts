@@ -1,7 +1,7 @@
 import { defineConfig } from "vite-plus";
 
 // *******************************************************************************************
-// ワークスペース全体の lint・整形・コミット時の検査設定（アプリのビルド設定は apps/web/vite.config.ts）
+// ワークスペース全体の lint・整形・コミット時の検査設定（アプリのビルド設定は apps/*/vite.config.ts）
 // *******************************************************************************************
 export default defineConfig({
   // 上から順に 1 つずつ実行する（.vite-hooks/pre-commit の --no-concurrent）。
@@ -9,7 +9,7 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
     // 関数にすると、ステージしたファイル名を引数に付けずに実行する
-    "apps/web/**/*.{ts,tsx}": () => "vp run web#lint:deps",
+    "apps/**/*.{ts,tsx}": () => "vp run lint:deps",
     "apps/web/**/*.css": () => "vp run web#lint:css",
     // ステージしたファイルだけでなく全体を型チェックする。contract の変更で実装が合わなくなったときも止める
     "{apps,packages}/**/*.{ts,tsx}": () => "vp run typecheck",
@@ -78,7 +78,7 @@ export default defineConfig({
         },
       },
       {
-        files: ["apps/web/src/**"],
+        files: ["apps/*/src/**"],
         rules: {
           // export * でまとめ直すと、1 つ読むだけで全部を読み込み、開発サーバーも遅くなる
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
@@ -120,12 +120,12 @@ export default defineConfig({
                     "既定のストアは使わないでください。React の中は Provider のストアを、ルートではルーターの context の atomStore を使います",
                 },
               ],
-              // 2 つ以上上のフォルダへの相対パスは、#/（apps/web/src。apps/web/package.json の imports）から書く
+              // 2 つ以上上のフォルダへの相対パスは、#/（アプリの src。package.json の imports）から書く
               patterns: [
                 {
                   group: ["../../*", "../../**"],
                   message:
-                    "2 つ以上上のフォルダへの相対パスは使わず、#/ から拡張子まで書いてください（例: #/client/api/orpc.ts）",
+                    "2 つ以上上のフォルダへの相対パスは使わず、#/ から拡張子まで書いてください（例: #/api/orpc.ts）",
                 },
               ],
             },
@@ -157,9 +157,9 @@ export default defineConfig({
     },
   },
   test: {
-    // ルートの vp test では何も動かさない。テストは vp run test（apps/web の中で vp test）で動かす。
-    // - 設定がないと、apps/web の設定（client の jsdom など）を読まずに、すべての *.test.ts を Node で動かす
-    // - projects で apps/web を指すと、Void の plugin がルートを自分のプロジェクトとみなし、ルートにファイルを作る
+    // ルートの vp test では何も動かさない。テストは vp run test（各アプリの中で vp test）で動かす。
+    // - 設定がないと、各アプリの設定（web の jsdom など）を読まずに、すべての *.test.ts を Node で動かす
+    // - projects で各アプリを指すと、Void の plugin がルートを自分のプロジェクトとみなし、ルートにファイルを作る
     include: [],
   },
 });

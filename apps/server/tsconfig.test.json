@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["void/env", "vite-plus/test/globals"]
+  },
+  "include": ["src/**/__tests__"],
+  // tsconfig.app.json の exclude を引き継がないため
+  "exclude": []
+}

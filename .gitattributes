@@ -1,7 +1,7 @@
 # GitHub の PR の差分で最初から閉じる。PR の大きさのラベル（pr-size.yaml）の行数からも外す
 pnpm-lock.yaml linguist-generated
 .github/workflows/actions.lock linguist-generated
-apps/web/src/client/routeTree.gen.ts linguist-generated
+apps/web/src/routeTree.gen.ts linguist-generated
 apps/web/.storybook/storybook.lock linguist-generated
 # マイグレーションの SQL は人がレビューで読むので外さず、drizzle-kit の meta だけにする
-apps/web/src/server/db/migrations/meta/** linguist-generated
+apps/server/src/db/migrations/meta/** linguist-generated

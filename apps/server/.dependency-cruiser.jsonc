@@ -1,0 +1,35 @@
+{
+  "forbidden": [
+    {
+      "name": "no-test-runner-in-app",
+      "comment": "アプリのコードから vite-plus/test・vitest を読んでいます。テストの道具は __tests__ の中だけで使ってください",
+      "severity": "error",
+      "from": { "path": "^src/", "pathNot": "/__tests__/" },
+      "to": {
+        "path": "(^vite-plus/test|/node_modules/vite-plus/dist/test/|/node_modules/(vitest|@vitest/[^/]+)/)"
+      }
+    },
+    {
+      "name": "no-circular",
+      "comment": "循環参照になっています",
+      "severity": "error",
+      "from": {},
+      "to": {
+        "circular": true,
+        // 型だけの循環は実行時に消える
+        "viaOnly": { "dependencyTypesNot": ["type-only"] }
+      }
+    }
+  ],
+  "options": {
+    // 既定の parser は import type を読み飛ばし、型だけの違反が「違反なし」で通ってしまう
+    "parser": "swc",
+    "doNotFollow": { "path": "node_modules" },
+    "tsConfig": { "fileName": "tsconfig.app.json" },
+    // package.json の exports にしか無いサブパスも、ファイルまでたどる
+    "enhancedResolveOptions": {
+      "exportsFields": ["exports"],
+      "conditionNames": ["import", "default"]
+    }
+  }
+}
