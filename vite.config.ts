@@ -86,7 +86,7 @@ export default defineConfig({
         },
       },
       {
-        // src の外（.storybook など）。src の中は、下の設定がまるごと置き換える
+        // apps/web/src の中は、下の no-restricted-imports がまるごと置き換える
         files: ["apps/**"],
         rules: {
           "no-restricted-imports": [
@@ -100,6 +100,11 @@ export default defineConfig({
         rules: {
           // export * でまとめ直すと、1 つ読むだけで全部を読み込み、開発サーバーも遅くなる
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
+        },
+      },
+      {
+        files: ["apps/web/src/**"],
+        rules: {
           "no-restricted-imports": [
             "error",
             {
