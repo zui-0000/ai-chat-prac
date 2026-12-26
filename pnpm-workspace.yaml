@@ -75,7 +75,7 @@ overrides:
 peerDependencyRules:
   allowedVersions:
     # void が使う @cloudflare/workers-auth は、テスト用の道具（test-helpers）だけのために msw 2.14.6 を
-    # optional の peer に持つ。void は test-helpers を使わないので、こちらの msw 3 との食い違いを許す
+    # optional の peer に持つ。void は test-helpers を使わないので、apps/web の msw 3 との食い違いを許す
     "@cloudflare/workers-auth>msw": "3"
 
 # pnpm の版は Vite+ が devEngines.packageManager を見て決める。pnpm 自身には切り替えさせない

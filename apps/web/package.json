@@ -7,10 +7,7 @@
   },
   "scripts": {
     "dev": "vp dev",
-    "preview": "vp preview",
-    "storybook": "storybook dev -p 6006 --exact-port",
-    "db:generate": "void db generate",
-    "postinstall": "void prepare"
+    "storybook": "storybook dev -p 6006 --exact-port"
   },
   "dependencies": {
     "@ai-chat/contract": "workspace:*",
@@ -18,7 +15,6 @@
     "@fontsource-variable/jetbrains-mono": "catalog:",
     "@orpc/client": "catalog:",
     "@orpc/contract": "catalog:",
-    "@orpc/server": "catalog:",
     "@orpc/tanstack-query": "catalog:",
     "@tanstack/highlight": "catalog:",
     "@tanstack/markdown": "catalog:",
@@ -30,6 +26,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@orpc/server": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@storybook/addon-mcp": "catalog:",
@@ -53,7 +50,6 @@
     "typescript": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:",
-    "vitest": "catalog:",
-    "void": "catalog:"
+    "vitest": "catalog:"
   }
 }

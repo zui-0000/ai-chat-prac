@@ -1,12 +1,11 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 
 // apps/web/vite.config.ts のうち、Storybook では動かさない plugin（名前の始まり）。
-// Void（中で Cloudflare の plugin も足す）は Worker と DB を立ち上げ、TanStack Router はルートの型を書き出し、
-// MSW は Service Worker を配る。どれも部品とトークンを見るのに要らず、Cloudflare の plugin は Storybook の設定では起動できない
-const APP_ONLY_PLUGIN_PREFIXES = ["void:", "vite-plugin-cloudflare", "tanstack", "msw"];
+// TanStack Router はルートの型を書き出し、MSW は Service Worker を配る。どちらも部品とトークンを見るのに要らない
+const APP_ONLY_PLUGIN_PREFIXES = ["tanstack", "msw"];
 
 const config: StorybookConfig = {
-  stories: ["./index.mdx", "../src/client/**/*.mdx", "../src/client/**/*.stories.tsx"],
+  stories: ["./index.mdx", "../src/**/*.mdx", "../src/**/*.stories.tsx"],
   storySorts: [
     {
       order: [
