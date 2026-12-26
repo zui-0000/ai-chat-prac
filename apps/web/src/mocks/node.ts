@@ -6,4 +6,4 @@ import { handlers } from "./api/router";
 export { scenarios } from "./api/scenarios";
 export { resetMockData } from "./api/reset";
 
-export const server = setupServer(...handlers);
+export const mockServer = setupServer(...handlers);
