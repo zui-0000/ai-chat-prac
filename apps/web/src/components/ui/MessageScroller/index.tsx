@@ -2,8 +2,8 @@ import { ScrollArea } from "@base-ui/react/scroll-area";
 import { ArrowDownIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { IconButton } from "#/components/ui/IconButton/index.tsx";
-import * as Tooltip from "#/components/ui/Tooltip/index.tsx";
+import { IconButton } from "~/components/ui/IconButton";
+import * as Tooltip from "~/components/ui/Tooltip";
 
 import { NEAR_END_THRESHOLD_PX } from "./constants/nearEndThresholdPx";
 import { useStickToEnd } from "./hooks/useStickToEnd";

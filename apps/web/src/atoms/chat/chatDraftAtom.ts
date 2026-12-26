@@ -1,8 +1,8 @@
 import { atom } from "jotai/vanilla";
 import { atomWithStorage, createJSONStorage, RESET } from "jotai/vanilla/utils";
 
-import { CHAT_DRAFT } from "#/constants/chatDraft.ts";
-import { SESSION_STORAGE } from "#/constants/sessionStorage.ts";
+import { CHAT_DRAFT } from "~/constants/chatDraft";
+import { SESSION_STORAGE } from "~/constants/sessionStorage";
 
 const chatDraftBaseAtom = atomWithStorage(
   SESSION_STORAGE.keys.chatDraft,

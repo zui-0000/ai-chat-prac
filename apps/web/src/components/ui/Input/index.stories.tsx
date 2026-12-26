@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { Input } from ".";
 import * as Field from "../Field";
-import { Input } from "./index";
 
 // 名前は、見本でも使うときと同じく、Field のラベルで付ける
 const meta = {

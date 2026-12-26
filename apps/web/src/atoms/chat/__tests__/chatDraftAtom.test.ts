@@ -5,9 +5,9 @@ import {
   clearChatDraftAtom,
   isChatDraftEmptyAtom,
   updateChatDraftAtom,
-} from "#/atoms/chat/chatDraftAtom.ts";
-import { CHAT_DRAFT } from "#/constants/chatDraft.ts";
-import { SESSION_STORAGE } from "#/constants/sessionStorage.ts";
+} from "~/atoms/chat/chatDraftAtom";
+import { CHAT_DRAFT } from "~/constants/chatDraft";
+import { SESSION_STORAGE } from "~/constants/sessionStorage";
 
 type UpdateCase = {
   case: string;

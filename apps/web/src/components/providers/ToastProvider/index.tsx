@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import * as Toast from "#/components/ui/Toast/index.tsx";
+import * as Toast from "~/components/ui/Toast";
 
 type ToastProviderProps = {
   children: ReactNode;

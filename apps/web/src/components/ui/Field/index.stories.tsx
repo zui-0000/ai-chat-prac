@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import * as Field from ".";
 import { Input } from "../Input";
-import * as Field from "./index";
 
 const meta = {
   title: "UI/Field",

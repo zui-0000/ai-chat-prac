@@ -7,7 +7,6 @@ export default defineConfig({
   // Void の plugin がルートを自分のアプリとみなして、ルートに .void を作る
   run: {
     tasks: {
-      // 画面（apps/web）を先にビルドし、その出力を publicDir として Worker の静的ファイルに入れる。
       // .void/v3 は Void の plugin が読み書きするローカルの実行状態（miniflare の DB など）。
       // 動かすたびに書き換わるので、入力に入れると毎回キャッシュが外れる。出力として戻しもしない
       build: {
@@ -28,7 +27,6 @@ export default defineConfig({
           output: [{ auto: true }, "!.void/v3/**"],
         },
       },
-      // CI だけで使う。カバレッジのファイルもキャッシュの出力に入るので、テストが飛んだときも前のものが戻る
       "test:coverage": {
         command: "vp test --coverage.enabled",
         cache: {
@@ -39,19 +37,21 @@ export default defineConfig({
     },
   },
   plugins: [voidPlugin()],
-  // apps/web のビルドの出力を、そのまま静的ファイルとして配る。Worker は 1 つで、画面と /rpc は同じオリジンになる
+  resolve: {
+    tsconfigPaths: true,
+  },
+  // 画面も同じ Worker で配る。Void の sourceDir はプロジェクトの外を指せないので、apps/web のビルドの出力を渡す
   publicDir: "../web/dist",
   server: {
-    // apps/web の開発サーバーが /rpc をここへ中継する（apps/web/vite.config.ts の server.proxy）。
-    // 埋まっていたら別のポートに逃げずに止める。逃げると中継先とずれて、/rpc が届かなくなる
+    // Vite は既定で、埋まっていると次のポートに逃げる。逃げると apps/web の /rpc の中継先とずれる
     port: 8787,
     strictPort: true,
   },
   test: {
     include: ["src/**/__tests__/**/*.test.ts"],
-    // describe・test・expect を import せずに使う。型は tsconfig.test.json で __tests__ にだけ足す
+    // Worker で動くコードなので、DOM を持たない環境で動かす
+    environment: "node",
     globals: true,
-    // テストごとに、vi.stubGlobal と vi.spyOn で差し替えたものを元に戻す
     unstubGlobals: true,
     restoreMocks: true,
     coverage: {

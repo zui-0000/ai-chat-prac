@@ -1,5 +1,6 @@
-import { HttpMethod } from "@ai-chat/contract";
 import { RPCHandler } from "@orpc/server/fetch";
+
+import { HttpMethod } from "@/contract";
 
 type Router = ConstructorParameters<typeof RPCHandler>[0];
 

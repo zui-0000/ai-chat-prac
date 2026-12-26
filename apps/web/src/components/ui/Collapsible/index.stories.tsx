@@ -1,8 +1,8 @@
 import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 
+import * as Collapsible from ".";
 import * as ChatList from "../ChatList";
-import * as Collapsible from "./index";
 
 const meta = {
   title: "UI/Collapsible",

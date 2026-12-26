@@ -2,7 +2,7 @@ import { Toast as BaseToast } from "@base-ui/react/toast";
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 
-import * as Toast from "#/components/ui/Toast/index.tsx";
+import * as Toast from "~/components/ui/Toast";
 
 import { useToast } from "../useToast";
 

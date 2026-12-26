@@ -9,8 +9,10 @@
     "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
-    // #/ の import は拡張子まで書く。imports の置き換え先に、TypeScript は .ts を補わない
-    "allowImportingTsExtensions": true,
+    "paths": {
+      "~/*": ["./src/*"],
+      "@/contract": ["../../packages/contract/src/index.ts"]
+    },
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
@@ -18,7 +20,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", ".storybook/*.ts", ".storybook/*.tsx", "vite.config.ts"],
+  // .mdx も入れる。Vite は、ここに入らないファイルの import に paths を当てない
+  "include": ["src", "src/**/*.mdx", ".storybook/*.ts", ".storybook/*.tsx", "vite.config.ts"],
   // テストとその準備は tsconfig.test.json で見る。ここで外すと、__tests__ の外に置いたテストは test・expect の型がなく型エラーになる
   "exclude": ["src/**/__tests__", "src/__setup__"]
 }

@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
 import { fn } from "storybook/test";
 
-import { ChatMessage } from "#/components/ui/ChatMessage/index.tsx";
-import { Markdown } from "#/components/ui/Markdown/index.tsx";
-import { PromptInput } from "#/components/ui/PromptInput/index.tsx";
+import { ChatMessage } from "~/components/ui/ChatMessage";
+import { Markdown } from "~/components/ui/Markdown";
+import { PromptInput } from "~/components/ui/PromptInput";
 
-import { MessageScroller } from "./index";
+import { MessageScroller } from ".";
 
 type Turn = { question: string; reply: string };
 

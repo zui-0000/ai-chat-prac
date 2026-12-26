@@ -2,7 +2,7 @@ import { Toggle } from "@base-ui/react/toggle";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { BoldIcon, CopyIcon, PencilIcon, SendIcon, Trash2Icon, WrapTextIcon } from "lucide-react";
 
-import { IconButton } from "./index";
+import { IconButton } from ".";
 
 const meta = {
   title: "UI/IconButton",

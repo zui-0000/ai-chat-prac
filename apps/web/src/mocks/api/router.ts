@@ -1,5 +1,5 @@
-import { orpcHandler } from "#/mocks/utils/orpcHandler.ts";
-import { os } from "#/mocks/utils/orpcImplementer.ts";
+import { orpcHandler } from "~/mocks/utils/orpcHandler";
+import { os } from "~/mocks/utils/orpcImplementer";
 
 import { handler as chatStream } from "./chat/stream/handler";
 import { handler as messageCreate } from "./message/create/handler";

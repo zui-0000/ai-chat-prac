@@ -1,7 +1,7 @@
 import { ORPCError } from "@orpc/server";
 import { delay } from "msw";
 
-import { os } from "#/mocks/utils/orpcImplementer.ts";
+import { os } from "~/mocks/utils/orpcImplementer";
 
 import type { handler } from "./handler";
 import { mockReply } from "./mockReply";

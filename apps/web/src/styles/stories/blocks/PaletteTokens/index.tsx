@@ -1,6 +1,6 @@
 import { Unstyled } from "@storybook/addon-docs/blocks";
 
-import { parseTokens } from "#/styles/stories/utils/parseTokens.ts";
+import { parseTokens } from "~/styles/stories/utils/parseTokens";
 
 import panel from "../panel.module.css";
 import styles from "./index.module.css";

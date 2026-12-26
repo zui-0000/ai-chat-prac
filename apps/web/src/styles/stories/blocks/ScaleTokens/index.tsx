@@ -1,7 +1,7 @@
 import { Unstyled } from "@storybook/addon-docs/blocks";
 
-import { parseTokens } from "#/styles/stories/utils/parseTokens.ts";
-import { type ScaleKind, toScalePreview } from "#/styles/stories/utils/toScalePreview.ts";
+import { parseTokens } from "~/styles/stories/utils/parseTokens";
+import { type ScaleKind, toScalePreview } from "~/styles/stories/utils/toScalePreview";
 
 import panel from "../panel.module.css";
 import styles from "./index.module.css";

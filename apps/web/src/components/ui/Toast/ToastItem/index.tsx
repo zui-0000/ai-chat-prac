@@ -1,8 +1,8 @@
 import { Toast as BaseToast, type ToastRootToastObject } from "@base-ui/react/toast";
 import { CircleAlertIcon, XIcon } from "lucide-react";
 
-import { Button } from "#/components/ui/Button/index.tsx";
-import { IconButton } from "#/components/ui/IconButton/index.tsx";
+import { Button } from "~/components/ui/Button";
+import { IconButton } from "~/components/ui/IconButton";
 
 import styles from "./index.module.css";
 

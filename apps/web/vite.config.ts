@@ -4,11 +4,9 @@ import { msw } from "msw/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  // package.json のスクリプトはキャッシュされないので、キャッシュしたいものはここにタスクとして書く。
-  // run の中は変数を使わず値をそのまま書く。値だけなら vp run は設定を実行せずに読む
+  // package.json のスクリプトはキャッシュされないので、キャッシュしたいものはここにタスクとして書く
   run: {
     tasks: {
-      // 出力の dist は、apps/server がそのまま静的ファイルとして配る（apps/server/vite.config.ts の publicDir）
       build: "vp build",
       // tsrs はファイルの読み込みを Vite Task が追える。Go の tsc に戻すと追えず、型エラーを見逃すので cache: false にする
       typecheck: "tsrs --noEmit -p tsconfig.app.json && tsrs --noEmit -p tsconfig.test.json",
@@ -36,6 +34,9 @@ export default defineConfig({
     // 開発サーバーで MSW の Service Worker を配り、virtual:msw を使えるようにする
     msw(),
   ],
+  resolve: {
+    tsconfigPaths: true,
+  },
   build: {
     // 書き換える先のブラウザ（Baseline の Newly available）。CSS もこれに合わせる（cssTarget の既定）。
     // 既定のままだと light-dark() が OS の設定でしか切り替わらない形に書き換えられ、color-scheme が効かない。
@@ -43,19 +44,15 @@ export default defineConfig({
     target: ["chrome123", "edge123", "firefox120", "safari17.5"],
   },
   server: {
-    // 画面の /rpc は MSW が受けるので、ふだんはここまで来ない（src/mocks/README.md）。
-    // MSW を通らない呼び出し（curl など）を、apps/server の開発サーバー（Void）に中継する
-    proxy: { "/rpc": "http://localhost:8787" },
+    // MSW が受けなかった /rpc だけがここに来る。中継しないと、Vite が index.html を 200 で返す。
+    // 文字列で書くと Host が書き換わり、BE が Origin と比べて、ほかのサイトからの書き込みとして弾くことがある
+    proxy: { "/rpc": { target: "http://localhost:8787", changeOrigin: false } },
   },
   test: {
     include: ["src/**/__tests__/**/*.test.{ts,tsx}"],
-    // モックの BE（MSW）を立ち上げる
     setupFiles: ["./src/__setup__/setup.ts"],
-    // ブラウザで動くコードなので、DOM と localStorage を真似る
     environment: "jsdom",
-    // describe・test・expect を import せずに使う。型は tsconfig.test.json で __tests__ にだけ足す
     globals: true,
-    // テストごとに、vi.stubGlobal と vi.spyOn で差し替えたものを元に戻す
     unstubGlobals: true,
     restoreMocks: true,
     coverage: {

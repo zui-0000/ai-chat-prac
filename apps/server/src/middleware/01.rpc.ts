@@ -1,7 +1,7 @@
 import { defineMiddleware } from "void";
 
-import { createRpcFetch } from "#/rpc/handler.ts";
-import { router } from "#/rpc/router.ts";
+import { createRpcFetch } from "~/rpc/handler";
+import { router } from "~/rpc/router";
 
 const rpcFetch = createRpcFetch(router);
 

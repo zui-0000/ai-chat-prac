@@ -2,9 +2,6 @@
   "name": "web",
   "private": true,
   "type": "module",
-  "imports": {
-    "#/*": "./src/*"
-  },
   "scripts": {
     "dev": "vp dev",
     "storybook": "storybook dev -p 6006 --exact-port"

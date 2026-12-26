@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 
-import { COPY_FEEDBACK } from "#/constants/copyFeedback.ts";
+import { COPY_FEEDBACK } from "~/constants/copyFeedback";
 
 import { useCopyFeedback } from "../useCopyFeedback";
 
