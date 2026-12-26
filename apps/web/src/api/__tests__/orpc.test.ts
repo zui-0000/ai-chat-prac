@@ -1,6 +1,6 @@
 import { isDefinedError, ORPCError, safe } from "@orpc/client";
 
-import { scenarios, server } from "#/mocks/node.ts";
+import { scenarios, server } from "~/mocks/node";
 
 import { client } from "../orpc";
 

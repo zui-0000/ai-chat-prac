@@ -3,9 +3,9 @@ import type { ComponentProps } from "react";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
-import { ChatMessage } from "#/components/ui/ChatMessage/index.tsx";
+import { ChatMessage } from "~/components/ui/ChatMessage";
 
-import { PromptInput } from "./index";
+import { PromptInput } from ".";
 
 const typingText = "TanStack Router で、パスのパラメータを型付きで読むにはどうすればいい？";
 

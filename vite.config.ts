@@ -1,5 +1,22 @@
 import { defineConfig } from "vite-plus";
 
+const noDeepRelativeImport = {
+  regex: "^\\.\\./\\.\\.(/|$)",
+  message:
+    "2 つ以上上のフォルダへの相対パスは使わず、apps では ~/、packages の中では #/ から書いてください（例: ~/api/orpc、#/shared/model/UuidV7）",
+};
+
+const noScriptExtensionOrIndex = {
+  regex: "^(~|#|\\.{1,2})/(.*\\.[cm]?[jt]sx?|(.*/)?index)$",
+  message:
+    ".ts・.tsx・.js・.jsx の拡張子と /index を書かないでください（例: ~/api/orpc、~/components/ui/Button。同じフォルダの index は . だけ）。#/ はフォルダを読めないので、中のファイルを直に読んでください（例: #/shared/errors/NotFoundError）",
+};
+
+const noWorkspacePackageName = {
+  group: ["@ai-chat/*"],
+  message: "packages/ のパッケージは @/ から読んでください（例: @/contract）",
+};
+
 // *******************************************************************************************
 // ワークスペース全体の lint・整形・コミット時の検査設定（アプリのビルド設定は apps/*/vite.config.ts）
 // *******************************************************************************************
@@ -64,16 +81,17 @@ export default defineConfig({
           "oxc/no-barrel-file": ["error", { threshold: 0 }],
           "no-restricted-imports": [
             "error",
-            {
-              // 2 つ以上上のフォルダへの相対パスは、#/（packages/contract/src。packages/contract/package.json の imports）から書く
-              patterns: [
-                {
-                  group: ["../../*", "../../**"],
-                  message:
-                    "2 つ以上上のフォルダへの相対パスは使わず、#/ から拡張子まで書いてください（例: #/shared/model/UuidV7.ts）",
-                },
-              ],
-            },
+            { patterns: [noDeepRelativeImport, noScriptExtensionOrIndex] },
+          ],
+        },
+      },
+      {
+        // src の外（.storybook など）。src の中は、下の設定がまるごと置き換える
+        files: ["apps/**"],
+        rules: {
+          "no-restricted-imports": [
+            "error",
+            { patterns: [noDeepRelativeImport, noScriptExtensionOrIndex, noWorkspacePackageName] },
           ],
         },
       },
@@ -120,14 +138,7 @@ export default defineConfig({
                     "既定のストアは使わないでください。React の中は Provider のストアを、ルートではルーターの context の atomStore を使います",
                 },
               ],
-              // 2 つ以上上のフォルダへの相対パスは、#/（アプリの src。package.json の imports）から書く
-              patterns: [
-                {
-                  group: ["../../*", "../../**"],
-                  message:
-                    "2 つ以上上のフォルダへの相対パスは使わず、#/ から拡張子まで書いてください（例: #/api/orpc.ts）",
-                },
-              ],
+              patterns: [noDeepRelativeImport, noScriptExtensionOrIndex, noWorkspacePackageName],
             },
           ],
         },

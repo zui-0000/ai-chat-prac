@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PlusIcon, SendIcon, Trash2Icon } from "lucide-react";
 
-import { Button } from "./index";
+import { Button } from ".";
 
 const meta = {
   title: "UI/Button",

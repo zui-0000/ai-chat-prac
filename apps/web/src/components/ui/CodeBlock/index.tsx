@@ -1,8 +1,8 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { CheckIcon, CopyIcon, WrapTextIcon } from "lucide-react";
 
-import { IconButton } from "#/components/ui/IconButton/index.tsx";
-import { useCopyFeedback } from "#/hooks/useCopyFeedback.ts";
+import { IconButton } from "~/components/ui/IconButton";
+import { useCopyFeedback } from "~/hooks/useCopyFeedback";
 
 import { TOKEN_COLOR_BY_CLASS } from "./constants/tokenColorByClass";
 import { splitIntoHighlightTokens } from "./utils/splitIntoHighlightTokens";

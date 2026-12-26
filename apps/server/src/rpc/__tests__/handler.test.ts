@@ -1,7 +1,8 @@
-import { AiFailedError, NotFoundError, UnauthorizedError } from "@ai-chat/contract";
 import { createORPCClient, ORPCError } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
 import { os, type RouterClient } from "@orpc/server";
+
+import { AiFailedError, NotFoundError, UnauthorizedError } from "@/contract";
 
 import { createRpcFetch } from "../handler";
 

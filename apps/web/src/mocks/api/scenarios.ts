@@ -1,6 +1,6 @@
 import type { HttpHandler } from "msw";
 
-import { orpcHandler, type OrpcRouter } from "#/mocks/utils/orpcHandler.ts";
+import { orpcHandler, type OrpcRouter } from "~/mocks/utils/orpcHandler";
 
 import { scenarios as chatStream } from "./chat/stream/scenarios";
 import { scenarios as messageCreate } from "./message/create/scenarios";

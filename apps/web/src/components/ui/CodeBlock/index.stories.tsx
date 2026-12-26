@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { CodeBlock } from "./index";
+import { CodeBlock } from ".";
 
 const meta = {
   title: "UI/CodeBlock",

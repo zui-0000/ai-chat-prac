@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CopyIcon, PencilIcon, SendIcon, Trash2Icon } from "lucide-react";
 
+import * as Tooltip from ".";
 import { IconButton } from "../IconButton";
-import * as Tooltip from "./index";
 
 // 名前は押す部品の aria-label で付け、ツールチップには同じ言葉を出す（ガイドと同じ使い方）
 const meta = {

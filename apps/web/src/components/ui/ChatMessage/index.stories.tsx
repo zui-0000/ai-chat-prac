@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Markdown } from "#/components/ui/Markdown/index.tsx";
+import { Markdown } from "~/components/ui/Markdown";
 
-import { ChatMessage } from "./index";
+import { ChatMessage } from ".";
 
 const reply = [
   "パスのパラメータは、ルートの `Route.useParams()` で読めます。型はルートのファイルから付くので、手で書く必要はありません。",

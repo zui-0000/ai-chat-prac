@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Markdown } from "./index";
+import { Markdown } from ".";
 
 const meta = {
   title: "UI/Markdown",

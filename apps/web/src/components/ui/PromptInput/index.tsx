@@ -2,7 +2,7 @@ import { SendIcon, SquareIcon } from "lucide-react";
 import { useRef } from "react";
 import type { FormEvent, KeyboardEvent, MouseEvent } from "react";
 
-import { IconButton } from "#/components/ui/IconButton/index.tsx";
+import { IconButton } from "~/components/ui/IconButton";
 
 import { isBlankAreaTarget } from "./utils/isBlankAreaTarget";
 import { isPlainEnterKey } from "./utils/isPlainEnterKey";

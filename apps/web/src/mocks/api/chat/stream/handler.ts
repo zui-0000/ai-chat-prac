@@ -1,4 +1,4 @@
-import { os } from "#/mocks/utils/orpcImplementer.ts";
+import { os } from "~/mocks/utils/orpcImplementer";
 
 import { mockReply } from "./mockReply";
 

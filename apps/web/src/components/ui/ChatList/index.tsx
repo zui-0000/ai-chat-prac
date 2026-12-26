@@ -4,7 +4,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { LoaderCircleIcon } from "lucide-react";
 import { useRef, type ReactElement, type ReactNode } from "react";
 
-import * as Tooltip from "#/components/ui/Tooltip/index.tsx";
+import * as Tooltip from "~/components/ui/Tooltip";
 
 import { isTruncated } from "./utils/isTruncated";
 

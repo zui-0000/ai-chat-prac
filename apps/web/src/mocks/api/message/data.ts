@@ -1,4 +1,4 @@
-import type { ContractOutputs } from "@ai-chat/contract";
+import type { ContractOutputs } from "@/contract";
 
 type Messages = ContractOutputs["message"]["list"];
 

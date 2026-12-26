@@ -1,7 +1,8 @@
 import { oc } from "@orpc/contract";
 
-import { HttpMethod } from "#/shared/constants/index.ts";
-import { BadRequestError, UnauthorizedError } from "#/shared/errors/index.ts";
+import { HttpMethod } from "#/shared/constants/HttpMethod";
+import { BadRequestError } from "#/shared/errors/BadRequestError";
+import { UnauthorizedError } from "#/shared/errors/UnauthorizedError";
 
 import { CreateMessageRequestSchema } from "./CreateMessageRequest";
 import { CreateMessageResponseSchema } from "./CreateMessageResponse";

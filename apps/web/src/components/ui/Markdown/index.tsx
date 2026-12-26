@@ -1,6 +1,6 @@
 import { type MarkdownComponents, Markdown as TanStackMarkdown } from "@tanstack/markdown/react";
 
-import { CodeBlock } from "#/components/ui/CodeBlock/index.tsx";
+import { CodeBlock } from "~/components/ui/CodeBlock";
 
 import { parseUntrustedMarkdown } from "./utils/parseUntrustedMarkdown";
 import { toCodeBlockSource } from "./utils/toCodeBlockSource";

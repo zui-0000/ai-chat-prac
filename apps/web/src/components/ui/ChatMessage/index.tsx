@@ -1,10 +1,10 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
 
-import { IconButton } from "#/components/ui/IconButton/index.tsx";
-import * as Tooltip from "#/components/ui/Tooltip/index.tsx";
-import { useCopyFeedback } from "#/hooks/useCopyFeedback.ts";
-import { formatHhMm } from "#/utils/formatTime.ts";
+import { IconButton } from "~/components/ui/IconButton";
+import * as Tooltip from "~/components/ui/Tooltip";
+import { useCopyFeedback } from "~/hooks/useCopyFeedback";
+import { formatHhMm } from "~/utils/formatTime";
 
 import styles from "./index.module.css";
 

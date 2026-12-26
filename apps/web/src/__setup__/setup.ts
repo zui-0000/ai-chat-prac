@@ -1,4 +1,4 @@
-import { resetMockData, server } from "#/mocks/node.ts";
+import { resetMockData, server } from "~/mocks/node";
 
 // beforeAll では遅い。RPCLink は作られたときの fetch を覚えるので、MSW が差し替える前に作られると MSW を通らない
 server.listen({ onUnhandledFrame: "error" });

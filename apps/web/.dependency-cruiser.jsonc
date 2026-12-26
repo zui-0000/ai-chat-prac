@@ -1,18 +1,18 @@
-// apps/web の中の import の向き。パッケージをまたぐ向きは package.json の依存で守る。
-// .jsonc は既定の設定ファイル名に無いので --config で渡す。渡さないと、決まりを読まずに「違反なし」で通る
+// apps/web の中の import の向き。packages/ のうち読んでよいものは tsconfig.app.json の paths で決める。
+// .jsonc は既定の設定ファイル名に無いので --config で渡す
 {
   "forbidden": [
     {
       // モックは契約を実装するので @orpc/server を許す
       "name": "orpc-server-only-in-mocks",
-      "comment": "BE のライブラリ（@orpc/server）を読んでいます。読んでよいのはモックだけです。FE は @ai-chat/contract と @orpc/client だけを使ってください",
+      "comment": "BE のライブラリ（@orpc/server）を読んでいます。読んでよいのはモックだけです。FE は @/contract と @orpc/client だけを使ってください",
       "severity": "error",
       "from": { "path": "^src/", "pathNot": "^src/mocks/" },
       "to": { "path": "(^@orpc/server|node_modules/@orpc/server/)" }
     },
     {
       // モックを本番のバンドルに入れない。main.tsx は開発のときだけ動的 import で読む
-      "name": "app-not-to-mocks",
+      "name": "mocks-only-from-main-and-tests",
       "comment": "モックの BE を読んでいます。読んでよいのは main.tsx とテストだけです",
       "severity": "error",
       "from": {
@@ -123,8 +123,8 @@
     },
     {
       // モックは契約だけを見て作る。FE のコードに寄りかかると、契約とのずれに気づけない
-      "name": "mocks-not-to-app",
-      "comment": "モックの BE から src のほかのフォルダを読んでいます。モックは @ai-chat/contract の契約だけを見て作ってください",
+      "name": "mocks-only-to-contract",
+      "comment": "モックの BE から src のほかのフォルダを読んでいます。モックは @/contract の契約だけを見て作ってください",
       "severity": "error",
       "from": { "path": "^src/mocks/" },
       "to": { "path": "^src/(?!mocks/)" }
@@ -166,10 +166,10 @@
       // API の形が変わっても、見た目の部品を直さずに済むように。
       // 契約は、解決できないと名前のまま、解決できると packages/contract のパスになるので、両方で止める
       "name": "ui-not-to-contract",
-      "comment": "components/ui から契約（@ai-chat/contract）を読んでいます。ui の部品は props の型を自分で持ち、契約の形への詰め替えは features でしてください",
+      "comment": "components/ui から契約（@/contract）を読んでいます。ui の部品は props の型を自分で持ち、契約の形への詰め替えは features でしてください",
       "severity": "error",
       "from": { "path": "^src/components/ui/", "pathNot": "/__tests__/" },
-      "to": { "path": "(^@ai-chat/contract|^\\.\\./\\.\\./packages/contract/)" }
+      "to": { "path": "(^@/contract|^\\.\\./\\.\\./packages/contract/)" }
     },
     {
       "name": "features-not-to-upper",
@@ -205,7 +205,9 @@
       "comment": "アプリのコードから vite-plus/test・vitest を読んでいます。テストの道具は __tests__ と __setup__ の中だけで使ってください",
       "severity": "error",
       "from": { "path": "^src/", "pathNot": "(/__tests__/|^src/__setup__/)" },
-      "to": { "path": "(^vite-plus/test|/node_modules/(vitest|@vitest/[^/]+)/)" }
+      "to": {
+        "path": "(^vite-plus/test|/node_modules/vite-plus/dist/test/|/node_modules/(vitest|@vitest/[^/]+)/)"
+      }
     },
     {
       "name": "no-test-support-in-app",
@@ -227,7 +229,7 @@
     }
   ],
   "options": {
-    // TypeScript 7 では、既定の parser が 1 ファイルも読めず「違反なし」で通ってしまう
+    // 既定の parser は import type を読み飛ばし、型だけの違反が「違反なし」で通ってしまう
     "parser": "swc",
     "doNotFollow": { "path": "node_modules" },
     "tsConfig": { "fileName": "tsconfig.app.json" },

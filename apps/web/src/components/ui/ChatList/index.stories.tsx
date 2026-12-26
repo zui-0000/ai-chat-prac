@@ -15,9 +15,9 @@ import {
   Trash2Icon,
 } from "lucide-react";
 
+import * as ChatList from ".";
 import { IconButton } from "../IconButton";
 import * as Menu from "../Menu";
-import * as ChatList from "./index";
 
 const meta = {
   title: "UI/ChatList",

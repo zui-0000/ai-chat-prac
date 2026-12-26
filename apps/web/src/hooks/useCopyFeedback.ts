@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import { COPY_FEEDBACK } from "#/constants/copyFeedback.ts";
+import { COPY_FEEDBACK } from "~/constants/copyFeedback";
 
 import { toAnnouncedMessage } from "./utils/toAnnouncedMessage";
 

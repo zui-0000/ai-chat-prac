@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
+import * as AlertDialog from ".";
 import { Button } from "../Button";
-import * as AlertDialog from "./index";
 
 const meta = {
   title: "UI/AlertDialog",

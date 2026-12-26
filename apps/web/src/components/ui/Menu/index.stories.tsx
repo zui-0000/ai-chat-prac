@@ -16,8 +16,8 @@ import {
   Trash2Icon,
 } from "lucide-react";
 
+import * as Menu from ".";
 import { IconButton } from "../IconButton";
-import * as Menu from "./index";
 
 const meta = {
   title: "UI/Menu",
