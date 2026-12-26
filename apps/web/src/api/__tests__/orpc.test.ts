@@ -1,6 +1,6 @@
 import { isDefinedError, ORPCError, safe } from "@orpc/client";
 
-import { scenarios, server } from "~/mocks/node";
+import { mockServer, scenarios } from "~/mocks/node";
 
 import { client } from "../orpc";
 
@@ -10,9 +10,9 @@ const recordMethods = () => {
   const listener = ({ request }: { request: Request }) => {
     methods.set(new URL(request.url).pathname, request.method);
   };
-  server.events.on("request:start", listener);
+  mockServer.events.on("request:start", listener);
   onTestFinished(() => {
-    server.events.removeListener("request:start", listener);
+    mockServer.events.removeListener("request:start", listener);
   });
   return methods;
 };
@@ -42,7 +42,7 @@ describe("client", () => {
   );
 
   test("契約に書いたエラーの場合、コードで見分けられること", async () => {
-    server.use(scenarios["message.list.unauthorized"]);
+    mockServer.use(scenarios["message.list.unauthorized"]);
 
     const { error } = await safe(client.message.list());
 
@@ -58,7 +58,7 @@ describe("client", () => {
   });
 
   test("契約に無いエラーの場合、ORPCError になること", async () => {
-    server.use(scenarios["message.list.error"]);
+    mockServer.use(scenarios["message.list.error"]);
 
     const { error } = await safe(client.message.list());
 

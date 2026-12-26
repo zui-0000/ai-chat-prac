@@ -1,14 +1,14 @@
-import { resetMockData, server } from "~/mocks/node";
+import { mockServer, resetMockData } from "~/mocks/node";
 
 // beforeAll では遅い。RPCLink は作られたときの fetch を覚えるので、MSW が差し替える前に作られると MSW を通らない
-server.listen({ onUnhandledFrame: "error" });
+mockServer.listen({ onUnhandledFrame: "error" });
 
 afterEach(() => {
-  server.resetHandlers();
+  mockServer.resetHandlers();
   resetMockData();
   // jsdom の storage はファイルの中のテストをまたいで残り、atomWithStorage の atom はマウントしたときに読み直す
   sessionStorage.clear();
   localStorage.clear();
 });
 
-afterAll(() => server.close());
+afterAll(() => mockServer.close());

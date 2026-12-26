@@ -20,7 +20,7 @@ const named = <Api extends string, State extends string, Implementation>(
     ]),
   ) as { [Name in State as `${Api}.${Name}`]: HttpHandler };
 
-// 各 API のシナリオを「<API>.<状態>」の名前で集める。画面では ?scenario=<名前>、テストでは server.use(scenarios[名前]) で使う
+// 各 API のシナリオを「<API>.<状態>」の名前で集める。画面では ?scenario=<名前>、テストでは mockServer.use(scenarios[名前]) で使う
 export const scenarios = {
   ...named("message.list", messageList, (list) => ({ message: { list } })),
   ...named("message.create", messageCreate, (create) => ({ message: { create } })),
