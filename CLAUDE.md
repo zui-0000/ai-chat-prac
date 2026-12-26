@@ -8,7 +8,7 @@ AI チャットを作りながら学ぶ、練習用のリポジトリ。pnpm の
 | `apps/server`       | BE（Worker）。Void のアプリで、`apps/web` のビルドの出力も一緒に配る |
 | `packages/contract` | FE と BE の間の API の契約（oRPC と valibot）                        |
 
-import は、アプリの `src` を `~/`、契約を `@/contract`、契約の中を `#/` から、`.ts`・`.tsx` の拡張子と `/index` を付けずに書く。`#/` はフォルダを読めないので、中のファイルを直に読む。
+import は、アプリの `src` を `~/`、契約を `@/contract`、契約の中を `#/` から、`.ts`・`.tsx`・`.js`・`.jsx` の拡張子と `/index` を付けずに書く。`#/` はフォルダを読めないので、中のファイルを直に読む。
 
 ## コマンド
 

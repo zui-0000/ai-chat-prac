@@ -58,7 +58,7 @@ Void の使い方としては、1 つのプロジェクトにまとめる標準�
 
 ### 確認方法 (Confirmation)
 
-- `apps/web/package.json` の依存と `tsconfig.app.json` の `paths` に、`apps/server` が無いこと
+- `apps/web/package.json` の依存に `server` が無く、`tsconfig.app.json` の `paths` に `apps/server` を指すものが無いこと
 - `vp run build` で `apps/web`・`apps/server` の順にビルドされ、画面のファイルが `apps/server/dist/client/` に入ること
 - `vp run preview` で、画面と `/rpc` が 1 つのオリジンで動き、`/about` を直に開けること
 
