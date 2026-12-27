@@ -34,6 +34,7 @@ CSS Modules と MDX を、Content Mapper で型チェックに入れる（ライ
 
 - `tsconfig.typecheck.json` は `tsconfig.app.json` を `extends` で引き継ぎ、Content Mapper に要るものだけを足す
 - `vp run typecheck` は、`tsconfig.app.json` の代わりにこのファイルを、許可（`--runExternalCode`）を付けて読む
+- テストを見る `tsconfig.test.json` には、Content Mapper も許可も付けない。今のテストは CSS も MDX も直に読まず、部品と Guide は `tsconfig.typecheck.json` のほうで全部見る
 - エディタが読む `tsconfig.json` の `references` には足さない
 - oxc が、許可を設定ファイルやエディタから渡せるようになったら、`tsconfig.app.json` に移してこのファイルを消す
 
