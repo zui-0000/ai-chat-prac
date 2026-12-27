@@ -55,6 +55,7 @@ catalog:
   tsrs: 7.1.0
   typescript: 7.1.2
   valibot: 1.6.0
+  # vite と vitest も、Vite+ が持つ版にそろえる（dependencies.vite と dependencies.vitest）
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
   void: 1.20.1
