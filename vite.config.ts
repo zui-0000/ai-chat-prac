@@ -28,8 +28,9 @@ export default defineConfig({
     // 関数にすると、ステージしたファイル名を引数に付けずに実行する
     "apps/**/*.{ts,tsx}": () => "vp run lint:deps",
     "apps/web/**/*.css": () => "vp run web#lint:css",
-    // ステージしたファイルだけでなく全体を型チェックする。contract の変更で実装が合わなくなったときも止める
-    "{apps,packages}/**/*.{ts,tsx}": () => "vp run typecheck",
+    // ステージしたファイルだけでなく全体を型チェックする。contract の変更で実装が合わなくなったときも止める。
+    // apps/web は CSS Modules のクラス名と MDX も型チェックするので、.css・.mdx だけの変更でも回す
+    "{apps,packages}/**/*.{ts,tsx,css,mdx}": () => "vp run typecheck",
   },
   fmt: {
     sortImports: true,

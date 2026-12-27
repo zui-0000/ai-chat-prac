@@ -23,6 +23,7 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@mdx-js/content-mapper": "catalog:",
     "@orpc/server": "catalog:",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
@@ -35,6 +36,7 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "css-modules-content-mapper": "catalog:",
     "dependency-cruiser": "catalog:",
     "jotai-devtools": "catalog:",
     "jsdom": "catalog:",
