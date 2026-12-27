@@ -34,9 +34,11 @@ CSS Modules と MDX を、Content Mapper で型チェックに入れる（ライ
 
 - `tsconfig.typecheck.json` は `tsconfig.app.json` を `extends` で引き継ぎ、Content Mapper に要るものだけを足す
 - `vp run typecheck` は、`tsconfig.app.json` の代わりにこのファイルを、許可（`--runExternalCode`）を付けて読む
-- テストを見る `tsconfig.test.json` には、Content Mapper も許可も付けない。今のテストは CSS も MDX も直に読まず、部品と Guide は `tsconfig.typecheck.json` のほうで全部見る
-- エディタが読む `tsconfig.json` の `references` には足さない
-- oxc が、許可を設定ファイルやエディタから渡せるようになったら、`tsconfig.app.json` に移してこのファイルを消す
+- テストを見る `tsconfig.test.json` には、Content Mapper も許可も付けない。今のテストは CSS も MDX も直に読まない
+  - テストが部品を通して読む CSS は、ここではどのクラス名も `string` になる。部品のクラス名は `tsconfig.typecheck.json` のほうで見るので、間違いは見逃さない
+  - テストが CSS か MDX を直に読むようになったら、こちらにも Content Mapper と許可を付ける。付けないと、テストに無いクラス名を書いても通る
+- エディタが読む `tsconfig.json` の `references` には足さない。`tsconfig.app.json` より前に並べると、`vp check` の lint が許可の無いエラーで止まる。あとに並べると、部品は先の `tsconfig.app.json` で見られ、クラス名の間違いは出ない
+- oxc が、許可を設定ファイルやエディタから渡せるようになったら、`tsconfig.app.json` に移してこのファイルを消す。そのとき、CSS Modules の Content Mapper をもう一度比べる（ライブラリ関連/ADR-11）
 
 ### 結果 (Consequences)
 
