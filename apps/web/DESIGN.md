@@ -79,7 +79,7 @@ OS の書体を使う（Mac・iPhone はヒラギノ角ゴシック、Windows �
 
 ### 3.2 欧文フォント
 
-欧文も和文と同じ書体で出し、太さと大きさをそろえる。等幅は JetBrains Mono で、コードにだけ使う。等幅は OS ごとの差が大きいので、これだけは配る（`@fontsource-variable/jetbrains-mono`）。英字だけなのでファイルが小さく、CodeBlock が出たときにだけ取りに行く。
+欧文も和文と同じ書体で出し、太さと大きさをそろえる。等幅は JetBrains Mono で、コードにだけ使う。等幅は OS ごとの差が大きいので、これだけは配る（`@fontsource-variable/jetbrains-mono`）。和文を含まないのでファイルが小さく、コードが出たときにだけ取りに行く。
 
 ### 3.3 font-family 指定
 
