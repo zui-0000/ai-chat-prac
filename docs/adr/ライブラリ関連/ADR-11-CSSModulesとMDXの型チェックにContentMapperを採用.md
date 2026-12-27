@@ -31,6 +31,7 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 - `css-modules-content-mapper` と `@mdx-js/content-mapper`
 - CSS Modules のほうを `@css-modules-kit/content-mapper` にする
 - CSS から `.d.ts` を生成する道具を使う
+- MDX のほうは、Storybook のビルドを警告でも落とす
 - 型チェックに入れない（これまで）
 
 ## 決定 (Decision Outcome)
@@ -41,13 +42,15 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 
 - どちらも `apps/web` の開発用の依存に入れる。使うのは型チェックだけで、ビルドの結果は変わらない
 - MDX は `checkMdx` を有効にして、中の式と部品の props まで見る
-- Guide の MDX に書く Storybook の `<Meta>` は `name` を受け取るが、型に無い。そのままでは Guide が型エラーになるので、Storybook の型が直るまで、型宣言を 1 つ置いて補う
+- tsrs が読んだ CSS と MDX も Vite Task が追うので、CSS か MDX だけを変えても、キャッシュを使わずに型チェックし直す。コミットのときの型チェックも、`.css`・`.mdx` の変更で動かす
+- Guide の MDX に書く Storybook の `<Meta>` は `name` を受け取るが、型に無い。そのままでは Guide が型エラーになるので、Storybook の型が直るまで、型宣言（`apps/web/.storybook/metaName.d.ts`）を 1 つ置いて補う
 
 ### 結果 (Consequences)
 
 - Good, because CSS のクラスの名前を変えると、直し忘れた部品が型エラーになる
 - Good, because 部品の props やストーリーの名前を変えると、直し忘れた Guide が型エラーになる
-- Bad, because 型チェックが、この 2 つのパッケージのコードを動かすようになる。TypeScript は、`--runExternalCode` を付けたときだけこれを許す
+- Bad, because 型チェックが、この 2 つのパッケージのコードを動かすようになる。型チェックのコマンド（`tsrs`）は、`--runExternalCode` を付けたときだけこれを許す
+- Bad, because `@mdx-js/content-mapper` は 0.x なので、上げると動きが変わることがある
 - Bad, because 補った型宣言は Guide の外にも効き、ふつうのストーリーの meta に `name` を書いても型エラーにならない
 
 ### 確認方法 (Confirmation)
@@ -55,14 +58,15 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 次のどれでも、`vp run typecheck` が 0 以外で終わること。
 
 - 部品で、CSS に無いクラス名を使う
-- 一度通したあとに、CSS のクラスの名前だけを変える（キャッシュで通らないこと）
+- 一度通したあとに、CSS のクラスの名前だけを変える（キャッシュに残った前の結果で、通ってしまわないこと）
 - Guide に、無いストーリーか、部品に無い props の値を書く
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 
 ### `css-modules-content-mapper` と `@mdx-js/content-mapper` — 採用
 
-- Good, because 前者は TypeScript の公式の発表で紹介され、後者は MDX の公式が出している
+- Good, because どちらも TypeScript の公式の発表で紹介され、後者は MDX の公式が出している
+- Neutral, because MDX の Content Mapper は、npm で探してもこれしか見つからず、ほかと比べていない
 - Good, because 今の CSS と MDX に、直すところが無かった
 - Neutral, because CSS そのものの正しさは見ない。CSS の書き方は、これまでどおり Stylelint で見る
 
@@ -70,13 +74,19 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 
 - Good, because CSS の中で、無い `@keyframes` の名前を書いた間違いも見つける
 - Good, because エディタで、クラスの名前を CSS と部品でまとめて変えられる
-- Bad, because まだ試験版と書いてある。エディタでも使うようにするとき（設計関連/ADR-22）に、もう一度比べる
+- Bad, because 試験版で、どの版でも壊れる変更が入りうると README に書いてある。CSS Modules には、版が 1.0 を超えたものがほかにある。エディタでも使うようにするとき（設計関連/ADR-22）に、もう一度比べる
 
 ### CSS から `.d.ts` を生成する道具を使う
 
 - Good, because TypeScript の版を選ばず、型チェックで外のコードを動かさずに済む
 - Bad, because CSS を変えるたびに作り直す手順が要り、忘れると古い型のまま通る
 - Bad, because MDX には使えない
+
+### MDX のほうは、Storybook のビルドを警告でも落とす
+
+- Good, because 依存が増えない
+- Bad, because `storybook build` に警告で落とすオプションが無く、Vite の警告をエラーに変える処理を自分で書くことになる
+- Bad, because 無いストーリーには警告が出るが、部品に無い props の値には警告も出ない
 
 ### 型チェックに入れない
 
@@ -85,4 +95,6 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 
 ## 補足情報 (More Information)
 
+- 確かめた版: tsrs 7.1.0、`css-modules-content-mapper` 1.0.1、`@mdx-js/content-mapper` 0.2.0、`@css-modules-kit/content-mapper` 0.3.0、Storybook 11.1.0（2026-12-27）
+- [TypeScript 7.1 の発表](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)（「Content Mappers」の節）
 - 関係する ADR: ADR-02（型チェックに tsrs を採用）、ADR-03（部品に Base UI と CSS Modules を採用）、設計関連/ADR-22（Content Mapper は型チェック専用の tsconfig に書く）
