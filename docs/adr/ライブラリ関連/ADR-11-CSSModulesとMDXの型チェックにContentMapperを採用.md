@@ -41,6 +41,7 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 決め手は、**ファイルを生成せずに、CSS と MDX の間違いが、`.ts` と同じ型エラーで止まる**こと。
 
 - どちらも `apps/web` の開発用の依存に入れる。使うのは型チェックだけで、ビルドの結果は変わらない
+- CSS Modules のほうは、公式の Content Mapper が無いので、個人が作っているものを使う。今後の動きを見て、公式のものが出たら移る
 - MDX は `checkMdx` を有効にして、中の式と部品の props まで見る
 - tsrs が読んだ CSS と MDX も Vite Task が追うので、CSS か MDX だけを変えても、キャッシュを使わずに型チェックし直す。コミットのときの型チェックも、`.css`・`.mdx` の変更で動かす
 - Guide の MDX に書く Storybook の `<Meta>` は `name` を受け取るが、型に無い。そのままでは Guide が型エラーになるので、Storybook の型が直るまで、型宣言（`apps/web/.storybook/metaName.d.ts`）を 1 つ置いて補う
@@ -50,6 +51,7 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 - Good, because CSS のクラスの名前を変えると、直し忘れた部品が型エラーになる
 - Good, because 部品の props やストーリーの名前を変えると、直し忘れた Guide が型エラーになる
 - Bad, because 型チェックが、この 2 つのパッケージのコードを動かすようになる。型チェックのコマンド（`tsrs`）は、`--runExternalCode` を付けたときだけこれを許す
+- Bad, because `css-modules-content-mapper` は個人が作っているので、更新が止まることがある。使うのは型チェックだけなので、止まってもビルドに影響せずに外せる
 - Bad, because `@mdx-js/content-mapper` は 0.x なので、上げると動きが変わることがある
 - Bad, because 補った型宣言は Guide の外にも効き、ふつうのストーリーの meta に `name` を書いても型エラーにならない
 
@@ -66,6 +68,7 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 ### `css-modules-content-mapper` と `@mdx-js/content-mapper` — 採用
 
 - Good, because どちらも TypeScript の公式の発表で紹介され、後者は MDX の公式が出している
+- Neutral, because 前者は CSS Modules の公式のものではないが、作者の 1 人は `@mdx-js/content-mapper` も作っている
 - Neutral, because MDX の Content Mapper は、npm で探してもこれしか見つからず、ほかと比べていない
 - Good, because 今の CSS と MDX に、直すところが無かった
 - Neutral, because CSS そのものの正しさは見ない。CSS の書き方は、これまでどおり Stylelint で見る
@@ -74,7 +77,7 @@ TypeScript 7.1 に Content Mapper が入った。TypeScript でないファイ�
 
 - Good, because CSS の中で、無い `@keyframes` の名前を書いた間違いも見つける
 - Good, because エディタで、クラスの名前を CSS と部品でまとめて変えられる
-- Bad, because 試験版で、どの版でも壊れる変更が入りうると README に書いてある。CSS Modules には、版が 1.0 を超えたものがほかにある。エディタでも使うようにするとき（設計関連/ADR-22）に、もう一度比べる
+- Bad, because これも個人が作っていて、さらに試験版で、どの版でも壊れる変更が入りうると README に書いてある。CSS Modules には、版が 1.0 を超えたものがほかにある。エディタでも使うようにするとき（設計関連/ADR-22）に、もう一度比べる
 
 ### CSS から `.d.ts` を生成する道具を使う
 
