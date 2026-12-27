@@ -51,15 +51,14 @@ catalog:
   storybook: 11.1.0
   stylelint: 18.3.0
   stylelint-value-no-unknown-custom-properties: 6.1.1
-  # Vite+ が持つ tsrs と同じ版にそろえる（vp pm view vite-plus@<版> dependencies.tsrs）
-  tsrs: 7.1.0
   typescript: 7.1.2
   valibot: 1.6.0
-  # vite と vitest も、Vite+ が持つ版にそろえる（dependencies.vite と dependencies.vitest）
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vite-plus: 1.12.0
-  void: 1.20.1
+  # tsrs・vite・vitest は、Vite+ が持つ版にそろえる（vp pm view vite-plus@<版> dependencies で見る。tsrs の = は外す）
+  tsrs: 7.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest: 5.1.2
+  void: 1.20.1
   jotai: 3.1.1
   jotai-devtools: 0.15.1
 
