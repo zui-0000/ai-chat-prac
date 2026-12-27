@@ -20,8 +20,15 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  // .mdx も入れる。Vite は、ここに入らないファイルの import に paths を当てない
-  "include": ["src", "src/**/*.mdx", ".storybook/*.ts", ".storybook/*.tsx", "vite.config.ts"],
+  // .mdx も入れる。Vite は、ここに入らないファイルの import に paths を当てない。tsconfig.typecheck.json の型チェックの対象も、ここで決まる
+  "include": [
+    "src",
+    "src/**/*.mdx",
+    ".storybook/*.mdx",
+    ".storybook/*.ts",
+    ".storybook/*.tsx",
+    "vite.config.ts"
+  ],
   // テストとその準備は tsconfig.test.json で見る。ここで外すと、__tests__ の外に置いたテストは test・expect の型がなく型エラーになる
   "exclude": ["src/**/__tests__", "src/__setup__"]
 }

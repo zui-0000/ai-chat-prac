@@ -1,0 +1,10 @@
+{
+  // contentMappers を tsconfig.app.json に書くと、vp check とエディタの oxc が、外のコードを動かす許可が無いというエラーで止まる（許可は tsconfig に書けない）
+  "extends": "./tsconfig.app.json",
+  // MDX は JavaScript として型チェックされる
+  "compilerOptions": { "allowJs": true },
+  "contentMappers": [
+    { "package": "css-modules-content-mapper" },
+    { "package": "@mdx-js/content-mapper", "options": { "checkMdx": true } }
+  ]
+}
