@@ -12,18 +12,19 @@
 
 ### ライブラリ関連
 
-| #                                                                             | タイトル                                    | 対象     | ステータス | 決定日     |
-| ----------------------------------------------------------------------------- | ------------------------------------------- | -------- | ---------- | ---------- |
-| [ADR-01](./ライブラリ関連/ADR-01-土台にVoidを採用.md)                         | 土台に Void を採用                          | all      | accepted   | 2026-11-08 |
-| [ADR-02](./ライブラリ関連/ADR-02-型チェックにtsrsを採用.md)                   | 型チェックに tsrs を採用                    | all      | accepted   | 2026-11-08 |
-| [ADR-03](./ライブラリ関連/ADR-03-部品にBaseUIとCSSModulesを採用.md)           | 部品に Base UI と CSS Modules を採用        | web      | accepted   | 2026-11-14 |
-| [ADR-04](./ライブラリ関連/ADR-04-認証にBetterAuthを採用し最初の版に入れる.md) | 認証に Better Auth を採用し最初の版に入れる | all      | accepted   | 2026-11-15 |
-| [ADR-05](./ライブラリ関連/ADR-05-契約のスキーマにvalibotを採用.md)            | 契約のスキーマに valibot を採用             | contract | accepted   | 2026-11-23 |
-| [ADR-06](./ライブラリ関連/ADR-06-webの単体テストはjsdomで動かす.md)           | web の単体テストは jsdom で動かす           | web      | accepted   | 2026-11-26 |
-| [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                   | アイコンに Lucide を採用                    | web      | accepted   | 2026-11-26 |
-| [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)   | 返答の Markdown に TanStack Markdown を採用 | web      | accepted   | 2026-12-05 |
-| [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)  | コードの色付けに TanStack Highlight を採用  | web      | accepted   | 2026-12-05 |
-| [ADR-10](./ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)        | 画面をまたぐ UI の状態に jotai を採用       | web      | accepted   | 2026-12-11 |
+| #                                                                                     | タイトル                                                | 対象     | ステータス | 決定日     |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------- | ---------- | ---------- |
+| [ADR-01](./ライブラリ関連/ADR-01-土台にVoidを採用.md)                                 | 土台に Void を採用                                      | all      | accepted   | 2026-11-08 |
+| [ADR-02](./ライブラリ関連/ADR-02-型チェックにtsrsを採用.md)                           | 型チェックに tsrs を採用                                | all      | accepted   | 2026-11-08 |
+| [ADR-03](./ライブラリ関連/ADR-03-部品にBaseUIとCSSModulesを採用.md)                   | 部品に Base UI と CSS Modules を採用                    | web      | accepted   | 2026-11-14 |
+| [ADR-04](./ライブラリ関連/ADR-04-認証にBetterAuthを採用し最初の版に入れる.md)         | 認証に Better Auth を採用し最初の版に入れる             | all      | accepted   | 2026-11-15 |
+| [ADR-05](./ライブラリ関連/ADR-05-契約のスキーマにvalibotを採用.md)                    | 契約のスキーマに valibot を採用                         | contract | accepted   | 2026-11-23 |
+| [ADR-06](./ライブラリ関連/ADR-06-webの単体テストはjsdomで動かす.md)                   | web の単体テストは jsdom で動かす                       | web      | accepted   | 2026-11-26 |
+| [ADR-07](./ライブラリ関連/ADR-07-アイコンにLucideを採用.md)                           | アイコンに Lucide を採用                                | web      | accepted   | 2026-11-26 |
+| [ADR-08](./ライブラリ関連/ADR-08-返答のMarkdownにTanStackMarkdownを採用.md)           | 返答の Markdown に TanStack Markdown を採用             | web      | accepted   | 2026-12-05 |
+| [ADR-09](./ライブラリ関連/ADR-09-コードの色付けにTanStackHighlightを採用.md)          | コードの色付けに TanStack Highlight を採用              | web      | accepted   | 2026-12-05 |
+| [ADR-10](./ライブラリ関連/ADR-10-画面をまたぐUIの状態にjotaiを採用.md)                | 画面をまたぐ UI の状態に jotai を採用                   | web      | accepted   | 2026-12-11 |
+| [ADR-11](./ライブラリ関連/ADR-11-CSSModulesとMDXの型チェックにContentMapperを採用.md) | CSS Modules と MDX の型チェックに Content Mapper を採用 | web      | accepted   | 2026-12-27 |
 
 ### 設計関連
 
@@ -50,6 +51,7 @@
 | [ADR-19](./設計関連/ADR-19-ブラウザに置く値のキーはai-chat.を頭に付けロウワーキャメルで書く.md) | ブラウザに置く値のキーは ai-chat. を頭に付けロウワーキャメルで書く | web      | accepted   | 2026-12-12 |
 | [ADR-20](./設計関連/ADR-20-FEとBEを別のアプリに分け1つのWorkerで配る.md)                        | FE と BE を別のアプリに分け 1 つの Worker で配る                   | all      | accepted   | 2026-12-26 |
 | [ADR-21](./設計関連/ADR-21-importのエイリアスはtsconfigのpathsで作り拡張子を書かない.md)        | import のエイリアスは tsconfig の paths で作り拡張子を書かない     | all      | accepted   | 2026-12-26 |
+| [ADR-22](./設計関連/ADR-22-ContentMapperは型チェック専用のtsconfigに書く.md)                    | Content Mapper は型チェック専用の tsconfig に書く                  | web      | accepted   | 2026-12-27 |
 
 <!--
 カテゴリを追加したら、ここに見出しと表を足す。
