@@ -1,7 +1,7 @@
 import path from "node:path";
 
 const colorTokenMessage =
-  "このサイトの色（--color-ai-chat-*）か、役割の色（--color-foreground など）を使ってください。使い分けは apps/web/DESIGN.md にあります";
+  "このサイトの色（--color-ai-chat-*）か、役割の色（--color-foreground など）を使ってください。一覧は src/styles/tokens/color.css にあります";
 
 const colorSchemeBranchMessage =
   "配色（ライト・ダーク）ごとに書き分けないでください。トークンが light-dark() で切り替えます";
