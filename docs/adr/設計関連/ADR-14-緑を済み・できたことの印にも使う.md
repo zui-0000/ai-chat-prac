@@ -52,7 +52,7 @@ ADR-07 の「緑は 1 か所だけ」を、この ADR で「返答が流れて�
 
 ### 確認方法 (Confirmation)
 
-`apps/web/src/styles/tokens/color.css` の `--color-success`、`apps/web/src/components/ui/Menu/` の `variant="success"`、`apps/web/DESIGN.md` の緑の使いどころ。
+`apps/web/src/styles/tokens/color.css` の `--color-success`、`apps/web/src/components/ui/Menu/` の `variant="success"`。
 
 ## 各選択肢の評価 (Pros and Cons of the Options)
 
