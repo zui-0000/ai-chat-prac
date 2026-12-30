@@ -12,8 +12,6 @@ TODO: 構成の図を貼る（最終的に生成した図に置き換える）
 | `apps/server`       | BE（Worker）。Void のアプリで、`apps/web` のビルドの出力も一緒に配る |
 | `packages/contract` | FE と BE の間の API の契約（oRPC と valibot）                        |
 
-大きな決定の理由は [`docs/adr/`](./docs/adr/README.md) にある。
-
 ## セットアップ（初回のみ）
 
 - Node.js と pnpm は `vp` が用意する
