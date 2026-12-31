@@ -19,7 +19,7 @@ type TriggerProps = Omit<
   Without<ComponentProps<typeof BaseCollapsible.Trigger>>,
   "children" | "disabled"
 > & {
-  /** 区切りの見出しの字（「対応済み」など）。開いているかを示す矢印は、部品が右端に付ける */
+  /** 区切りの見出しの字（「対応済み（3 件）」など）。開いているかを示す矢印は、部品が右端に付ける */
   children: ReactNode;
 };
 

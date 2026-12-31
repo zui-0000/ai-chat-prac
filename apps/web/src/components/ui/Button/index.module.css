@@ -45,52 +45,51 @@
 
 /* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
 .button[data-variant="primary"] {
-  border-color: var(--color-frame);
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
-
-  &:active:not([data-disabled]) {
-    background-color: var(--color-ai-chat-primary-fill-hover);
-  }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
       background-color: var(--color-ai-chat-primary-fill-hover);
     }
   }
+
+  &:active:not([data-disabled]) {
+    background-color: var(--color-ai-chat-primary-fill-hover);
+  }
 }
 
-/* 控えめな面の色は、土台にも面にも近く、どちらの配色でもボタンの形が見えない。
-   置いた面の字の色を受け継ぎ、それを薄く重ねた面と線で、置いた面の色によらず同じくらい浮かせる */
+/* マウスを乗せたときの面を --color-muted にすると、暗い配色では --color-secondary と同じ色で変わらないので、字の色を重ねて作る。
+   暗い配色では、線とボタンの面の差が 3:1 に届かないが、ボタンを置く面（土台・card・popover）とは 3:1 以上あるので、形は見える */
 .button[data-variant="default"] {
-  border-color: color-mix(in srgb, currentColor 30%, transparent);
-  background-color: color-mix(in srgb, currentColor 10%, transparent);
-  color: inherit;
-
-  &:active:not([data-disabled]) {
-    background-color: color-mix(in srgb, currentColor 18%, transparent);
-  }
+  border-color: var(--color-outline);
+  background-color: var(--color-secondary);
+  color: var(--color-foreground);
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: color-mix(in srgb, currentColor 18%, transparent);
+      background-color: color-mix(in srgb, currentColor 10%, var(--color-secondary));
     }
+  }
+
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, currentColor 18%, var(--color-secondary));
   }
 }
 
-/* マウスを乗せたときの面は、選ばれている状態の色と見分けるため、赤を薄めて作る */
+/* マウスを乗せたときと押している間に敷く赤は、10% にすると明るい配色で字と面の差が 4.5:1 に届かないので、どちらも 8% にする */
 .button[data-variant="destructive"] {
-  border-color: var(--color-frame);
+  border-color: var(--color-error);
   background-color: transparent;
-  color: var(--color-ai-chat-primary-text);
-
-  &:active:not([data-disabled]) {
-    background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
-  }
+  color: var(--color-error);
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
-      background-color: color-mix(in srgb, var(--color-ai-chat-primary) 10%, transparent);
+      background-color: color-mix(in srgb, var(--color-error) 8%, transparent);
     }
+  }
+
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--color-error) 8%, transparent);
   }
 }

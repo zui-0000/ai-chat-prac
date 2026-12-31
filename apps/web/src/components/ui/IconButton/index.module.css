@@ -12,7 +12,6 @@
   cursor: pointer;
   transition:
     background-color 150ms ease-out,
-    border-color 150ms ease-out,
     color 150ms ease-out;
 
   & svg {
@@ -35,7 +34,6 @@
   @media (prefers-reduced-motion: no-preference) {
     transition:
       background-color 150ms ease-out,
-      border-color 150ms ease-out,
       color 150ms ease-out,
       scale 150ms ease-out;
 
@@ -73,11 +71,6 @@
   background-color: transparent;
   color: var(--color-muted-foreground);
 
-  &:active:not([data-disabled], [aria-pressed="true"]) {
-    background-color: color-mix(in srgb, currentColor 18%, transparent);
-    color: var(--color-foreground);
-  }
-
   @media (hover: hover) {
     &:hover:not([data-disabled], [aria-pressed="true"]) {
       background-color: color-mix(in srgb, currentColor 10%, transparent);
@@ -85,9 +78,18 @@
     }
   }
 
+  &:active:not([data-disabled], [aria-pressed="true"]) {
+    background-color: color-mix(in srgb, currentColor 18%, transparent);
+    color: var(--color-foreground);
+  }
+
+  /* 切り替えた直後もマウスは乗ったままなので、切のときはアイコンの色を変えず、押してある状態と見分ける */
+  &[aria-pressed="false"]:not([data-disabled]):is(:hover, :active) {
+    color: var(--color-muted-foreground);
+  }
+
   /* Menu などのトリガーも、開いている間は data-pressed を付けるので、Toggle だけが付ける aria-pressed で見分ける */
   &[aria-pressed="true"] {
-    border-color: var(--color-frame);
     background-color: var(--color-selected);
     color: var(--color-selected-foreground);
 
@@ -100,17 +102,16 @@
 }
 
 .iconButton[data-variant="primary"] {
-  border-color: var(--color-frame);
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
-
-  &:active:not([data-disabled]) {
-    background-color: var(--color-ai-chat-primary-fill-hover);
-  }
 
   @media (hover: hover) {
     &:hover:not([data-disabled]) {
       background-color: var(--color-ai-chat-primary-fill-hover);
     }
+  }
+
+  &:active:not([data-disabled]) {
+    background-color: var(--color-ai-chat-primary-fill-hover);
   }
 }

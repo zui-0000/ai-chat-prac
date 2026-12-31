@@ -40,10 +40,6 @@
     var(--color-primitive-green-600),
     var(--color-primitive-green-400)
   );
-  --color-ai-chat-accent-strong: light-dark(
-    var(--color-primitive-green-700),
-    var(--color-primitive-green-400)
-  );
 
   /* ------------------------------------------------------------
    * 土台と面
@@ -62,7 +58,7 @@
   /* TODO: 使う部品がまだ無い。Figma とそろえるために先に置いた */
   --color-sidebar: light-dark(var(--color-primitive-gray-25), var(--color-primitive-gray-975));
 
-  /* ふつうのボタンの面。前の配色の --color-ai-chat-secondary とは別の色。TODO: 使う部品がまだ無い。Figma とそろえるために先に置いた */
+  /* ふつうのボタンの面。前の配色の --color-ai-chat-secondary とは別の色 */
   --color-secondary: light-dark(var(--color-primitive-white), var(--color-primitive-gray-850));
 
   --color-muted: light-dark(var(--color-primitive-gray-75), var(--color-primitive-gray-850));
@@ -86,8 +82,7 @@
 
   /* 強めて見せる線（入力中のチャットの入力欄・選んだ選択肢） */
   --color-frame: var(--color-muted-foreground);
-  /* 入力欄と、重なる面の形を見せる線。--color-selected の上と、暗い配色の --color-muted・--color-secondary の上では、この線は 3:1 に届かないので、代わりに --color-frame を使う。
-     TODO: 使う部品がまだ無い。Input・AlertDialog・Menu・Toast の線は、部品を直すときにこの色に替える */
+  /* 入力欄・ふつうのボタン・重なる面の形を見せる線。ふつうのボタンのほかは、--color-selected の上と、暗い配色の --color-muted・--color-secondary の上では、この線は 3:1 に届かないので、代わりに --color-frame を使う（ふつうのボタンは、置く面との差で形が見えるので例外） */
   --color-outline: light-dark(var(--color-primitive-gray-500), var(--color-primitive-gray-600));
   /* 区切りの線。まわりとの差が小さいので、形を見せる線には使わない */
   --color-border: light-dark(var(--color-primitive-gray-200), var(--color-primitive-gray-800));
@@ -100,9 +95,6 @@
 
   /* 失敗のほか、取り消せない操作にも使う */
   --color-error: light-dark(var(--color-primitive-red-600), var(--color-primitive-red-400));
-
-  /* TODO: 前の配色の色。使う部品が無くなったら消す */
-  --color-success: var(--color-ai-chat-accent-strong);
 
   /* ------------------------------------------------------------
    * コードの色。いつも暗い面に出すので、配色で変えない

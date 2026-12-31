@@ -13,7 +13,7 @@
   max-block-size: var(--available-height);
   overflow-y: auto;
   padding: var(--spacing-4);
-  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border: var(--border-width-frame) solid var(--color-outline);
   border-radius: var(--border-radius-8);
   background-color: var(--color-popover);
   color: var(--color-popover-foreground);
@@ -60,7 +60,7 @@
   }
 
   /* キーボードで動かしても、マウスを乗せても付くので、hover と分けずにこれだけで書く。
-     どの面の上でも同じくらい浮くよう、ふつうのボタンと同じく字の色を薄く重ねる */
+     どの面の上でも同じくらい浮くよう、字の色を薄く重ねる */
   &[data-highlighted] {
     background-color: color-mix(in srgb, currentColor 10%, transparent);
   }
@@ -98,13 +98,14 @@
   }
 }
 
-/* 赤い字のままでは、マウスを乗せたときの面の上で差が足りない。面の字の色を少し混ぜて差を広げる */
+/* カーソルがある項目（data-highlighted）と押している間に敷く赤は、10% にすると明るい配色で字と面の差が 4.5:1 に届かないので、どちらも 8% にする */
 .item[data-variant="destructive"] {
-  color: color-mix(in srgb, var(--color-ai-chat-primary-text) 70%, var(--color-popover-foreground));
-}
+  color: var(--color-error);
 
-.item[data-variant="success"] svg {
-  color: var(--color-success);
+  &[data-highlighted],
+  &:active:not([data-disabled]) {
+    background-color: color-mix(in srgb, var(--color-error) 8%, transparent);
+  }
 }
 
 /* 面の色で引くと、低い画面で縮んで消え、強制配色のモードでも面に溶けるので、線で引く。

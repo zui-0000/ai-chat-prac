@@ -4,7 +4,7 @@
   gap: var(--spacing-8);
   align-items: flex-start;
   padding: var(--spacing-16);
-  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border: var(--border-width-frame) solid var(--color-outline);
   border-radius: var(--border-radius-12);
   background-color: var(--color-popover);
   color: var(--color-popover-foreground);

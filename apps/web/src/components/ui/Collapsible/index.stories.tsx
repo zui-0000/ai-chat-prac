@@ -57,7 +57,7 @@ export const Closed: Story = {
   args: { defaultOpen: false },
   render: (args) => (
     <Collapsible.Root defaultOpen={args.defaultOpen}>
-      <Collapsible.Trigger>対応済み</Collapsible.Trigger>
+      <Collapsible.Trigger>対応済み（3 件）</Collapsible.Trigger>
       <Collapsible.Panel>
         <ArchivedChatList names={ARCHIVED_CHATS} />
       </Collapsible.Panel>
@@ -75,7 +75,7 @@ export const ManyItems: Story = {
   args: { defaultOpen: true },
   render: (args) => (
     <Collapsible.Root defaultOpen={args.defaultOpen}>
-      <Collapsible.Trigger>対応済み</Collapsible.Trigger>
+      <Collapsible.Trigger>対応済み（30 件）</Collapsible.Trigger>
       <Collapsible.Panel>
         <div style={{ blockSize: "16rem" }}>
           <ArchivedChatList names={MANY_ARCHIVED_CHATS} />
@@ -89,7 +89,7 @@ const ControlledCollapsible = () => {
   const [isOpen, setIsOpen] = useState(true);
   return (
     <Collapsible.Root open={isOpen} onOpenChange={(isNextOpen) => setIsOpen(isNextOpen)}>
-      <Collapsible.Trigger>対応済み</Collapsible.Trigger>
+      <Collapsible.Trigger>対応済み（3 件）</Collapsible.Trigger>
       <Collapsible.Panel>
         <ArchivedChatList names={ARCHIVED_CHATS} />
       </Collapsible.Panel>
