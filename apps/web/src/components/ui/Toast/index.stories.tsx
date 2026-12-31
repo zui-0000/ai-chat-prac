@@ -73,16 +73,16 @@ export const Default: Story = {
   render: () => <Notify toastsOnMount={DEFAULT_TOASTS} />,
 };
 
-const WITHOUT_DESCRIPTION_TOASTS: ToastOptions[] = [
+const UNDO_ACTION_TOASTS: ToastOptions[] = [
   {
-    id: "without-description",
+    id: "undo-action",
     title: "「旅行の計画」を対応済みにしました",
     action: { label: "元に戻す", onClick: () => {} },
   },
 ];
 
-export const WithoutDescription: Story = {
-  render: () => <Notify toastsOnMount={WITHOUT_DESCRIPTION_TOASTS} />,
+export const UndoAction: Story = {
+  render: () => <Notify toastsOnMount={UNDO_ACTION_TOASTS} />,
 };
 
 const ERROR_TOASTS: ToastOptions[] = [

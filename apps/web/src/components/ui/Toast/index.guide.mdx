@@ -18,6 +18,8 @@ import * as ToastStories from "./index.stories";
 - 大事なことを、トーストだけで伝えない。ふつうのトーストは消えるので、読み落とすことがある。あとからも見たいことは、画面の中にも残す
 - うまくいったことを、毎回知らせない。結果が画面に出る操作（送った発言が並ぶ、など）は、それで足りる。すぐ元に戻せるようにしたいときは、「元に戻す」のボタンを付けて知らせてよい
 
+<Canvas of={ToastStories.UndoAction} />
+
 ## 使い方
 
 - 出したいところで、`src/hooks/useToast.ts` の `useToast()` の `add` を呼ぶ。`close` に `add` が返した id を渡すと、閉じる
