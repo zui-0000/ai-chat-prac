@@ -1,4 +1,4 @@
-/* 変換した HTML にはクラスが付かないので、要素はこの部品の中だけ :global で書く */
+/* 変換した HTML にはクラスが付かないので、この部品の中だけ、タグの名前で書く */
 .markdown {
   font-size: var(--font-size-16);
   font-weight: var(--font-weight-400);
@@ -9,70 +9,70 @@
   /* 表・引用・区切りの飾りの線。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
   --rule-color: color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
 
-  & > :global(*) + :global(*) {
+  & > * + * {
     margin-block-start: var(--spacing-12);
   }
 
   /* 面や線で囲むまとまり（表・コード）は、ふちが文のすぐそばに来て詰まって見えるので、前後を見出しの前と同じだけあける */
-  & > :global(*) + [data-boxed],
-  & > [data-boxed] + :global(*) {
+  & > * + [data-boxed],
+  & > [data-boxed] + * {
     margin-block-start: var(--spacing-24);
   }
 
   /* 見出しは返答の中の区切りなので、ページの題ほど大きくしない。下の段は本文と同じか小さい字になるが、
      太さで見出しと分かる。前を広くあけてまとまりを分ける */
-  & :global(:is(h2, h3, h4, h5, h6)) {
+  & :is(h2, h3, h4, h5, h6) {
     font-size: var(--font-size-15);
     font-weight: var(--font-weight-600);
     line-height: var(--line-height-body);
   }
 
   /* 本文の行の高さのままだと、本文以上の大きさの見出しは、上下が空きすぎる */
-  & :global(:is(h2, h3, h4)) {
+  & :is(h2, h3, h4) {
     line-height: var(--line-height-150);
   }
 
-  & :global(h2) {
+  & h2 {
     font-size: var(--font-size-20);
   }
 
-  & :global(h3) {
+  & h3 {
     font-size: var(--font-size-18);
   }
 
-  & :global(h4) {
+  & h4 {
     font-size: var(--font-size-16);
   }
 
-  & > :global(*) + :global(:is(h2, h3, h4, h5, h6)) {
+  & > * + :is(h2, h3, h4, h5, h6) {
     margin-block-start: var(--spacing-24);
   }
 
-  & :global(strong) {
+  & strong {
     font-weight: var(--font-weight-700);
   }
 
-  & :global(:is(ul, ol)) {
+  & :is(ul, ol) {
     padding-inline-start: var(--spacing-24);
   }
 
-  & :global(ul) {
+  & ul {
     list-style-type: disc;
   }
 
-  & :global(ol) {
+  & ol {
     list-style-type: decimal;
   }
 
   /* タスクはチェックの印が頭に付くので、黒丸を出さない。間を空けた箇条書きでは、印が段落の中に入る。
      none でなく "" にして、Safari でも箇条書きとして読み上げさせる */
-  & :global(li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"])) {
+  & li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"]) {
     list-style-type: "";
   }
 
   /* タスクの印は押せないチェックボックスで、ブラウザの見た目のままだと灰色に薄まって見えない。
      黒丸と同じく箇条書きの左の余白に浮かせ、折り返した行も字の頭をそろえる。高さは 1 行目の真ん中に置く */
-  & :global(input[type="checkbox"]) {
+  & input[type="checkbox"] {
     display: grid;
     place-content: center;
     float: inline-start;
@@ -110,24 +110,24 @@
     }
   }
 
-  & :global(li + li),
-  & :global(li > :is(ul, ol)),
-  & :global(li > * + *) {
+  & li + li,
+  & li > :is(ul, ol),
+  & li > * + * {
     margin-block-start: var(--spacing-4);
   }
 
-  & :global(blockquote) {
+  & blockquote {
     padding-inline-start: var(--spacing-12);
     border-inline-start: var(--border-width-edge) solid var(--rule-color);
     color: var(--color-muted-foreground);
   }
 
-  & :global(blockquote > * + *) {
+  & blockquote > * + * {
     margin-block-start: var(--spacing-12);
   }
 
   /* 字の色を文と分けないので、下線が無いとリンクだと分からない */
-  & :global(a:any-link) {
+  & a:any-link {
     text-decoration-line: underline;
 
     &:focus-visible {
@@ -138,7 +138,7 @@
   }
 
   /* --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、コードの面が見えない */
-  & :global(:not(pre) > code) {
+  & :not(pre) > code {
     padding-inline: var(--spacing-4);
     border-radius: var(--border-radius-4);
     background-color: color-mix(in oklab, var(--color-muted), var(--color-foreground) 8%);
@@ -147,19 +147,19 @@
     font-size: var(--font-size-13);
   }
 
-  & :global(a:any-link code) {
+  & a:any-link code {
     padding-inline: 0;
     background-color: transparent;
     color: inherit;
   }
 
-  & :global(table) {
+  & table {
     min-inline-size: 100%;
     border-collapse: collapse;
   }
 
   /* 列は余白で分け、行だけを線で区切る */
-  & :global(:is(th, td)) {
+  & :is(th, td) {
     padding-block: var(--spacing-8);
     padding-inline: var(--spacing-12);
     border-block-end: var(--border-width-frame) solid var(--rule-color);
@@ -168,13 +168,13 @@
 
   /* 見出しの行は面で分かるので、字は少しだけ太くする。
      短い見出しが 1 字ずつ縦に崩れないよう折り返さず、狭ければ表ごと横に流す */
-  & :global(th) {
+  & th {
     background-color: var(--color-muted);
     font-weight: var(--font-weight-500);
     white-space: nowrap;
   }
 
-  & :global(hr) {
+  & hr {
     border: none;
     border-block-start: var(--border-width-frame) solid var(--rule-color);
   }
