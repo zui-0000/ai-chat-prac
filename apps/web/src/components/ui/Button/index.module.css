@@ -78,8 +78,7 @@
   }
 }
 
-/* 面に赤を使うのは主な操作だけなので、取り消せない操作は塗らずに赤い線と赤い字にする。
-   マウスを乗せたときの面は、選ばれている状態の色と見分けるため、このサイトの赤を薄めて作る */
+/* マウスを乗せたときの面は、選ばれている状態の色と見分けるため、赤を薄めて作る */
 .button[data-variant="destructive"] {
   border-color: var(--color-frame);
   background-color: transparent;
