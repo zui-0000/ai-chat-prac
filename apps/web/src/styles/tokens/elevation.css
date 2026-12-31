@@ -1,4 +1,7 @@
 /* 面の重なりは線と面の明るさで見せるので、影はチャットの入力欄の光だけにする */
 :root {
-  --elevation-glow: 0 8px 24px color-mix(in srgb, var(--color-ai-chat-primary) 13%, transparent);
+  --elevation-glow: 0 8px 24px color-mix(in srgb, var(--color-foreground) 7%, transparent);
+  --elevation-focus:
+    0 0 0 3px color-mix(in srgb, var(--color-foreground) 7%, transparent),
+    0 8px 28px color-mix(in srgb, var(--color-foreground) 7%, transparent);
 }
