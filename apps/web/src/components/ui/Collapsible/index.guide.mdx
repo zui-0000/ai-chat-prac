@@ -14,7 +14,7 @@ import * as CollapsibleStories from "./index.stories";
 
 - `import * as Collapsible` で読み、`Collapsible.Root` の中に `Collapsible.Trigger` と `Collapsible.Panel` を置く
 - `Collapsible.Trigger` には、見出しの字だけを渡す。開いているかを示す矢印は、部品が付ける
-- 中にあるものの数が分かると、開くかを決めやすいときは、見出しの字に件数を入れる（「対応済み（3 件）」）。閉じていても出す
+- 件数が、開くかを決める手がかりになるときは、見出しの字に入れる（「対応済み（3 件）」）。件数は閉じていても出すので、使う側が `Collapsible` の外で取って渡す
 - 開け閉めを覚えておくのは、使う側の役目。ほかの画面に移っても開いたままにしたいときは、開いているかを使う側で持ち、`open` と `onOpenChange` で渡す。覚えなくてよいときは、`defaultOpen` で初めの状態だけを決める
 - 閉じているあいだは、中身を描かない。中で取得するデータは、開いてから取られる
 

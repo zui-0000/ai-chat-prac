@@ -35,7 +35,7 @@
   &[readonly]:not([data-disabled]) {
     background-color: var(--color-muted);
 
-    /* 暗い配色では、この面の上の --color-outline がまわりとの差 3:1 に届かない */
+    /* 暗い配色では、この面の上の --color-outline は、まわりとの差が 3:1 に届かない。部品の CSS では配色で書き分けないので、どちらの配色でも替える */
     &:not([data-invalid]) {
       border-color: var(--color-frame);
     }

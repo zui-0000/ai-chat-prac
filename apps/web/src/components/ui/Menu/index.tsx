@@ -33,7 +33,7 @@ export const Popup = ({ side = "bottom", align = "end", ...props }: PopupProps) 
 );
 
 type ItemProps = Without<ComponentProps<typeof BaseMenu.Item>> & {
-  /** `destructive` は、消すなどの取り消せない操作。字とアイコンを赤くするので、アイコンと動詞を添え、いちばん下に置く */
+  /** `destructive` は、消すなどの取り消せない操作。字とアイコンを赤くする。赤だけでは取り消せない操作だと伝わらないので、アイコンと動詞を添え、いちばん下に置く */
   variant?: "default" | "destructive";
 };
 

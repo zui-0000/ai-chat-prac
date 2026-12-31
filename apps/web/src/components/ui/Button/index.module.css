@@ -59,7 +59,8 @@
   }
 }
 
-/* 暗い配色では --color-muted がこの面と同じ色なので、マウスを乗せたときの面は、字の色を重ねて作る */
+/* 暗い配色では --color-muted がこの面と同じ色なので、マウスを乗せたときの面は、字の色を重ねて作る。
+   ボタンだとは字で分かるので、線はまわりとの差が小さい --color-border でよい */
 .button[data-variant="default"] {
   border-color: var(--color-border);
   background-color: var(--color-secondary);
@@ -76,7 +77,7 @@
   }
 }
 
-/* 10% まで濃くすると、明るい配色で字が 4.5:1 に届かなくなる */
+/* 重ねる赤を 10% まで濃くすると、明るい配色で、字と面の差が 4.5:1 に届かなくなる */
 .button[data-variant="destructive"] {
   border-color: var(--color-error);
   background-color: transparent;
