@@ -17,7 +17,7 @@ const STREAMING_MARK: InlineComponentNode = {
   children: [],
 };
 
-const appendToInlines = <T extends { children: InlineNode[] }>(node: T): T => ({
+const appendToInlineNodes = <T extends { children: InlineNode[] }>(node: T): T => ({
   ...node,
   children: [...node.children, STREAMING_MARK],
 });
@@ -49,13 +49,13 @@ const isWrittenCell = (cell: TableCellNode): boolean => cell.children.length > 0
 const isWrittenRow = (cells: TableCellNode[]): boolean => cells.some(isWrittenCell);
 
 const appendToRow = (cells: TableCellNode[]): TableCellNode[] =>
-  replaceLast(cells, isWrittenCell, appendToInlines);
+  replaceLast(cells, isWrittenCell, appendToInlineNodes);
 
 const appendToBlock = (node: BlockNode): BlockNode => {
   switch (node.type) {
     case "paragraph":
     case "heading":
-      return appendToInlines(node);
+      return appendToInlineNodes(node);
     case "list":
       return {
         ...node,

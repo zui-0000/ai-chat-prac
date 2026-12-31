@@ -13,7 +13,7 @@ import { appendStreamingMark } from "./appendStreamingMark";
 
 // 画像は描いただけで URL を読みに行くので、URL に会話の中身を載せられると外へ送られてしまう。
 // 脚注は決め打ちの id でページの中を飛ぶので、返答が並ぶと飛び先がぶつかる。番号の字にする
-const replaceUnsafeInlines = (nodes: InlineNode[]): InlineNode[] =>
+const replaceUnsafeInlineNodes = (nodes: InlineNode[]): InlineNode[] =>
   nodes.map((node) => {
     if (node.type === "image") {
       return { type: "text", value: node.alt };
@@ -23,7 +23,7 @@ const replaceUnsafeInlines = (nodes: InlineNode[]): InlineNode[] =>
     }
     // 拡張の transformInline は、太字やリンクの中の並びまでは渡してこない
     if ("children" in node) {
-      return { ...node, children: replaceUnsafeInlines(node.children) };
+      return { ...node, children: replaceUnsafeInlineNodes(node.children) };
     }
     return node;
   });
@@ -43,7 +43,7 @@ const replaceFootnotes = (document: MarkdownDocument): MarkdownDocument => ({
 
 const safeNodesExtension: MarkdownExtension = {
   name: "safe-nodes",
-  transformInline: replaceUnsafeInlines,
+  transformInline: replaceUnsafeInlineNodes,
   transformDocument: replaceFootnotes,
 };
 
