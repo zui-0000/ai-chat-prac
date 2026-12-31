@@ -62,11 +62,27 @@ const Notify = ({ toastsOnMount }: NotifyProps) => {
 };
 
 const DEFAULT_TOASTS: ToastOptions[] = [
-  { id: "default", title: "会話の名前を変えました", description: "一覧にも新しい名前で出ます。" },
+  {
+    id: "default",
+    title: "会話を書き出しました",
+    description: "ダウンロードのフォルダを開いて、確かめてください。",
+  },
 ];
 
 export const Default: Story = {
   render: () => <Notify toastsOnMount={DEFAULT_TOASTS} />,
+};
+
+const WITHOUT_DESCRIPTION_TOASTS: ToastOptions[] = [
+  {
+    id: "without-description",
+    title: "「旅行の計画」を対応済みにしました",
+    action: { label: "元に戻す", onClick: () => {} },
+  },
+];
+
+export const WithoutDescription: Story = {
+  render: () => <Notify toastsOnMount={WITHOUT_DESCRIPTION_TOASTS} />,
 };
 
 const ERROR_TOASTS: ToastOptions[] = [
@@ -88,7 +104,7 @@ const ACTION_TOASTS: ToastOptions[] = [
     id: "action",
     type: "error",
     title: "返答を受け取れませんでした",
-    description: "途中で通信が切れました。",
+    description: "通信が切れました。つながってから、やり直してください。",
     action: { label: "やり直す", onClick: () => {} },
   },
 ];

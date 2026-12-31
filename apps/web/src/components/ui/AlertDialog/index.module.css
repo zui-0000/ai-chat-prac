@@ -35,7 +35,7 @@
   inline-size: 100%;
   max-inline-size: var(--size-dialog);
   padding: var(--spacing-24);
-  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  border: var(--border-width-frame) solid var(--color-outline);
   border-radius: var(--border-radius-12);
   background-color: var(--color-popover);
   color: var(--color-popover-foreground);
@@ -93,7 +93,7 @@
 }
 
 .description {
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
   line-height: var(--line-height-body);
 }
 
