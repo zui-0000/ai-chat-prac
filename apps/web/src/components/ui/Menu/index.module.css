@@ -98,8 +98,7 @@
   }
 }
 
-/* 面に赤を使うのは主な操作だけなので、取り消せない操作は字を赤くし、アイコンと動詞で伝える。
-   重なる面は土台より明るいので、赤い字のままでは暗い配色で差が足りない。面の字の色を少し混ぜて差を広げる */
+/* 赤い字のままでは、マウスを乗せたときの面の上で差が足りない。面の字の色を少し混ぜて差を広げる */
 .item[data-variant="destructive"] {
   color: color-mix(in srgb, var(--color-ai-chat-primary-text) 70%, var(--color-popover-foreground));
 }

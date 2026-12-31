@@ -1,4 +1,5 @@
 import type { Decorator, Meta, StoryObj } from "@storybook/react-vite";
+import { Trash2Icon } from "lucide-react";
 import { useEffect } from "react";
 
 import { useToast } from "~/hooks/useToast";
@@ -146,7 +147,14 @@ export const OverDialog: Story = {
           </AlertDialog.Description>
           <AlertDialog.Actions>
             <AlertDialog.Close render={<Button>やめる</Button>} />
-            <AlertDialog.Close render={<Button variant="primary">消す</Button>} />
+            <AlertDialog.Close
+              render={
+                <Button variant="destructive">
+                  <Trash2Icon />
+                  消す
+                </Button>
+              }
+            />
           </AlertDialog.Actions>
         </AlertDialog.Popup>
       </AlertDialog.Root>

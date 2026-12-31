@@ -2,33 +2,37 @@
 :root {
   --color-primitive-white: #ffffff;
 
-  /* 赤みのある灰色。暗い側は、面の重なりを明るさの差で見せるので、細かく刻む */
-  --color-primitive-gray-25: #fbf9f8;
-  --color-primitive-gray-50: #f6f2f0;
-  --color-primitive-gray-100: #f3eeec;
-  --color-primitive-gray-200: #e3d9d6;
-  --color-primitive-gray-350: #beb6b5;
-  --color-primitive-gray-400: #a8a09f;
-  --color-primitive-gray-600: #6b6160;
-  --color-primitive-gray-800: #3a2e30;
-  --color-primitive-gray-850: #2a2022;
-  --color-primitive-gray-900: #211a1b;
-  --color-primitive-gray-925: #1a1517;
-  --color-primitive-gray-950: #111014;
+  /* 青みのある灰色。面の重なりや選ばれている状態を明るさの差で見せるので、明るい側と暗い側は細かく刻む */
+  --color-primitive-gray-25: #f6f8fa;
+  --color-primitive-gray-50: #f0f6fc;
+  --color-primitive-gray-75: #eff2f5;
+  --color-primitive-gray-100: #e6eaef;
+  --color-primitive-gray-200: #d1d9e0;
+  --color-primitive-gray-400: #9198a1;
+  --color-primitive-gray-500: #818b98;
+  --color-primitive-gray-600: #656c76;
+  --color-primitive-gray-700: #59636e;
+  --color-primitive-gray-800: #3d444d;
+  --color-primitive-gray-850: #212830;
+  --color-primitive-gray-900: #1f2328;
+  --color-primitive-gray-925: #151b23;
+  --color-primitive-gray-950: #0d1117;
+  --color-primitive-gray-975: #010409;
 
-  --color-primitive-red-50: #fbe9e7;
-  --color-primitive-red-100: #f4c8c6;
-  --color-primitive-red-200: #f1bbb9;
-  --color-primitive-red-400: #f05046;
+  --color-primitive-red-300: #ff7b72;
+  --color-primitive-red-400: #f85149;
   --color-primitive-red-500: #e0312b;
-  --color-primitive-red-600: #d42a24;
-  --color-primitive-red-800: #b81f1a;
-  --color-primitive-red-900: #9a1814;
-  --color-primitive-red-950: #2a1617;
+  --color-primitive-red-600: #d1242f;
 
-  --color-primitive-orange-400: #ff963c;
+  --color-primitive-orange-400: #ffa657;
 
+  --color-primitive-green-300: #7ee787;
   --color-primitive-green-400: #46e08a;
   --color-primitive-green-600: #1f9d57;
   --color-primitive-green-700: #178045;
+
+  --color-primitive-blue-200: #a5d6ff;
+  --color-primitive-blue-400: #79c0ff;
+
+  --color-primitive-violet-400: #d2a8ff;
 }
