@@ -60,9 +60,9 @@
 }
 
 /* マウスを乗せたときの面を --color-muted にすると、暗い配色では --color-secondary と同じ色で変わらないので、字の色を重ねて作る。
-   ボタンだとは字で分かるので、線はまわりとの差が小さい --color-border でよい */
+   暗い配色では、線とボタンの面の差が 3:1 に届かないが、ボタンを置く面（土台・card・popover）とは 3:1 以上あるので、形は見える */
 .button[data-variant="default"] {
-  border-color: var(--color-border);
+  border-color: var(--color-outline);
   background-color: var(--color-secondary);
   color: var(--color-foreground);
 
