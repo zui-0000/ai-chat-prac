@@ -42,6 +42,11 @@
   overflow-wrap: normal;
   white-space: pre;
 
+  @media (forced-colors: active) {
+    border-end-start-radius: calc(var(--border-radius-12) - var(--border-width-frame));
+    border-end-end-radius: calc(var(--border-radius-12) - var(--border-width-frame));
+  }
+
   &:focus-visible {
     outline: var(--border-width-ring) solid var(--color-ring);
     outline-offset: calc(var(--border-width-ring) * -1);

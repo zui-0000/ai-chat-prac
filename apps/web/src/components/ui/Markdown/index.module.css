@@ -27,7 +27,7 @@
     line-height: var(--line-height-body);
   }
 
-  /* 本文の行の高さのままだと、大きい字の上下が空きすぎる */
+  /* 本文の行の高さのままだと、本文以上の大きさの見出しは、上下が空きすぎる */
   & :global(:is(h2, h3, h4)) {
     line-height: var(--line-height-150);
   }
@@ -179,6 +179,7 @@
     border-block-start: var(--border-width-frame) solid var(--rule-color);
   }
 
+  /* 見出しや表の中でも前の字の大きさに合わせるので、トークンでなく em で書く */
   & .streamingMark {
     display: inline-block;
     inline-size: 0.5em;

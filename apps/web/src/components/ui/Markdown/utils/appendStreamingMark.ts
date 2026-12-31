@@ -33,8 +33,16 @@ const replaceLast = <T>(
 
 const isWrittenItem = (item: ListItemNode): boolean => item.children.some(isWrittenBlock);
 
-const isWrittenBlock = (node: BlockNode): boolean =>
-  node.type !== "list" || node.items.some(isWrittenItem);
+const isWrittenBlock = (node: BlockNode): boolean => {
+  switch (node.type) {
+    case "list":
+      return node.items.some(isWrittenItem);
+    case "blockquote":
+      return node.children.some(isWrittenBlock);
+    default:
+      return true;
+  }
+};
 
 const isWrittenCell = (cell: TableCellNode): boolean => cell.children.length > 0;
 

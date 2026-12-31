@@ -45,7 +45,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** 見出しは 1 段ずつ下げて出す。画面の h1 を、返答のたびに増やさないため。`#` は h2、`##` は h3 になり、`######` だけは h6 のまま */
+/** 見出しは 1 段ずつ下げて出す。画面の h1 を、返答のたびに増やさないため。`#` は h2、`##` は h3 になる。`#####` と `######` はどちらも h6 になり、同じ見た目になる */
 export const Headings: Story = {
   args: {
     children: [
