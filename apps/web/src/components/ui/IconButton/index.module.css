@@ -83,6 +83,11 @@
     color: var(--color-foreground);
   }
 
+  /* 切り替えた直後もマウスは乗ったままなので、切のときはアイコンの色を変えず、押してある状態と見分ける */
+  &[aria-pressed="false"]:not([data-disabled]):is(:hover, :active) {
+    color: var(--color-muted-foreground);
+  }
+
   /* Menu などのトリガーも、開いている間は data-pressed を付けるので、Toggle だけが付ける aria-pressed で見分ける */
   &[aria-pressed="true"] {
     background-color: var(--color-selected);
