@@ -40,7 +40,7 @@ export const Default: Story = {
           <AlertDialog.Close render={<Button>やめる</Button>} />
           <AlertDialog.Close
             render={
-              <Button variant="primary">
+              <Button variant="destructive">
                 <Trash2Icon />
                 消す
               </Button>
@@ -73,7 +73,7 @@ export const Open: Story = {
           <AlertDialog.Close render={<Button>やめる</Button>} />
           <AlertDialog.Close
             render={
-              <Button variant="primary">
+              <Button variant="destructive">
                 <Trash2Icon />
                 消す
               </Button>
@@ -106,7 +106,7 @@ export const LongText: Story = {
           <AlertDialog.Close render={<Button>やめる</Button>} />
           <AlertDialog.Close
             render={
-              <Button variant="primary">
+              <Button variant="destructive">
                 <Trash2Icon />
                 消す
               </Button>
@@ -167,7 +167,7 @@ export const InScrollContainer: Story = {
               <AlertDialog.Close render={<Button>やめる</Button>} />
               <AlertDialog.Close
                 render={
-                  <Button variant="primary">
+                  <Button variant="destructive">
                     <Trash2Icon />
                     消す
                   </Button>
@@ -210,7 +210,7 @@ export const Narrow: Story = {
           <AlertDialog.Close render={<Button>やめる</Button>} />
           <AlertDialog.Close
             render={
-              <Button variant="primary">
+              <Button variant="destructive">
                 <Trash2Icon />
                 消す
               </Button>
