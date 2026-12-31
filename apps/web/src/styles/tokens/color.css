@@ -84,7 +84,7 @@
   --color-frame: var(--color-muted-foreground);
   /* 入力欄と、重なる面の形を見せる線。--color-selected の上と、暗い配色の --color-muted・--color-secondary の上では、この線は 3:1 に届かないので、代わりに --color-frame を使う */
   --color-outline: light-dark(var(--color-primitive-gray-500), var(--color-primitive-gray-600));
-  /* 区切りの線と、ふつうのボタンの線。まわりとの差が小さいので、ほかの形を見せる線には使わない */
+  /* 区切りの線と、ふつうのボタンの線（ボタンだとは字で分かるため）。まわりとの差が小さいので、ほかの形を見せる線には使わない */
   --color-border: light-dark(var(--color-primitive-gray-200), var(--color-primitive-gray-800));
 
   --color-ring: var(--color-foreground);
