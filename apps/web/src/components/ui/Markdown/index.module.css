@@ -1,6 +1,6 @@
 /* 変換した HTML にはクラスが付かないので、要素はこの部品の中だけ :global で書く */
 .markdown {
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-400);
   line-height: var(--line-height-body);
   line-break: strict;
@@ -19,32 +19,32 @@
     margin-block-start: var(--spacing-24);
   }
 
-  /* 見出しは返答の中の区切りなので、ページの題ほど大きくせず、文字サイズの目盛りを 1 段ずつ上げるだけにする。
-     前を広くあけてまとまりを分ける */
-  & :global(:is(h1, h2, h3, h4, h5, h6)) {
+  /* 見出しは返答の中の区切りなので、ページの題ほど大きくしない。下の段は本文と同じか小さい字になるが、
+     太さで見出しと分かる。前を広くあけてまとまりを分ける */
+  & :global(:is(h2, h3, h4, h5, h6)) {
     font-size: var(--font-size-15);
     font-weight: var(--font-weight-600);
     line-height: var(--line-height-body);
   }
 
   /* 本文の行の高さのままだと、大きい字の上下が空きすぎる */
-  & :global(:is(h1, h2)) {
+  & :global(:is(h2, h3, h4)) {
     line-height: var(--line-height-150);
   }
 
-  & :global(h1) {
+  & :global(h2) {
     font-size: var(--font-size-20);
   }
 
-  & :global(h2) {
+  & :global(h3) {
     font-size: var(--font-size-18);
   }
 
-  & :global(h3) {
+  & :global(h4) {
     font-size: var(--font-size-16);
   }
 
-  & > :global(*) + :global(:is(h1, h2, h3, h4, h5, h6)) {
+  & > :global(*) + :global(:is(h2, h3, h4, h5, h6)) {
     margin-block-start: var(--spacing-24);
   }
 
@@ -126,15 +126,9 @@
     margin-block-start: var(--spacing-12);
   }
 
-  /* 赤い字でリンクと分かるので、下線はマウスを乗せたときだけ引く */
+  /* 字の色を文と分けないので、下線が無いとリンクだと分からない */
   & :global(a:any-link) {
-    color: var(--color-ai-chat-primary-text);
-
-    @media (hover: hover) {
-      &:hover {
-        text-decoration-line: underline;
-      }
-    }
+    text-decoration-line: underline;
 
     &:focus-visible {
       outline: var(--border-width-ring) solid var(--color-ring);
@@ -172,10 +166,9 @@
     text-align: start;
   }
 
-  /* 見出しの行は面と線で分かるので、字は少しだけ太くする。
+  /* 見出しの行は面で分かるので、字は少しだけ太くする。
      短い見出しが 1 字ずつ縦に崩れないよう折り返さず、狭ければ表ごと横に流す */
   & :global(th) {
-    border-block-end: var(--border-width-frame) solid var(--color-ai-chat-primary);
     background-color: var(--color-muted);
     font-weight: var(--font-weight-500);
     white-space: nowrap;
@@ -184,6 +177,32 @@
   & :global(hr) {
     border: none;
     border-block-start: var(--border-width-frame) solid var(--rule-color);
+  }
+
+  & .streamingMark {
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 1em;
+    /* 箇条書きの中の要素どうしの間が、印にも付かないようにする */
+    margin-block: 0;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.125em;
+    background-color: var(--color-foreground);
+
+    /* 強制配色のモードでは面の色が消えるので、印を字の色で描く */
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blink 1200ms ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 

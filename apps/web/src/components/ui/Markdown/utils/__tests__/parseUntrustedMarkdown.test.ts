@@ -97,6 +97,15 @@ describe("parseUntrustedMarkdown", () => {
     expect(collectText(document)).toBe("本文[1]と[2]B の注A の注");
   });
 
+  test("返答の途中で脚注がある場合、流れている印を脚注でなく本文に付けること", () => {
+    const [body, ...footnotes] = parseUntrustedMarkdown("本文[^1]\n\n[^1]: 注", {
+      isStreaming: true,
+    }).children;
+
+    expect(body).toMatchObject({ children: [{}, {}, { type: "inlineComponent" }] });
+    expect(JSON.stringify(footnotes)).not.toContain("inlineComponent");
+  });
+
   test("画像の場合、読み込まずに代わりの文字にすること", () => {
     const document = parseUntrustedMarkdown(
       [
