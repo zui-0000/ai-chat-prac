@@ -17,19 +17,26 @@ const headingsLoweredByOneLevel = {
 } satisfies MarkdownComponents;
 
 /**
- * HTML のタグを、代わりに描く部品に置き換える表。TanStack Markdown の `components` に渡す。
- * ここに無いタグ（`p`・`ul` など）は、そのままのタグで描かれる。
+ * HTML のタグを、代わりに描く部品に置き換える一覧。TanStack Markdown の `components` に渡す。
+ * ここに無いタグ（p・ul など）は、そのままのタグで描かれる。
  *
- * | タグ | すること | 理由 |
- * | --- | --- | --- |
- * | `h1`〜`h5` | 1 段下の見出しにする | h1 を画面に 1 つだけにするため |
- * | `a` | 別のタブで開く属性を足す | 会話の画面から離れないようにするため |
- * | `input` | 名前を足す | タスクの印だと、読み上げで分かるようにするため |
- * | `figure` | 包みを外し、中身だけ出す | 名前のあるコードブロックに付く包みで、`CodeBlock` には要らないため |
- * | `figcaption` | 何も出さない | コードブロックの名前は、`CodeBlock` が上の行に出すため |
- * | `pre` | `CodeBlock` に替える | コードに色とコピーのボタンを付けるため |
- * | `table` | スクロールする `div` で包む | 広い表を、その中だけで横に動かすため |
- * | `STREAMING_MARK_TAG_NAME` | 点滅する四角を出す | 返答が流れている途中だと示すため |
+ * 見出し
+ * - h1〜h5: 1 段下の見出しにする。h1 を画面に 1 つだけにするため
+ *
+ * 文の中
+ * - a: 別のタブで開く。会話の画面から離れないようにするため
+ * - input: 名前を足す。タスクの印だと、読み上げで分かるようにするため
+ *
+ * コードブロック（名前があると、figure の中に figcaption と pre が入って来る）
+ * - figure: 包みを外し、中身だけ出す
+ * - figcaption: 何も出さない。名前は CodeBlock が上の行に出すため
+ * - pre: CodeBlock に替える。コードに色とコピーのボタンを付けるため
+ *
+ * 表
+ * - table: div で包む。広い表を、その中だけで横にスクロールさせるため
+ *
+ * 返答が流れている印
+ * - STREAMING_MARK_TAG_NAME: 点滅する四角を出す。isStreaming が true の間だけ、このタグが文の最後に入って来る
  */
 const components = {
   ...headingsLoweredByOneLevel,
