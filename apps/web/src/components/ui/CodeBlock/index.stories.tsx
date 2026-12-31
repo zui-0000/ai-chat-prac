@@ -57,6 +57,13 @@ export const Diff: Story = {
   },
 };
 
+export const Css: Story = {
+  args: {
+    language: "css",
+    code: [".message {", "  --gap: 12px;", "  margin-block-start: var(--gap);", "}"].join("\n"),
+  },
+};
+
 export const NoLanguage: Story = {
   args: {
     language: undefined,

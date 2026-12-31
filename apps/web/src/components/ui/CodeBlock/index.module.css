@@ -1,9 +1,13 @@
 .codeBlock {
-  border: var(--border-width-frame) solid var(--color-border);
-  border-radius: var(--border-radius-8);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+  border-radius: var(--border-radius-12);
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
   color-scheme: dark;
+
+  /* 強制配色のモードでは面の色が消えて、コードの範囲がわからなくなるので、線で囲む */
+  @media (forced-colors: active) {
+    border: var(--border-width-frame) solid CanvasText;
+  }
 }
 
 .header {
@@ -12,7 +16,6 @@
   gap: var(--spacing-8);
   padding-block: var(--spacing-4);
   padding-inline: var(--spacing-16) var(--spacing-4);
-  border-block-end: var(--border-width-frame) solid var(--color-border);
   font-size: var(--font-size-12);
 }
 
@@ -29,8 +32,8 @@
 .code {
   overflow-x: auto;
   margin: 0;
-  border-end-start-radius: calc(var(--border-radius-8) - var(--border-width-frame));
-  border-end-end-radius: calc(var(--border-radius-8) - var(--border-width-frame));
+  border-end-start-radius: var(--border-radius-12);
+  border-end-end-radius: var(--border-radius-12);
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   font-family: var(--font-family-mono);
@@ -51,11 +54,27 @@
 }
 
 .keyword {
-  color: var(--color-ai-chat-primary-text);
+  color: var(--color-code-keyword);
 }
 
-.literal {
-  color: var(--color-ai-chat-secondary);
+.string {
+  color: var(--color-code-string);
+}
+
+.tag {
+  color: var(--color-code-tag);
+}
+
+.type {
+  color: var(--color-code-type);
+}
+
+.function {
+  color: var(--color-code-function);
+}
+
+.property {
+  color: var(--color-code-property);
 }
 
 .comment {

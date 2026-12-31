@@ -1,18 +1,28 @@
 import type { HighlightTokenClass } from "@tanstack/highlight/core";
 
-type TokenColorClassName = "keyword" | "literal" | "comment";
+type TokenColorClassName =
+  | "keyword"
+  | "string"
+  | "tag"
+  | "type"
+  | "function"
+  | "property"
+  | "comment";
 
 export const TOKEN_COLOR_BY_CLASS: Partial<Record<HighlightTokenClass, TokenColorClassName>> = {
   keyword: "keyword",
-  command: "keyword",
-  tag: "keyword",
-  selector: "keyword",
   deleted: "keyword",
-  string: "literal",
-  number: "literal",
-  literal: "literal",
-  attr: "literal",
-  inserted: "literal",
+  string: "string",
+  number: "string",
+  literal: "string",
+  tag: "tag",
+  selector: "tag",
+  inserted: "tag",
+  type: "type",
+  function: "function",
+  command: "function",
+  property: "property",
+  attr: "property",
   comment: "comment",
   meta: "comment",
 };
