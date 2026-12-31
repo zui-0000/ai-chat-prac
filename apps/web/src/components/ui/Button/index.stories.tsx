@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PlusIcon, SendIcon, Trash2Icon } from "lucide-react";
+import { LogInIcon, RotateCwIcon, Trash2Icon } from "lucide-react";
 
 import { Button } from ".";
 
@@ -20,7 +20,7 @@ export const Default: Story = {};
 export const Primary: Story = {
   args: {
     variant: "primary",
-    children: "送る",
+    children: "ログイン",
   },
 };
 
@@ -41,12 +41,12 @@ export const WithIcon: Story = {
   render: (args) => (
     <div style={{ display: "flex", gap: "var(--spacing-8)" }}>
       <Button {...args} variant="primary">
-        <SendIcon />
-        送る
+        <LogInIcon />
+        ログイン
       </Button>
       <Button {...args}>
-        <PlusIcon />
-        新しい会話
+        <RotateCwIcon />
+        やり直す
       </Button>
     </div>
   ),
@@ -56,7 +56,7 @@ export const Disabled: Story = {
   render: (args) => (
     <div style={{ display: "flex", gap: "var(--spacing-8)" }}>
       <Button {...args} variant="primary" disabled>
-        送る
+        ログイン
       </Button>
       <Button {...args} disabled>
         保存する
