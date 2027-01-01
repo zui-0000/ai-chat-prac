@@ -12,6 +12,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* 新しい発言を、下から薄く出す */
   @starting-style {
     .message {
       opacity: 0;
@@ -114,7 +115,8 @@
   display: flex;
   gap: var(--size-icon-button-small-gap);
 
-  /* マウスの無い画面では乗せられないので、乗せられるときだけ隠す。場所は取ったままにし、出たときに下の発言を動かさない */
+  /* 発言にマウスを乗せるかフォーカスするまで、操作を隠す。
+     マウスの無い画面では乗せられないので、乗せられるときだけ隠す。場所は取ったままにし、出たときに下の発言を動かさない */
   @media (hover: hover) {
     opacity: 0;
 

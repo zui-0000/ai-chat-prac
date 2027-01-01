@@ -17,12 +17,14 @@
   }
 }
 
-/* 名前の長さを、Base UI が Content に付ける min-width: fit-content に伝えず、帯の幅で切らせる */
+/* 名前が長くても、帯の幅で切らせる。
+   Base UI が Content に付ける min-width: fit-content に、名前の長さが伝わらないようにする */
 .content {
   contain: inline-size;
 }
 
-/* スクロール領域は外に出た輪を切るので、上下は輪の幅と離す幅のぶんをあける。
+/* 会話の行を縦に並べる。
+   スクロール領域は外に出た輪を切るので、上下は輪の幅と離す幅のぶんをあける。
    左右の余白は、スクロールバーを帯の右端に出すため、置く側でなくここで持つ */
 .list {
   display: flex;
@@ -34,7 +36,8 @@
   list-style: none;
 }
 
-/* スクロールバーは Base UI が中身の上に重ねて置くので、出ているときだけ右にその幅をあける */
+/* スクロールバーが出ているときだけ、右にその幅をあける。
+   Base UI がスクロールバーを中身の上に重ねて置くため */
 .scrollArea[data-has-overflow-y] .list {
   padding-inline-end: calc(var(--spacing-4) * 2 + var(--size-scrollbar-thumb));
 }
@@ -49,13 +52,15 @@
   line-height: var(--line-height-body);
   transition: background-color 150ms ease-out;
 
-  /* タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+  /* 開いていない会話の行は、マウスを乗せると面を敷く。
+     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
   @media (hover: hover) {
     &:hover:not(:has(> .link[aria-current="page"])) {
       background-color: color-mix(in srgb, currentColor 10%, transparent);
     }
   }
 
+  /* 開いていない会話の行は、リンクを押している間、面を濃くする */
   &:has(> .link:active):not(:has(> .link[aria-current="page"])) {
     background-color: color-mix(in srgb, currentColor 18%, transparent);
   }
@@ -65,12 +70,14 @@
       background-color 150ms ease-out,
       scale 150ms ease-out;
 
+    /* 開いていない会話の行は、リンクを押している間、少し縮める */
     &:has(> .link:active):not(:has(> .link[aria-current="page"])) {
       scale: 0.97;
     }
   }
 
-  /* 面だけでは、まわりとの差が 3:1 に届かないので、線でも囲む */
+  /* 開いている会話の行。
+     面だけでは、まわりとの差が 3:1 に届かないので、線でも囲む */
   &:has(> .link[aria-current="page"]) {
     outline: var(--border-width-frame) solid var(--color-frame);
     outline-offset: calc(var(--border-width-frame) * -1);
@@ -97,7 +104,8 @@
     outline-offset: var(--border-width-ring);
   }
 
-  /* 操作は名前の上に重ねて出すので、出ている間だけ名前の終わりを手前にする */
+  /* 行の操作が出ている間は、名前の終わりを手前にする。
+     操作は名前の上に重ねて出すため */
   @media (hover: hover) {
     .item:has(> .action):is(:hover, :focus-within, :has([data-popup-open])) > & {
       margin-inline-end: calc(var(--size-icon-button-small) + var(--size-icon-button-small-gap));
@@ -110,6 +118,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 
+  /* 開いている会話の名前は、少し太くする */
   .link[aria-current="page"] > & {
     font-weight: var(--font-weight-500);
   }
@@ -124,6 +133,7 @@
   font-size: var(--font-size-12);
   white-space: nowrap;
 
+  /* 補足の要素ごとに、アイコンと字を 1 行に並べる */
   & > * {
     display: inline-flex;
     gap: var(--spacing-4);
@@ -138,7 +148,8 @@
   }
 }
 
-/* 返答が流れている途中の印なので、緑で染める。字は緑だと小さい字で読める差がとれないので、アイコンだけを染める */
+/* 返答中の印のアイコンを、緑で染めて回す。
+   字は緑だと小さい字で読める差がとれないので、アイコンだけを染める */
 .responding svg {
   color: var(--color-ai-chat-accent);
 
@@ -159,8 +170,8 @@
   padding-inline: calc(var(--size-icon-button-small-gap) / 2);
   transition: opacity 150ms ease-out;
 
-  /* マウスの無い端末では乗せられないので、隠すのはマウスのときだけにする。
-     隠している間は場所を取らず、名前を行の端まで見せる */
+  /* マウスのときは、乗せるかフォーカスするまで操作を隠す。
+     マウスの無い端末では乗せられないため。隠している間は場所を取らず、名前を行の端まで見せる */
   @media (hover: hover) {
     position: absolute;
     inset-block: 0;
@@ -199,6 +210,7 @@
   outline: var(--border-width-frame) solid transparent;
   outline-offset: calc(var(--border-width-frame) * -1);
 
+  /* 細いつまみでも、つかめる範囲を左右に広げる */
   &::before {
     position: absolute;
     inset: 0 calc(var(--spacing-8) * -1);

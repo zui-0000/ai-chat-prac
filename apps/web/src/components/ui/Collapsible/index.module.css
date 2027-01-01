@@ -4,7 +4,8 @@
   min-block-size: 0;
 }
 
-/* 会話の一覧と並べるので、行の字の大きさと、帯のふちからの位置（ChatList の行と同じ）にそろえ、字の始まりを会話の名前と合わせる */
+/* 見出しの行を、ChatList の行とそろえる。
+   会話の一覧と並べるので、字の大きさと帯のふちからの位置をそろえ、字の始まりを会話の名前と合わせる */
 .trigger {
   display: flex;
   gap: var(--spacing-8);
@@ -24,7 +25,8 @@
   cursor: pointer;
   transition: background-color 150ms ease-out;
 
-  /* タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+  /* 見出しの行は、マウスを乗せると面を敷く。
+     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
   @media (hover: hover) {
     &:hover {
       background-color: color-mix(in srgb, currentColor 10%, transparent);
@@ -62,6 +64,7 @@
   inline-size: var(--size-icon);
   block-size: var(--size-icon);
 
+  /* 開いている間は、矢印を下に向ける */
   .trigger[data-panel-open] > & {
     rotate: 90deg;
   }

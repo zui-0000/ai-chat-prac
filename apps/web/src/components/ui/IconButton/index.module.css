@@ -65,8 +65,9 @@
   }
 }
 
-/* どちらの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
-/* 面は下の面に透かして重ねる。マウスを乗せて色の付いた一覧の行の上でも、行より濃くなって見分けられる */
+/* ふつうの種類の色。
+   面は下の面に透かして重ね、色の付いた一覧の行の上でも、行より濃くなって見分けられるようにする。
+   タッチの端末では指を離したあとも hover が残るので、どちらの種類も hover の色はマウスのときだけにし、押している間は :active で変える */
 .iconButton[data-variant="default"] {
   background-color: transparent;
   color: var(--color-muted-foreground);
@@ -83,12 +84,14 @@
     color: var(--color-foreground);
   }
 
-  /* 切り替えた直後もマウスは乗ったままなので、切のときはアイコンの色を変えず、押してある状態と見分ける */
+  /* 切のときは、マウスを乗せてもアイコンの色を変えない。
+     切り替えた直後もマウスは乗ったままなので、押してある状態と見分けるため */
   &[aria-pressed="false"]:not([data-disabled]):is(:hover, :active) {
     color: var(--color-muted-foreground);
   }
 
-  /* Menu などのトリガーも、開いている間は data-pressed を付けるので、Toggle だけが付ける aria-pressed で見分ける */
+  /* 押してある状態の色。
+     Menu などのトリガーも、開いている間は data-pressed を付けるので、Toggle だけが付ける aria-pressed で見分ける */
   &[aria-pressed="true"] {
     background-color: var(--color-selected);
     color: var(--color-selected-foreground);

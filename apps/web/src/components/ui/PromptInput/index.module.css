@@ -23,7 +23,8 @@
   /* 入力欄の余白を押しても、書く欄に入る */
   cursor: text;
 
-  /* 書いている間はずっとフォーカスがあるので、濃い輪でなく、光を強めて見せる */
+  /* 書く欄にフォーカスがある間は、光を強めて見せる。
+     書いている間はずっとフォーカスがあるので、濃い輪にしない */
   &:has(.textarea:focus-visible) {
     --edge-highlight: inset 0 var(--border-width-frame) 0
       color-mix(in srgb, var(--color-ai-chat-secondary) 70%, transparent);
