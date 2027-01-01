@@ -20,7 +20,7 @@ const env = {
   GIT_COMMITTER_EMAIL: "test@example.com",
 };
 
-type TextCase = { text: string };
+type TextCase = { case: string; text: string };
 
 describe("pre-push", () => {
   let folder = "";
@@ -32,13 +32,14 @@ describe("pre-push", () => {
     git("commit", "--quiet", "--message", message);
   };
   // git がプッシュのときに渡すのと同じ形で、フックを動かす
-  const push = (ref = "HEAD") =>
+  const runHook = (localRef: string, localSha: string) =>
     spawnSync("/bin/sh", ["-e", HOOK, "origin"], {
       cwd: folder,
       env,
-      input: `refs/heads/a ${git("rev-parse", ref)} refs/heads/a ${NO_COMMIT}\n`,
+      input: `${localRef} ${localSha} refs/heads/a ${NO_COMMIT}\n`,
       encoding: "utf8",
     });
+  const push = (ref = "HEAD") => runHook("refs/heads/a", git("rev-parse", ref));
 
   beforeEach(() => {
     folder = mkdtempSync(join(tmpdir(), "pre-push-"));
@@ -59,6 +60,10 @@ describe("pre-push", () => {
     ${"%252F で書いた"}           | ${`next=https%253A%252F%252Fwww.${FIGMA}%252Fdesign%252Fkey`}
     ${"%3D の後ろ"}               | ${`url%3D${FIGMA}%2Ffile%2Fkey`}
     ${"\\/ で書いた"}             | ${`"https:\\/\\/www.${FIGMA}\\/design\\/key"`}
+    ${"\\\\/ で書いた"}           | ${`"https:\\\\/\\\\/www.${FIGMA}\\\\/design\\\\/key"`}
+    ${"%20 の後ろ"}               | ${`?text=see%20${FIGMA}/design/key`}
+    ${"\\u0022 の後ろ"}           | ${`\\u0022${FIGMA}/file/key\\u0022`}
+    ${"@ を %40 で書いた"}        | ${`https://www.${FIGMA}/%40team`}
     ${"\\u002F で書いた"}         | ${`"https:\\u002F\\u002Fwww.${FIGMA}\\u002Fdesign\\u002Fkey"`}
     ${"\\n の後ろ"}               | ${`"a\\n${FIGMA}/file/key"`}
     ${"... の後ろ"}               | ${`see...www.${FIGMA}/design/key`}
@@ -76,6 +81,7 @@ describe("pre-push", () => {
     ${"開発者向けの文書"}       | ${`https://developers.${FIGMA}/docs`}
     ${"ブログ"}                 | ${`https://www.${FIGMA}/blog/a`}
     ${"名前の終わりが同じ別物"} | ${`https://not${FIGMA}/design/key`}
+    ${"サイトの名前を伏せた例"} | ${`https://<サイト>.${JIRA.replace("example.", "")}/browse/A-1`}
     ${"ドメインだけ"}           | ${`${FIGMA} で作る`}
   `("「$case」を足した場合、通すこと", ({ text }: TextCase) => {
     commit(`${text}\n`);
@@ -85,6 +91,12 @@ describe("pre-push", () => {
 
   test("バイナリのファイルに URL がある場合、止めること", () => {
     commit(Buffer.from(`\0\x89PNG\n\0https://www.${FIGMA}/design/key\0`, "latin1"));
+
+    expect(push().status).toBe(1);
+  });
+
+  test("バイナリのファイルで、URL のすぐ前が NUL の場合、止めること", () => {
+    commit(Buffer.from(`\0name\0${FIGMA}/design/key\0`, "latin1"));
 
     expect(push().status).toBe(1);
   });
@@ -100,6 +112,46 @@ describe("pre-push", () => {
     git("tag", "--annotate", "v1", "--message", `https://www.${FIGMA}/design/key`);
 
     expect(push("v1").status).toBe(1);
+  });
+
+  test("タグを指すタグをプッシュし、内側のタグのメッセージに URL がある場合、止めること", () => {
+    commit("a\n");
+    git("tag", "--annotate", "v1", "--message", `https://www.${FIGMA}/design/key`);
+    git("tag", "--annotate", "release", "v1", "--message", "公開");
+
+    expect(push("release").status).toBe(1);
+  });
+
+  test("ブランチを消すプッシュの場合、通すこと", () => {
+    commit(`https://${JIRA}/browse/A-1\n`);
+
+    expect(runHook("(delete)", NO_COMMIT).status).toBe(0);
+  });
+
+  describe("マージ", () => {
+    beforeEach(() => {
+      commit("元\n");
+      git("branch", "topic");
+      commit(`https://${JIRA}/browse/A-1\n`);
+      git("update-ref", "refs/remotes/origin/main", "HEAD");
+      git("branch", "published");
+      git("switch", "--quiet", "topic");
+    });
+
+    test("もう公開された URL を取り込むだけの場合、通すこと", () => {
+      git("commit", "--quiet", "--allow-empty", "--message", "変更");
+      git("merge", "--quiet", "--no-edit", "published");
+
+      expect(push().status).toBe(0);
+    });
+
+    test("ぶつかった所を直すときに URL を足した場合、止めること", () => {
+      commit("別\n");
+      git("merge", "--quiet", "--no-commit", "--strategy", "ours", "published");
+      commit(`https://www.${FIGMA}/design/key\n`, "取り込む");
+
+      expect(push().status).toBe(1);
+    });
   });
 
   test("足した URL をあとのコミットで消した場合、履歴に残るので止めること", () => {

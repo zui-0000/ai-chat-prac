@@ -7,11 +7,13 @@ export LC_ALL=C
 # 標準入力の文から、公開しない URL の先頭を取り出す。
 # 知らないサブドメイン（埋め込み用など）も止めるように、止めるものでなく、公式の案内として通すものを並べる。
 # 通す一覧は、下の 2 つの grep -v。1 つ目は figma.com のサブドメイン、2 つ目はパス。atlassian.net に通すものは無い。
-# 2 つ目の grep は、notfigma.com のように、名前の終わりが同じだけの別のドメインを外す。
+# その前の grep -iE は、notfigma.com のように、名前の終わりが同じだけの別のドメインを外す。
 find_private_urls() {
-  # ほかのサイトに渡す URL や JSON の中では、/ が %2F・%252F・\/・\u002F と書かれる。
-  # 続いた点と \n などは空白にし、前の文字が URL のドメインに混ざらないようにする
-  sed -e 's#%\(25\)*2[Ff]#/#g' -e 's#%\(25\)*3[Dd]#=#g' -e 's#\\u002[Ff]#/#g' -e 's#\\/#/#g' \
+  # ほかのサイトに渡す URL や JSON の中では、/ が %2F・%252F・\/・\\/・\u002F と書かれる。
+  # %20・%3D・\u0022 などのほかの記号は、後ろに空白を足し、URL のドメインに混ざらないようにする。
+  # 消さないのは、チームのページの @ が %40 と書かれ、パスの先頭に来ても止めるため。続いた点と \n などは空白にする
+  sed -e 's#%\(25\)*2[Ff]#/#g' -e 's#\\u002[Ff]#/#g' -e 's#\\\\*/#/#g' \
+    -e 's#%\(25\)*[0-9A-Fa-f][0-9A-Fa-f]#& #g' -e 's#\\u[0-9A-Fa-f]\{4\}#& #g' \
     -e 's#\\[nrt]# #g' -e 's#\.\.\.*# #g' |
     grep -aioE '[a-z0-9.-]*figma\.com/[a-z0-9@%-]+|[a-z0-9-]+\.atlassian\.net' |
     sed 's/^[.-]*//' |
@@ -20,6 +22,9 @@ find_private_urls() {
     grep -ivE '^(www\.)?figma\.com/(blog|developers|plugin-docs|widget-docs|best-practices|resource-library)$' |
     sort -u || true
 }
+
+patch=$(mktemp)
+trap 'rm -f "$patch"' EXIT
 
 found=""
 # $2 の文に公開しない URL があれば、$1（文の出どころ）と一緒に出し、あったことを found に残す
@@ -36,11 +41,15 @@ while read -r local_ref local_sha _ _; do
   [ -z "$(printf '%s' "$local_sha" | tr -d 0)" ] && continue
 
   # フックは sh -e で動くので、git が失敗するとここで止まる。パイプでつなぐと失敗に気づけないので、1 つずつ変数に入れる
-  type=$(git cat-file -t "$local_sha")
-  if [ "$type" = tag ]; then
-    tag=$(git cat-file tag "$local_sha")
+  object=$local_sha
+  type=$(git cat-file -t "$object")
+  # タグを指すタグもあるので、タグでなくなるまでたどる
+  while [ "$type" = tag ]; do
+    tag=$(git cat-file tag "$object")
     check "$local_ref" "$tag"
-  fi
+    object=$(printf '%s\n' "$tag" | sed -n '1s/^object //p')
+    type=$(git cat-file -t "$object")
+  done
 
   # どこかのリモートのブランチにもうあるコミットは、公開済みなので見ない。
   # 新しいブランチでは、届くリモートの SHA が 0 だけで差を取れないので、そちらは使わない
@@ -48,16 +57,17 @@ while read -r local_ref local_sha _ _; do
   for commit in $commits; do
     title=$(git log -1 --format='%h %s' "$commit")
     message=$(git log -1 --format=%B "$commit")
-    # マージでは、自分が手を入れた行だけを見る。取り込んだブランチから来た行は、もう公開されていて直せない
+    # マージでは、自分が手を入れた行だけを見る。取り込んだ行は、公開済みなら直せず、まだなら元のコミットのほうで見る。
     # 画像や PDF のメタデータも見る。圧縮された中身の URL は見つからない
-    diff=$(git show --format= --diff-merges=remerge --text --no-ext-diff --no-color "$commit")
-    added=$(printf '%s\n' "$diff" | grep -a '^+' || true)
+    git show --format= --diff-merges=remerge --text --no-ext-diff --no-color "$commit" >"$patch"
+    # 変数に入れると NUL が消え、前の文字が URL のドメインにつながるので、先に空白にする
+    added=$(tr '\0' ' ' <"$patch" | grep -a '^+' || true)
     check "$title" "$message
 $added"
   done
 done
 
 if [ -n "$found" ]; then
-  echo "上のコミットやタグに、公開しない URL があるので、プッシュを止めました。URL の代わりに、チケットの番号を書いてください。Figma の公式の案内のページなら、.vite-hooks/pre-push の通す一覧に足してください。URL を消すコミットを足しても履歴に残るので、URL を足したコミットのほうを直してください" >&2
+  echo "上のコミットやタグに、公開しない URL があるので、プッシュを止めました。URL の代わりに、チケットの番号を書いてください。説明のための例なら、<サイト>.atlassian.net のように名前を伏せて書いてください。Figma の公式の案内のページなら、.vite-hooks/pre-push の通す一覧に足してください。URL を消すコミットを足しても履歴に残るので、URL を足したコミットのほうを直してください" >&2
   exit 1
 fi
