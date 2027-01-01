@@ -177,6 +177,11 @@ export default defineConfig({
         command: "uvx zizmor@1.33.1 --offline .",
         cache: { input: [".github/**"] },
       },
+      // --root を変えて、下の test.include を読まずに動かす。読むのはフックだけなので、入力を .vite-hooks だけにする
+      "test:hooks": {
+        command: "vp test run --root .vite-hooks --globals",
+        cache: { input: [".vite-hooks/**"] },
+      },
     },
   },
   test: {

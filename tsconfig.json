@@ -1,4 +1,4 @@
-// ルートの vite.config.ts と lint/ のための tsconfig。
+// ルートの vite.config.ts・lint/・.vite-hooks/ のテストのための tsconfig。
 // 各パッケージの tsconfig は自分のフォルダしか見ないため。
 // なくても vp check の結果は変わらなかったが、TS の既定が変わっても影響を受けないよう、設定を書いておく。
 {
@@ -7,13 +7,13 @@
     "lib": ["ES2023"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "types": ["node"],
+    "types": ["node", "vite-plus/test/globals"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true
   },
-  // include を書かないと既定（**/*）で apps/ と packages/ まで拾うので、vite.config.ts と lint/ だけに絞る
-  "include": ["vite.config.ts", "lint"]
+  // include を書かないと既定（**/*）で apps/ と packages/ まで拾うので、vite.config.ts・lint/・.vite-hooks/ だけに絞る
+  "include": ["vite.config.ts", "lint", ".vite-hooks/__tests__"]
 }

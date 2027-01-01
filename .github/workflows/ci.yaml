@@ -85,6 +85,10 @@ jobs:
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: vp run test:server:coverage
 
+      - name: テスト（Git フック）
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: vp run test:hooks
+
       # 全体のレポートをジョブのサマリーに出す。PR にはコメントしない
       - name: カバレッジのレポート（web）
         if: ${{ !cancelled() && steps.test-web.outcome == 'success' }}
