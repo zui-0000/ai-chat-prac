@@ -31,10 +31,6 @@
     var(--color-primitive-red-600),
     var(--color-primitive-red-500)
   );
-  --color-ai-chat-primary-text: light-dark(
-    var(--color-primitive-red-600),
-    var(--color-primitive-red-400)
-  );
   --color-ai-chat-secondary: var(--color-primitive-orange-400);
   --color-ai-chat-accent: light-dark(
     var(--color-primitive-green-600),

@@ -1,4 +1,6 @@
 .message {
+  /* 見えない名前の位置の基準にする。無いと、スクロール領域の外の要素が基準になり、余計なスクロールが出ることがある */
+  position: relative;
   display: flex;
   flex-direction: column;
 
@@ -26,60 +28,72 @@
   align-items: flex-end;
 }
 
-.card {
+/* 名前を、画面には出さず、読み上げにだけ残す。
+   display: none や visibility: hidden では、読み上げソフトで発言を順に読むときに読まれない。 */
+.name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
-  padding: var(--spacing-16);
-  background-color: var(--color-card);
-  color: var(--color-card-foreground);
-  font-size: var(--font-size-15);
+  gap: var(--spacing-12);
+  color: var(--color-foreground);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-400);
   line-height: var(--line-height-body);
   line-break: strict;
   overflow-wrap: anywhere;
 
+  /* 人の発言だけを、灰色の吹き出しに入れる。
+     AI の返答は、長い文やコードに幅を広く使うので、面も余白も付けない。 */
   .message[data-role="user"] & {
-    border-inline-end: var(--border-width-edge) solid var(--color-frame);
-    border-start-start-radius: var(--border-radius-12);
-    border-end-start-radius: var(--border-radius-12);
-  }
+    padding: var(--spacing-12) var(--spacing-16);
+    border-radius: var(--border-radius-12);
+    background-color: var(--color-muted);
 
-  .message[data-role="assistant"] & {
-    border-inline-start: var(--border-width-edge) solid var(--color-frame);
-    border-start-end-radius: var(--border-radius-12);
-    border-end-end-radius: var(--border-radius-12);
+    /* 強制配色のモードでは面の色が消えて、吹き出しの範囲がわからなくなるので、線で囲む */
+    @media (forced-colors: active) {
+      border: var(--border-width-frame) solid CanvasText;
+    }
   }
 }
 
-.name {
-  color: var(--color-ai-chat-primary-text);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-700);
-  letter-spacing: var(--letter-spacing-14);
-
-  .message[data-role="user"] & {
-    align-self: flex-end;
-  }
-}
-
-.body {
+.attachments {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-12);
-
-  .message[data-role="user"] & {
-    white-space: pre-wrap;
-  }
+  gap: var(--spacing-8);
 }
 
-/* カードと同じく左右を反対にする。いつも出す時刻を外側のふちに置き、ボタンが隠れても時刻の位置を変えない */
+.text {
+  white-space: pre-wrap;
+}
+
+.notice {
+  align-self: stretch;
+  margin-block-start: var(--spacing-8);
+}
+
+/* 中身が無いときに、余白だけを残さない。
+   空の配列や、何も描かない部品を渡されることもあるので、渡されたかどうかでなく、描いた結果で見分ける。 */
+.attachments:empty,
+.notice:empty {
+  display: none;
+}
+
+/* 人の発言と AI の返答で、左右を反対にする。
+   いつも出す時刻を外側のふちに置き、ボタンが隠れても時刻の位置を変えないため。 */
 .footer {
   display: flex;
   align-items: center;
   /* 文字を小さくすると、ボタンの押せる範囲が見た目からはみ出す幅が広がるので、時刻にかからないだけ離す */
   gap: max(var(--spacing-8), calc(var(--size-icon-button-small-gap) / 2));
-  /* ボタンの面がカードにくっつかず、はみ出した押せる範囲もカードにかからないだけ離す */
+  /* ボタンの面が発言にくっつかず、はみ出した押せる範囲も発言にかからないだけ離す */
   margin-block-start: max(var(--spacing-8), calc(var(--size-icon-button-small-gap) / 2));
   color: var(--color-muted-foreground);
   font-size: var(--font-size-12);
@@ -87,6 +101,12 @@
 
   .message[data-role="user"] & {
     flex-direction: row-reverse;
+    /* 発言の幅を、この列の幅で決めさせない。
+       決めさせると、短い発言で、発言の下の知らせ（.notice）が吹き出しより左から始まり、コピーの結果の文が出るたびに知らせの位置が動くため。
+       幅を 0 から決めるので、文字は折り返させず、吹き出しより長い分は左へはみ出させる。 */
+    inline-size: 0;
+    min-inline-size: 100%;
+    white-space: nowrap;
   }
 }
 

@@ -60,14 +60,16 @@
   }
 }
 
-/* IconButton の面は透明なので、裏の発言が透けないよう外側に面を敷く */
 .scrollToEnd {
   position: absolute;
   inset-block-end: var(--spacing-16);
   inset-inline-start: 50%;
   translate: -50% 0;
-  border: var(--border-width-frame) solid var(--color-muted-foreground);
+  /* スクロールすると、人の発言の吹き出し（--color-muted の面）に重なる。
+     暗い配色では、--color-outline の線だと吹き出しとの明るさの比が 3:1 に届かず、ボタンの形が見えにくいので、--color-frame にする。 */
+  border: var(--border-width-frame) solid var(--color-frame);
   border-radius: var(--border-radius-8);
+  /* IconButton の面は透明なので、裏の発言が透けないよう外側に面を敷く */
   background-color: var(--color-card);
   /* opacity だけでは Tab で選べるので、visibility でも隠す */
   visibility: hidden;
