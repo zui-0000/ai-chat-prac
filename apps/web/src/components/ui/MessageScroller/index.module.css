@@ -66,6 +66,7 @@
   inset-block-end: var(--spacing-16);
   inset-inline-start: 50%;
   translate: -50% 0;
+  /* 暗い配色の吹き出しに重なると、線は 3:1 に届かない。ボタンの面との差で形が見えるので、ふつうのボタンと同じ線にする */
   border: var(--border-width-frame) solid var(--color-outline);
   border-radius: var(--border-radius-8);
   background-color: var(--color-card);
