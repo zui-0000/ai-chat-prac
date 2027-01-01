@@ -98,6 +98,10 @@
 
   .message[data-role="user"] & {
     flex-direction: row-reverse;
+    /* 発言の幅を、この列の幅で決めさせない。短い発言で、知らせが吹き出しより左から始まり、コピーの結果の文が出るたびに動くため */
+    inline-size: 0;
+    min-inline-size: 100%;
+    white-space: nowrap;
   }
 }
 

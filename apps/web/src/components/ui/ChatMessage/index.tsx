@@ -18,7 +18,7 @@ type ChatMessageProps = {
   | {
       /** 誰の発言か。`user` は人の発言で、右に寄せる */
       role: "user";
-      /** 人が書いた文。改行はそのまま出し、コピーのボタンでもこの文を入れる */
+      /** 人が書いた文。改行はそのまま出し、コピーのボタンでもこの文を入れる。文は必ずあるものとし、空の文字は渡さない */
       children: string;
       /** 吹き出しの中の、文の上に縦に並べるもの。付けたファイルの部品を渡す */
       attachments?: ReactNode;
@@ -71,7 +71,7 @@ export const ChatMessage = (props: ChatMessageProps) => {
             <Tooltip.Popup>{copyLabel}</Tooltip.Popup>
           </Tooltip.Root>
         </div>
-        {/* ボタンの中の要素は読み上げで知らせないので、知らせはボタンの外に置く */}
+        {/* ボタンの中の要素は読み上げで知らせないので、コピーの結果の文はボタンの外に置く */}
         <span role="status">{statusMessage}</span>
       </div>
     </article>
