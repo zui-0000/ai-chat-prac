@@ -47,7 +47,7 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ["**/routeTree.gen.ts"],
-    plugins: ["react", "typescript", "oxc", "vitest"],
+    plugins: ["react", "typescript", "oxc", "unicorn", "vitest"],
     rules: {
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["warn", { allowConstantExport: true }],
@@ -73,6 +73,9 @@ export default defineConfig({
       "prefer-const": "error",
       "no-param-reassign": ["error", { props: true }],
       "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
+      // 部品や型など、パスカルケースの名前を export するファイルは、ファイル名もそろえる
+      "unicorn/filename-case": ["error", { cases: { camelCase: true, pascalCase: true } }],
+      "local/no-export-rename": "error",
     },
     overrides: [
       {
@@ -160,7 +163,10 @@ export default defineConfig({
       typeAware: true,
       typeCheck: true,
     },
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      { name: "local", specifier: "./lint/noExportRename.ts" },
+    ],
   },
   run: {
     tasks: {
