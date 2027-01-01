@@ -56,7 +56,7 @@ const sentAt = new Date(2026, 11, 7, 6, 8);
 const repliedAt = new Date(2026, 11, 7, 6, 9);
 
 // 置く場所だけを見せる枠
-// TODO: ここに入れる部品（付けたファイル・失敗の知らせ）がまだ無いので、代わりに置く
+// TODO: ここに入れる部品（付けたファイル・送れなかった理由や返答が途中で切れたことの知らせ）がまだ無いので、代わりに置く
 const renderPlaceholder = (label: string): ReactNode => (
   <div
     style={{

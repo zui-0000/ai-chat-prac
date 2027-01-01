@@ -29,7 +29,7 @@
 }
 
 /* 名前を、画面には出さず、読み上げにだけ残す。
-   display: none や visibility: hidden では、発言を順に読むときに読まれない。 */
+   display: none や visibility: hidden では、読み上げソフトで発言を順に読むときに読まれない。 */
 .name {
   position: absolute;
   inline-size: 1px;
@@ -98,7 +98,9 @@
 
   .message[data-role="user"] & {
     flex-direction: row-reverse;
-    /* 発言の幅を、この列の幅で決めさせない。短い発言で、知らせが吹き出しより左から始まり、コピーの結果の文が出るたびに動くため */
+    /* 発言の幅を、この列の幅で決めさせない。
+       決めさせると、短い発言で、発言の下の知らせ（.notice）が吹き出しより左から始まり、コピーの結果の文が出るたびに知らせの位置が動くため。
+       幅を 0 から決めるので、文字は折り返させず、吹き出しより長い分は左へはみ出させる。 */
     inline-size: 0;
     min-inline-size: 100%;
     white-space: nowrap;

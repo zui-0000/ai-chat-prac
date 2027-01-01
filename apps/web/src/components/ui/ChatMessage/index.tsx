@@ -18,7 +18,7 @@ type ChatMessageProps = {
   | {
       /** 誰の発言か。`user` は人の発言で、右に寄せる */
       role: "user";
-      /** 人が書いた文。改行はそのまま出し、コピーのボタンでもこの文を入れる。文は必ずあるものとし、空の文字は渡さない */
+      /** 人が書いた文。改行はそのまま出し、コピーのボタンでもこの文を入れる。文が無いと送れないので、空の文字は渡さない */
       children: string;
       /** 吹き出しの中の、文の上に縦に並べるもの。付けたファイルの部品を渡す */
       attachments?: ReactNode;
@@ -42,7 +42,7 @@ export const ChatMessage = (props: ChatMessageProps) => {
 
   return (
     <article className={styles.message} data-role={props.role} aria-labelledby={nameId}>
-      {/* aria-label にすると、増えた発言を読み上げるときに名前が抜けることがあるので、見えない文字で置く */}
+      {/* aria-label にすると、一覧（role="log"）に足された発言を読み上げソフトが自動で知らせるときに、名前が抜けることがあるので、見えない文字で置く */}
       <span id={nameId} className={styles.name}>
         {props.role === "user" ? "YOU" : "AI"}
       </span>

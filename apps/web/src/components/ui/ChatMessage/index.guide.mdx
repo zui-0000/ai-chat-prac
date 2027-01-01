@@ -20,7 +20,7 @@ import * as ChatMessageStories from "./index.stories";
 - `role="user"` にし、人が書いた文を字のまま渡す。Markdown にはしない
 - 改行は、書いたとおりに出す
 - 灰色の吹き出しに入れて、右に寄せる。幅は列の 85% までで、短い文なら文の幅に縮む
-- 付けたファイルは `attachments` に渡す。吹き出しの中の、文の上に縦に並ぶ。ファイルを付けるときも、文は必ず渡す
+- 付けたファイルは `attachments` に渡す。吹き出しの中の、文の上に縦に並ぶ。文が無いと送れないので、ファイルを付けるときも、文は必ず渡す
 - 下に、発言のコピーのボタンを置く。コピーするのは `children` の文字
 
 <Canvas of={ChatMessageStories.WithAttachments} />
