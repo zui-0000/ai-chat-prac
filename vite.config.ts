@@ -47,7 +47,7 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ["**/routeTree.gen.ts"],
-    plugins: ["react", "typescript", "oxc", "vitest"],
+    plugins: ["react", "typescript", "oxc", "unicorn", "vitest"],
     rules: {
       "react/rules-of-hooks": "error",
       "react/only-export-components": ["warn", { allowConstantExport: true }],
@@ -73,6 +73,13 @@ export default defineConfig({
       "prefer-const": "error",
       "no-param-reassign": ["error", { props: true }],
       "typescript/consistent-type-assertions": ["error", { assertionStyle: "never" }],
+      // パスカルケースは、部品や型など、その形の名前を export するファイルに使う（合っているかは検査しない）。
+      // 先頭の - は、routes/ の中で、経路にしないファイルに付ける印なので通す
+      "unicorn/filename-case": [
+        "error",
+        { cases: { camelCase: true, pascalCase: true }, ignore: ["^-[a-zA-Z0-9]+\\.tsx?$"] },
+      ],
+      "local/no-export-rename": "error",
     },
     overrides: [
       {
@@ -160,7 +167,11 @@ export default defineConfig({
       typeAware: true,
       typeCheck: true,
     },
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      // ルールを 2 つ以上にするときは、definePlugin を lint/ の入口のファイルに分け、ここではそれを指す
+      { name: "local", specifier: "./lint/noExportRename.ts" },
+    ],
   },
   run: {
     tasks: {
@@ -171,10 +182,17 @@ export default defineConfig({
         command: "uvx zizmor@1.33.1 --offline .",
         cache: { input: [".github/**"] },
       },
+      // --root を変えて、下の test.include を読まずに動かす。
+      // Vitest が結果を .vite-hooks/node_modules/ に書き、毎回キャッシュが外れるので、入力を絞る。
+      // 道具の版を上げたときも動かし直すように、lockfile も入れる
+      "test:hooks": {
+        command: "vp test run --root .vite-hooks --globals",
+        cache: { input: [".vite-hooks/**", "!.vite-hooks/node_modules/**", "pnpm-lock.yaml"] },
+      },
     },
   },
   test: {
-    // ルートの vp test では何も動かさない。テストは vp run test（各アプリの中で vp test）で動かす。
+    // ルートの vp test では何も動かさない。テストは vp run test（各アプリの中で vp test）で動かす。フックのテストだけは、上の test:hooks で動かす。
     // - 設定がないと、各アプリの設定（web の jsdom など）を読まずに、すべての *.test.ts を Node で動かす
     // - projects で各アプリを指すと、Void の plugin がルートを自分のプロジェクトとみなし、ルートにファイルを作る
     include: [],

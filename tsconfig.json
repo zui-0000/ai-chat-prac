@@ -1,18 +1,19 @@
-// ルートの vite.config.ts のための tsconfig。各パッケージの tsconfig は自分のフォルダしか見ないため。
-// なくても vp check の結果は変わらなかったが、TS の既定が変わっても影響を受けないよう、設定を書いておく。
-// include を書かないと既定（**/*）で apps/ と packages/ まで拾うので、vite.config.ts だけに絞る
+// ルートの vite.config.ts と lint/ と、.vite-hooks/ のテストのための tsconfig。
+// 各パッケージの tsconfig は自分のフォルダしか見ないため。
+// フックのテストは test や expect を import せずに使うので、その型を types で足す。無いと vp check が落ちる。
 {
   "compilerOptions": {
     "target": "es2023",
     "lib": ["ES2023"],
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "types": ["node"],
+    "types": ["node", "vite-plus/test/globals"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["vite.config.ts"]
+  // include を書かないと既定（**/*）で apps/ と packages/ まで拾うので、vite.config.ts・lint/・.vite-hooks/ だけに絞る
+  "include": ["vite.config.ts", "lint", ".vite-hooks/__tests__"]
 }
