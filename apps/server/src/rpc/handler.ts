@@ -4,8 +4,8 @@ import { HttpMethod } from "@/contract";
 
 type Router = ConstructorParameters<typeof RPCHandler>[0];
 
-// 受け付ける、契約で使うメソッドの一覧。
-// 受け口（middleware/01.rpc.ts）にはどのメソッドも届くので、ここで絞る
+// 受け付けるメソッドの一覧。
+// 契約で使うものだけを並べる。受け口（middleware/01.rpc.ts）にはどのメソッドも届くので、ここで絞る
 const ALLOWED_METHODS: readonly string[] = [
   HttpMethod.GET,
   HttpMethod.POST,
