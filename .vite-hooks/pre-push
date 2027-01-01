@@ -1,0 +1,59 @@
+# プッシュするコミットとタグに、Figma のファイルや Jira のサイトの URL があれば止める。
+# 公開のリポジトリなので、URL からチームやサイトの名前が見える。プッシュすると、あとで消しても履歴に残る。
+
+# 文字コードの違う文字が同じ行にあると、ロケールによっては grep が URL を見つけない
+export LC_ALL=C
+
+# 標準入力の文から、公開しない URL の先頭を取り出す。
+# 知らないサブドメイン（埋め込み用など）も止めるように、止めるものでなく、公式の案内として通すものを並べる。
+# 通す一覧は、下の 2 つの grep -v。1 つ目は figma.com のサブドメイン、2 つ目はパス。atlassian.net に通すものは無い。
+# 2 つ目の grep は、notfigma.com のように、名前の終わりが同じだけの別のドメインを外す。
+find_private_urls() {
+  # ほかのサイトに渡す URL や JSON の中では、/ が %2F や \/ と書かれる
+  sed -e 's#%2[Ff]#/#g' -e 's#\\/#/#g' |
+    grep -aioE '[a-z0-9.-]*figma\.com/[a-z0-9-]+|[a-z0-9-]+\.atlassian\.net' |
+    grep -iE '^([a-z0-9-]+\.)*figma\.com/|\.atlassian\.net$' |
+    grep -ivE '^(help|developers)\.figma\.com/' |
+    grep -ivE '^(www\.)?figma\.com/(blog|developers|plugin-docs|widget-docs|best-practices|resource-library)$' |
+    sort -u || true
+}
+
+found=""
+# $2 の文に公開しない URL があれば、$1（文の出どころ）と一緒に出し、あったことを found に残す
+check() {
+  urls=$(printf '%s\n' "$2" | find_private_urls)
+  [ -z "$urls" ] && return 0
+  found=1
+  printf '%s\n' "$1" "$urls" >&2
+}
+
+# 標準入力には、プッシュするブランチやタグごとに「手元の名前 手元の SHA リモートの名前 リモートの SHA」が届く
+while read -r local_ref local_sha _ _; do
+  # ブランチを消すプッシュでは、手元の SHA が 0 だけになる
+  [ -z "$(printf '%s' "$local_sha" | tr -d 0)" ] && continue
+
+  # フックは sh -e で動くので、git が失敗するとここで止まる。パイプでつなぐと失敗に気づけないので、1 つずつ変数に入れる
+  type=$(git cat-file -t "$local_sha")
+  if [ "$type" = tag ]; then
+    tag=$(git cat-file tag "$local_sha")
+    check "$local_ref" "$tag"
+  fi
+
+  # どこかのリモートのブランチにもうあるコミットは、公開済みなので見ない。
+  # 新しいブランチでは、届くリモートの SHA が 0 だけで差を取れないので、そちらは使わない
+  commits=$(git rev-list "$local_sha" --not --remotes)
+  for commit in $commits; do
+    title=$(git log -1 --format='%h %s' "$commit")
+    message=$(git log -1 --format=%B "$commit")
+    # マージでは、自分が手を入れた行だけを見る。取り込んだブランチから来た行は、もう公開されていて直せない
+    diff=$(git show --format= --diff-merges=remerge --no-ext-diff --no-color "$commit")
+    added=$(printf '%s\n' "$diff" | grep -a '^+' || true)
+    check "$title" "$message
+$added"
+  done
+done
+
+if [ -n "$found" ]; then
+  echo "上のコミットやタグに、公開しない URL があるので、プッシュを止めました。URL の代わりに、チケットの番号を書いてください。Figma の公式の案内のページなら、.vite-hooks/pre-push の通す一覧に足してください。URL を消すコミットを足しても履歴に残るので、URL を足したコミットのほうを直してください" >&2
+  exit 1
+fi
