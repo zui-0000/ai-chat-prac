@@ -30,7 +30,7 @@ export const Error = ({ children, ...props }: Without<ComponentProps<typeof Base
     // 子を渡さないときは Base UI がブラウザの検証の文を入れる。undefined の子を渡すと、その文を上書きして消すので、渡さない
     {...(children === undefined ? {} : { children })}
     className={styles.error}
-    // 子を直に置かず render で包み、渡された文にも、ブラウザの検証の文にもアイコンを付ける。
+    // 子を直に置かず render で包み、渡された文にも、ブラウザの検証の文にもアイコンを付ける。文が無いときは、アイコンだけを出さない。
     // 文は div 1 つにまとめ、強調などを混ぜても、アイコンの横で 1 つの文として折り返す。誤りが 2 つ以上だと Base UI はリストを渡すので、span では包まない
     render={({ children: message, ...rest }) => (
       <div {...rest}>

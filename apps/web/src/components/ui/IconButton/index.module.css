@@ -86,7 +86,7 @@
     color: var(--color-foreground);
   }
 
-  /* 切のときは、マウスを乗せてもアイコンの色を変えない。
+  /* 押していないときは、マウスを乗せてもアイコンの色を変えない。
      切り替えた直後もマウスは乗ったままなので、押してある状態と見分けるため */
   &[aria-pressed="false"]:not([data-disabled]):is(:hover, :active) {
     color: var(--color-muted-foreground);
