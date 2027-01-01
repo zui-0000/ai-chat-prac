@@ -50,6 +50,8 @@
   line-break: strict;
   overflow-wrap: anywhere;
 
+  /* 人の発言だけを、灰色の吹き出しに入れる。
+     AI の返答は、長い文やコードに幅を広く使うので、面も余白も付けない。 */
   .message[data-role="user"] & {
     padding: var(--spacing-12) var(--spacing-16);
     border-radius: var(--border-radius-12);
@@ -84,7 +86,8 @@
   display: none;
 }
 
-/* 人の発言と AI の返答で、左右を反対にする。いつも出す時刻を外側のふちに置き、ボタンが隠れても時刻の位置を変えない */
+/* 人の発言と AI の返答で、左右を反対にする。
+   いつも出す時刻を外側のふちに置き、ボタンが隠れても時刻の位置を変えないため。 */
 .footer {
   display: flex;
   align-items: center;
