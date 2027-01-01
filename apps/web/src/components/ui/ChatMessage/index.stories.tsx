@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactNode } from "react";
 
 import { Markdown } from "~/components/ui/Markdown";
 
@@ -54,6 +55,21 @@ const longReply = [
 const sentAt = new Date(2026, 11, 7, 6, 8);
 const repliedAt = new Date(2026, 11, 7, 6, 9);
 
+// 置く場所だけを見せる枠
+// TODO: ここに入れる部品（付けたファイル・失敗の知らせ）がまだ無いので、代わりに置く
+const renderPlaceholder = (label: string): ReactNode => (
+  <div
+    style={{
+      padding: "var(--spacing-8) var(--spacing-12)",
+      border: "var(--border-width-frame) dashed var(--color-frame)",
+      borderRadius: "var(--border-radius-8)",
+      fontSize: "var(--font-size-14)",
+    }}
+  >
+    {label}
+  </div>
+);
+
 const meta = {
   title: "UI/ChatMessage",
   tags: ["autodocs"],
@@ -68,6 +84,8 @@ const meta = {
   argTypes: {
     role: { control: false },
     children: { control: false },
+    attachments: { control: false },
+    notice: { control: false },
     sentAt: { control: false },
   },
 } satisfies Meta<typeof ChatMessage>;
@@ -87,6 +105,10 @@ export const User: Story = {
   },
 };
 
+export const ShortUser: Story = {
+  args: { role: "user", sentAt, children: "ありがとう" },
+};
+
 export const Assistant: Story = {
   args: {
     role: "assistant",
@@ -103,6 +125,43 @@ export const LongReply: Story = {
     sentAt: repliedAt,
     children: <Markdown>{longReply}</Markdown>,
   },
+};
+
+export const WithAttachments: Story = {
+  args: {
+    role: "user",
+    sentAt,
+    attachments: (
+      <>
+        {renderPlaceholder("付けたファイル 1")}
+        {renderPlaceholder("付けたファイル 2")}
+      </>
+    ),
+    children: "この 2 つのルートの書き方で、違うところはどこ？",
+  },
+};
+
+export const WithNotice: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--spacing-24)" }}>
+      <ChatMessage
+        role="user"
+        sentAt={sentAt}
+        notice={renderPlaceholder("送れなかったときの知らせ")}
+      >
+        ありがとう
+      </ChatMessage>
+      <ChatMessage
+        role="assistant"
+        sentAt={repliedAt}
+        copyText={shortReply}
+        notice={renderPlaceholder("返答が途中で切れたときの知らせ")}
+      >
+        <Markdown>{shortReply}</Markdown>
+      </ChatMessage>
+    </div>
+  ),
 };
 
 export const Conversation: Story = {
