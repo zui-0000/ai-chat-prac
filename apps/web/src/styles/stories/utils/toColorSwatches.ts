@@ -1,7 +1,6 @@
 type Token = { name: string; value: string };
 
-// -foreground は、組になる色があればその色の見本に「文字の色」としてまとめる。
-// 組の無いもの（--color-foreground）は、1 つの色として見本にする
+/** トークンの一覧を、文字の色（-foreground）を組にした色の見本の一覧にする */
 export const toColorSwatches = (tokens: Token[]) => {
   const names = new Set(tokens.map((token) => token.name));
   return tokens

@@ -6,7 +6,10 @@ import { os } from "~/mocks/utils/orpcImplementer";
 import type { handler } from "./handler";
 import { mockReply } from "./mockReply";
 
-// この API のシナリオだけを書ける。別の API の実装を入れると型エラーになる
+/**
+ * chat.stream のシナリオの一覧。
+ * 別の API の実装を入れると型エラーになる
+ */
 export const scenarios = {
   // 1 文字ずつゆっくり届く。読み込み中の見た目や、途中で止める操作を確かめる
   slow: os.chat.stream.handler(async function* ({ input }) {

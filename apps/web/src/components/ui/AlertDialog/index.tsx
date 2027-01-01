@@ -4,11 +4,13 @@ import type { ComponentProps, PointerEvent, ReactElement } from "react";
 
 import styles from "./index.module.css";
 
+// className・style・render を外した props の型。
 // render で別の要素に替えると、そこから className と style も渡せてしまうので、一緒に外す
 type Without<T> = Omit<T, "className" | "style" | "render">;
 
 export const Root = BaseAlertDialog.Root;
 
+// Trigger の props。
 // 省くと Base UI が button を描き、Button を中に置くとボタンが入れ子になるので、押す部品を render で必ず渡させる
 type TriggerProps = Without<ComponentProps<typeof BaseAlertDialog.Trigger>> & {
   /** ダイアログを開く `Button` を 1 つ */
@@ -17,8 +19,11 @@ type TriggerProps = Without<ComponentProps<typeof BaseAlertDialog.Trigger>> & {
 
 export const Trigger = (props: TriggerProps) => <BaseAlertDialog.Trigger {...props} />;
 
-// 外を押しても閉じないので、ボタンで答えてほしいことを、ダイアログを弾ませて伝える。
-// Base UI は外を押したことを data 属性で知らせないので、自分で付ける
+/**
+ * ダイアログの本体。
+ * 外を押しても閉じないので、弾ませて、ボタンで答えてほしいことを伝える。
+ * Base UI は外を押したことを data 属性で知らせないので、data-nudging を自分で付ける
+ */
 export const Popup = (props: Without<ComponentProps<typeof BaseAlertDialog.Popup>>) => {
   const [isNudging, setIsNudging] = useState(false);
 
@@ -62,6 +67,7 @@ export const Actions = ({ children }: ActionsProps) => (
   <div className={styles.actions}>{children}</div>
 );
 
+// Close の props。
 // Trigger と同じく、ボタンが入れ子にならないよう、押す部品を render で必ず渡させる
 type CloseProps = Without<ComponentProps<typeof BaseAlertDialog.Close>> & {
   /** ダイアログを閉じる `Button` を 1 つ。確かめるボタンは `variant="primary"`、取り消せない操作なら `variant="destructive"` にする */

@@ -11,6 +11,7 @@ import { isSubmitKey } from "./utils/isSubmitKey";
 
 import styles from "./index.module.css";
 
+// PromptInput の props。
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type PromptInputProps = {
   /** 読み上げる名前。案内の文字は書き始めると消えて名前にならないので、必ず渡す */
