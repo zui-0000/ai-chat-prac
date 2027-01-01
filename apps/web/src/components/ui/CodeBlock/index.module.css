@@ -42,6 +42,7 @@
   overflow-wrap: normal;
   white-space: pre;
 
+  /* 強制配色のモードで囲む線の太さの分だけ、下の角丸を小さくして、線の内側のカーブに合わせる */
   @media (forced-colors: active) {
     border-end-start-radius: calc(var(--border-radius-12) - var(--border-width-frame));
     border-end-end-radius: calc(var(--border-radius-12) - var(--border-width-frame));
@@ -52,6 +53,7 @@
     outline-offset: calc(var(--border-width-ring) * -1);
   }
 
+  /* 折り返しのボタンが押されている間は、長い行を折り返す */
   .codeBlock:has(.header [aria-pressed="true"]) & {
     overflow-wrap: anywhere;
     white-space: pre-wrap;

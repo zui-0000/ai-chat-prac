@@ -9,18 +9,21 @@
   /* 表・引用・区切りの飾りの線。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
   --rule-color: color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
 
+  /* 直下の要素どうしの間を 12px あける */
   & > * + * {
     margin-block-start: var(--spacing-12);
   }
 
-  /* 面や線で囲むまとまり（表・コード）は、ふちが文のすぐそばに来て詰まって見えるので、前後を見出しの前と同じだけあける */
+  /* 面や線で囲むまとまり（表・コード）の前後を、見出しの前と同じ 24px に広げる。
+     ふちが文のすぐそばに来ると、詰まって見えるため。 */
   & > * + [data-boxed],
   & > [data-boxed] + * {
     margin-block-start: var(--spacing-24);
   }
 
-  /* 見出しは返答の中の区切りなので、ページの題ほど大きくしない。下の段は本文と同じか小さい字になるが、
-     太さで見出しと分かる。前を広くあけてまとまりを分ける */
+  /* 見出しに共通の字の大きさと太さ。h2 から h4 の大きさは、下で決め直す。
+     返答の中の区切りなので、ページの題ほど大きくしない。
+     下の段は本文と同じか小さい字になるが、太さで見出しと分かる。 */
   & :is(h2, h3, h4, h5, h6) {
     font-size: var(--font-size-15);
     font-weight: var(--font-weight-600);
@@ -44,6 +47,7 @@
     font-size: var(--font-size-16);
   }
 
+  /* 先頭でない見出しの前を 24px あけて、まとまりを分ける */
   & > * + :is(h2, h3, h4, h5, h6) {
     margin-block-start: var(--spacing-24);
   }
@@ -64,14 +68,16 @@
     list-style-type: decimal;
   }
 
-  /* タスクはチェックの印が頭に付くので、黒丸を出さない。間を空けた箇条書きでは、印が段落の中に入る。
-     none でなく "" にして、Safari でも箇条書きとして読み上げさせる */
+  /* チェックボックスの付いた項目（タスク）の黒丸を消す。
+     間を空けた箇条書きでは、チェックボックスが段落の中に入るので、両方を見る。
+     none でなく "" にして、Safari でも箇条書きとして読み上げさせる。 */
   & li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"]) {
     list-style-type: "";
   }
 
-  /* タスクの印は押せないチェックボックスで、ブラウザの見た目のままだと灰色に薄まって見えない。
-     黒丸と同じく箇条書きの左の余白に浮かせ、折り返した行も字の頭をそろえる。高さは 1 行目の真ん中に置く */
+  /* タスクのチェックボックスを自前で描き、黒丸と同じ左の余白の、1 行目の真ん中に置く。
+     押せないチェックボックスなので、ブラウザの見た目のままだと灰色に薄まって見えない。
+     余白に浮かせるのは、折り返した行も字の頭をそろえるため。 */
   & input[type="checkbox"] {
     display: grid;
     place-content: center;
@@ -110,6 +116,7 @@
     }
   }
 
+  /* 項目どうし・入れ子の箇条書きの前・項目の中の要素どうしの間を 4px あける */
   & li + li,
   & li > :is(ul, ol),
   & li > * + * {
@@ -122,6 +129,7 @@
     color: var(--color-muted-foreground);
   }
 
+  /* 引用の中の要素どうしの間を、本文と同じ 12px あける */
   & blockquote > * + * {
     margin-block-start: var(--spacing-12);
   }
@@ -137,7 +145,8 @@
     }
   }
 
-  /* --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、コードの面が見えない */
+  /* 文の中の短いコードに、薄い面を付ける。CodeBlock の中の code には当てない。
+     --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、面が見えない。 */
   & :not(pre) > code {
     padding-inline: var(--spacing-4);
     border-radius: var(--border-radius-4);
@@ -147,6 +156,7 @@
     font-size: var(--font-size-13);
   }
 
+  /* リンクの中のコードは、面を付けずにリンクの字の色で出す */
   & a:any-link code {
     padding-inline: 0;
     background-color: transparent;
@@ -166,8 +176,9 @@
     text-align: start;
   }
 
-  /* 見出しの行は面で分かるので、字は少しだけ太くする。
-     短い見出しが 1 字ずつ縦に崩れないよう折り返さず、狭ければ表ごと横に流す */
+  /* 表の見出しの行に面を付け、折り返さずに出す。
+     面で見出しと分かるので、字は少しだけ太くする。
+     折り返すと短い見出しが 1 字ずつ縦に崩れるので、狭ければ表ごと横に流す。 */
   & th {
     background-color: var(--color-muted);
     font-weight: var(--font-weight-500);
@@ -179,7 +190,8 @@
     border-block-start: var(--border-width-frame) solid var(--rule-color);
   }
 
-  /* 見出しや表の中でも前の字の大きさに合わせるので、トークンでなく em で書く */
+  /* 返答が流れている印。最後の字のうしろに、点滅する四角を出す。
+     見出しや表の中でも前の字の大きさに合わせるので、トークンでなく em で書く。 */
   & .streamingMark {
     display: inline-block;
     inline-size: 0.5em;
