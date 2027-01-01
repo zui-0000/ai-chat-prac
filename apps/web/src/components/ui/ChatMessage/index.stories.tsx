@@ -70,6 +70,16 @@ const renderPlaceholder = (label: string): ReactNode => (
   </div>
 );
 
+// 「Show code」に出す使い方の見本。
+// 返答の文と仮の枠はこのファイルの変数と関数で作るので、Storybook に任せると、コピーしても動かないコードになる
+const assistantUsageCode = `<ChatMessage role="assistant" sentAt={repliedAt} copyText={reply}>
+  <Markdown>{reply}</Markdown>
+</ChatMessage>`;
+
+const attachmentsUsageCode = `<ChatMessage role="user" sentAt={sentAt} attachments={attachments}>
+  この 2 つのルートの書き方で、違うところはどこ？
+</ChatMessage>`;
+
 const meta = {
   title: "UI/ChatMessage",
   tags: ["autodocs"],
@@ -110,6 +120,7 @@ export const ShortUser: Story = {
 };
 
 export const Assistant: Story = {
+  parameters: { docs: { source: { code: assistantUsageCode } } },
   args: {
     role: "assistant",
     copyText: reply,
@@ -119,6 +130,7 @@ export const Assistant: Story = {
 };
 
 export const LongReply: Story = {
+  parameters: { docs: { source: { code: assistantUsageCode } } },
   args: {
     role: "assistant",
     copyText: longReply,
@@ -128,6 +140,7 @@ export const LongReply: Story = {
 };
 
 export const WithAttachments: Story = {
+  parameters: { docs: { source: { code: attachmentsUsageCode } } },
   args: {
     role: "user",
     sentAt,

@@ -93,6 +93,26 @@ const renderTurns = (shownTurns: Turn[]) =>
     </ChatMessage>,
   ]);
 
+// 「Show code」に出す使い方の見本。
+// 発言は renderTurns で作るので、Storybook に任せると、コピーしても動かないコードになる
+const usageCode = `<MessageScroller aria-label="発言" isResponding={false}>
+  <ChatMessage role="user" sentAt={sentAt}>
+    loader でも同じように読める？
+  </ChatMessage>
+  <ChatMessage role="assistant" sentAt={repliedAt} copyText={reply}>
+    <Markdown>{reply}</Markdown>
+  </ChatMessage>
+</MessageScroller>`;
+
+const respondingUsageCode = `<MessageScroller aria-label="発言" isResponding={isResponding}>
+  <ChatMessage role="user" sentAt={sentAt}>
+    前の画面に戻ったときに、スクロールの位置を戻すには？
+  </ChatMessage>
+  <ChatMessage role="assistant" sentAt={repliedAt} copyText={reply}>
+    <Markdown isStreaming={isResponding}>{reply}</Markdown>
+  </ChatMessage>
+</MessageScroller>`;
+
 const meta = {
   title: "UI/MessageScroller",
   tags: ["autodocs"],
@@ -104,6 +124,9 @@ const meta = {
       </div>
     ),
   ],
+  parameters: {
+    docs: { source: { code: usageCode } },
+  },
   argTypes: {
     children: { control: false },
   },
@@ -120,6 +143,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Responding: Story = {
+  parameters: {
+    docs: { source: { code: respondingUsageCode } },
+  },
   argTypes: {
     isResponding: { control: false },
   },
