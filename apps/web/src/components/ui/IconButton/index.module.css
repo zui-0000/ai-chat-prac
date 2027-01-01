@@ -65,9 +65,11 @@
   }
 }
 
+/* 種類ごとの色。
+   タッチの端末では指を離したあとも hover が残るので、どの種類も hover の色はマウスのときだけにし、押している間は :active で変える */
+
 /* ふつうの種類の色。
-   面は下の面に透かして重ね、色の付いた一覧の行の上でも、行より濃くなって見分けられるようにする。
-   タッチの端末では指を離したあとも hover が残るので、どちらの種類も hover の色はマウスのときだけにし、押している間は :active で変える */
+   面は下の面に透かして重ね、色の付いた一覧の行の上でも、行より濃くなって見分けられるようにする */
 .iconButton[data-variant="default"] {
   background-color: transparent;
   color: var(--color-muted-foreground);
@@ -104,6 +106,7 @@
   }
 }
 
+/* 主な操作の種類の色 */
 .iconButton[data-variant="primary"] {
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);

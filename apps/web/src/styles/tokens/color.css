@@ -80,7 +80,7 @@
   /* 強めて見せる線（入力中のチャットの入力欄・選んだ選択肢） */
   --color-frame: var(--color-muted-foreground);
   /* 入力欄・ふつうのボタン・重なる面の形を見せる線。
-     ふつうのボタンのほかは、--color-selected の上と、暗い配色の --color-muted・--color-secondary の上では 3:1 に届かないので、--color-frame を使う
+     --color-selected の上と、暗い配色の --color-muted・--color-secondary の上では 3:1 に届かないので、--color-frame を使う
      （ふつうのボタンは、置く面との差で形が見えるので例外） */
   --color-outline: light-dark(var(--color-primitive-gray-500), var(--color-primitive-gray-600));
   /* 区切りの線。まわりとの差が小さいので、形を見せる線には使わない */

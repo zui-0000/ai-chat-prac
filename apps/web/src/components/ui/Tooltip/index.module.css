@@ -4,8 +4,8 @@
   visibility: hidden;
 }
 
-/* 地の色と字の色を入れ替えて、周りから浮かせる。
-   影でなく面の明るさで重なりを見せるので、どちらの配色でも浮くようにする */
+/* 地の色と字の色を入れ替えて、どちらの配色でも周りから浮かせる。
+   影でなく面の明るさで重なりを見せるため */
 .popup {
   max-inline-size: var(--size-tooltip);
   padding-block: var(--spacing-4);

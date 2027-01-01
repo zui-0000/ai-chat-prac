@@ -44,7 +44,9 @@
 }
 
 /* 種類ごとの色。
-   タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
+   タッチの端末では指を離したあとも hover が残るので、どの種類も hover の色はマウスのときだけにし、押している間は :active で変える */
+
+/* 主な操作のボタンの色 */
 .button[data-variant="primary"] {
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
