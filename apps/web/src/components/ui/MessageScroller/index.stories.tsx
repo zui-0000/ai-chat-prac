@@ -145,7 +145,7 @@ export const Responding: Story = {
           前の画面に戻ったときに、スクロールの位置を戻すには？
         </ChatMessage>
         <ChatMessage role="assistant" sentAt={sentAt} copyText={shownReply}>
-          <Markdown>{shownReply}</Markdown>
+          <Markdown isStreaming={isStreaming}>{shownReply}</Markdown>
         </ChatMessage>
       </MessageScroller>
     );

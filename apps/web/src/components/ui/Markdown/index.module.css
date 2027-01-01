@@ -1,6 +1,6 @@
-/* 変換した HTML にはクラスが付かないので、要素はこの部品の中だけ :global で書く */
+/* 変換した HTML にはクラスが付かないので、この部品の中だけ、タグの名前で書く */
 .markdown {
-  font-size: var(--font-size-15);
+  font-size: var(--font-size-16);
   font-weight: var(--font-weight-400);
   line-height: var(--line-height-body);
   line-break: strict;
@@ -9,70 +9,76 @@
   /* 表・引用・区切りの飾りの線。--color-border のままだと、暗い配色で面との差が小さく、線が見えない */
   --rule-color: color-mix(in oklab, var(--color-border), var(--color-foreground) 25%);
 
-  & > :global(*) + :global(*) {
+  /* 直下の要素どうしの間を 12px あける */
+  & > * + * {
     margin-block-start: var(--spacing-12);
   }
 
-  /* 面や線で囲むまとまり（表・コード）は、ふちが文のすぐそばに来て詰まって見えるので、前後を見出しの前と同じだけあける */
-  & > :global(*) + [data-boxed],
-  & > [data-boxed] + :global(*) {
+  /* 面や線で囲むまとまり（表・コード）の前後を、見出しの前と同じ 24px に広げる。
+     ふちが文のすぐそばに来ると、詰まって見えるため。 */
+  & > * + [data-boxed],
+  & > [data-boxed] + * {
     margin-block-start: var(--spacing-24);
   }
 
-  /* 見出しは返答の中の区切りなので、ページの題ほど大きくせず、文字サイズの目盛りを 1 段ずつ上げるだけにする。
-     前を広くあけてまとまりを分ける */
-  & :global(:is(h1, h2, h3, h4, h5, h6)) {
+  /* 見出しに共通の字の大きさと太さ。h2 から h4 の大きさは、下で決め直す。
+     返答の中の区切りなので、ページの題ほど大きくしない。
+     下の段は本文と同じか小さい字になるが、太さで見出しと分かる。 */
+  & :is(h2, h3, h4, h5, h6) {
     font-size: var(--font-size-15);
     font-weight: var(--font-weight-600);
     line-height: var(--line-height-body);
   }
 
-  /* 本文の行の高さのままだと、大きい字の上下が空きすぎる */
-  & :global(:is(h1, h2)) {
+  /* 本文の行の高さのままだと、本文以上の大きさの見出しは、上下が空きすぎる */
+  & :is(h2, h3, h4) {
     line-height: var(--line-height-150);
   }
 
-  & :global(h1) {
+  & h2 {
     font-size: var(--font-size-20);
   }
 
-  & :global(h2) {
+  & h3 {
     font-size: var(--font-size-18);
   }
 
-  & :global(h3) {
+  & h4 {
     font-size: var(--font-size-16);
   }
 
-  & > :global(*) + :global(:is(h1, h2, h3, h4, h5, h6)) {
+  /* 先頭でない見出しの前を 24px あけて、まとまりを分ける */
+  & > * + :is(h2, h3, h4, h5, h6) {
     margin-block-start: var(--spacing-24);
   }
 
-  & :global(strong) {
+  & strong {
     font-weight: var(--font-weight-700);
   }
 
-  & :global(:is(ul, ol)) {
+  & :is(ul, ol) {
     padding-inline-start: var(--spacing-24);
   }
 
-  & :global(ul) {
+  & ul {
     list-style-type: disc;
   }
 
-  & :global(ol) {
+  & ol {
     list-style-type: decimal;
   }
 
-  /* タスクはチェックの印が頭に付くので、黒丸を出さない。間を空けた箇条書きでは、印が段落の中に入る。
-     none でなく "" にして、Safari でも箇条書きとして読み上げさせる */
-  & :global(li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"])) {
+  /* チェックボックスの付いた項目（タスク）の黒丸を消す。
+     間を空けた箇条書きでは、チェックボックスが段落の中に入るので、両方を見る。
+     none でなく "" にして、Safari でも箇条書きとして読み上げさせる。 */
+  & li:has(> input[type="checkbox"], > p:first-child > input[type="checkbox"]) {
     list-style-type: "";
   }
 
-  /* タスクの印は押せないチェックボックスで、ブラウザの見た目のままだと灰色に薄まって見えない。
-     黒丸と同じく箇条書きの左の余白に浮かせ、折り返した行も字の頭をそろえる。高さは 1 行目の真ん中に置く */
-  & :global(input[type="checkbox"]) {
+  /* タスクのチェックボックスを自前で描き、黒丸と同じ左の余白の、1 行目の真ん中に置く。
+     押せないチェックボックスなので、ブラウザの見た目のままだと灰色に薄まって見えない。
+     余白に浮かせるのは、折り返した行も字の頭をそろえるため。 */
+  & input[type="checkbox"] {
     display: grid;
     place-content: center;
     float: inline-start;
@@ -110,31 +116,27 @@
     }
   }
 
-  & :global(li + li),
-  & :global(li > :is(ul, ol)),
-  & :global(li > * + *) {
+  /* 項目どうし・入れ子の箇条書きの前・項目の中の要素どうしの間を 4px あける */
+  & li + li,
+  & li > :is(ul, ol),
+  & li > * + * {
     margin-block-start: var(--spacing-4);
   }
 
-  & :global(blockquote) {
+  & blockquote {
     padding-inline-start: var(--spacing-12);
     border-inline-start: var(--border-width-edge) solid var(--rule-color);
     color: var(--color-muted-foreground);
   }
 
-  & :global(blockquote > * + *) {
+  /* 引用の中の要素どうしの間を、本文と同じ 12px あける */
+  & blockquote > * + * {
     margin-block-start: var(--spacing-12);
   }
 
-  /* 赤い字でリンクと分かるので、下線はマウスを乗せたときだけ引く */
-  & :global(a:any-link) {
-    color: var(--color-ai-chat-primary-text);
-
-    @media (hover: hover) {
-      &:hover {
-        text-decoration-line: underline;
-      }
-    }
+  /* 字の色を文と分けないので、下線が無いとリンクだと分からない */
+  & a:any-link {
+    text-decoration-line: underline;
 
     &:focus-visible {
       outline: var(--border-width-ring) solid var(--color-ring);
@@ -143,8 +145,9 @@
     }
   }
 
-  /* --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、コードの面が見えない */
-  & :global(:not(pre) > code) {
+  /* 文の中の短いコードに、薄い面を付ける。CodeBlock の中の code には当てない。
+     --color-muted のままだと、明るい配色で背景とほぼ同じ色になり、面が見えない。 */
+  & :not(pre) > code {
     padding-inline: var(--spacing-4);
     border-radius: var(--border-radius-4);
     background-color: color-mix(in oklab, var(--color-muted), var(--color-foreground) 8%);
@@ -153,37 +156,66 @@
     font-size: var(--font-size-13);
   }
 
-  & :global(a:any-link code) {
+  /* リンクの中のコードは、面を付けずにリンクの字の色で出す */
+  & a:any-link code {
     padding-inline: 0;
     background-color: transparent;
     color: inherit;
   }
 
-  & :global(table) {
+  & table {
     min-inline-size: 100%;
     border-collapse: collapse;
   }
 
   /* 列は余白で分け、行だけを線で区切る */
-  & :global(:is(th, td)) {
+  & :is(th, td) {
     padding-block: var(--spacing-8);
     padding-inline: var(--spacing-12);
     border-block-end: var(--border-width-frame) solid var(--rule-color);
     text-align: start;
   }
 
-  /* 見出しの行は面と線で分かるので、字は少しだけ太くする。
-     短い見出しが 1 字ずつ縦に崩れないよう折り返さず、狭ければ表ごと横に流す */
-  & :global(th) {
-    border-block-end: var(--border-width-frame) solid var(--color-ai-chat-primary);
+  /* 表の見出しの行に面を付け、折り返さずに出す。
+     面で見出しと分かるので、字は少しだけ太くする。
+     折り返すと短い見出しが 1 字ずつ縦に崩れるので、狭ければ表ごと横に流す。 */
+  & th {
     background-color: var(--color-muted);
     font-weight: var(--font-weight-500);
     white-space: nowrap;
   }
 
-  & :global(hr) {
+  & hr {
     border: none;
     border-block-start: var(--border-width-frame) solid var(--rule-color);
+  }
+
+  /* 返答が流れている印。最後の字のうしろに、点滅する四角を出す。
+     見出しや表の中でも前の字の大きさに合わせるので、トークンでなく em で書く。 */
+  & .streamingMark {
+    display: inline-block;
+    inline-size: 0.5em;
+    block-size: 1em;
+    /* 箇条書きの中の要素どうしの間が、印にも付かないようにする */
+    margin-block: 0;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.125em;
+    background-color: var(--color-foreground);
+
+    /* 強制配色のモードでは面の色が消えるので、印を字の色で描く */
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: blink 1200ms ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 
