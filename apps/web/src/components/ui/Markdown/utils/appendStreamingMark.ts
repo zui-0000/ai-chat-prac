@@ -22,6 +22,7 @@ const appendToInlineNodes = <T extends { children: InlineNode[] }>(node: T): T =
   children: [...node.children, STREAMING_MARK],
 });
 
+// 条件に合う最後の 1 つだけを置き換える
 const replaceLast = <T>(
   items: T[],
   isTarget: (item: T) => boolean,
@@ -31,6 +32,8 @@ const replaceLast = <T>(
   return items.map((item, index) => (index === lastIndex ? toNext(item) : item));
 };
 
+// isWritten で始まる関数は、もう中身が書かれているかを返す。
+// 返答の途中では、空の項目や空のセルが先に来るので、そこに印を付けないようにする。
 const isWrittenItem = (item: ListItemNode): boolean => item.children.some(isWrittenBlock);
 
 const isWrittenBlock = (node: BlockNode): boolean => {
@@ -51,6 +54,7 @@ const isWrittenRow = (cells: TableCellNode[]): boolean => cells.some(isWrittenCe
 const appendToRow = (cells: TableCellNode[]): TableCellNode[] =>
   replaceLast(cells, isWrittenCell, appendToInlineNodes);
 
+// まとまりの種類ごとに、最後の文の場所を探して印を足す。コードブロックと区切りの線には足さない
 const appendToBlock = (node: BlockNode): BlockNode => {
   switch (node.type) {
     case "paragraph":
@@ -76,10 +80,15 @@ const appendToBlock = (node: BlockNode): BlockNode => {
   }
 };
 
-// TanStack Markdown は、脚注を書いた場所に関係なく、文書の最後に集める
+// 印を付ける相手になる、中身の書かれた本文のまとまりかを返す。
+// TanStack Markdown は、脚注を書いた場所に関係なく文書の最後に集めるので、脚注は外す。
 const isWrittenBody = (node: BlockNode): boolean =>
   node.type !== "footnotes" && isWrittenBlock(node);
 
+/**
+ * 文書の最後の文のうしろに、返答が流れている印を足す。
+ * 印を文の外に置くと次の行に落ちるので、段落やセルの中に入れる。
+ */
 export const appendStreamingMark = (document: MarkdownDocument): MarkdownDocument => ({
   ...document,
   children: replaceLast(document.children, isWrittenBody, appendToBlock),
