@@ -14,7 +14,13 @@ if (import.meta.env.DEV) {
 
 const queryClient = new QueryClient();
 const atomStore = createStore();
-const router = createRouter({ routeTree, context: { queryClient, atomStore } });
+const router = createRouter({
+  routeTree,
+  context: { queryClient, atomStore },
+  // リンクの先読みを使い始めたときの備え。
+  // Router の先読みのキャッシュ（既定で 30 秒）が残っていると、データの鮮度を Query が決められない
+  defaultPreloadStaleTime: 0,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {
