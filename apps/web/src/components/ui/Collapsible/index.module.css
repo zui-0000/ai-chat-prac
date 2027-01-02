@@ -26,10 +26,11 @@
   transition: background-color 150ms ease-out;
 
   /* 見出しの行は、マウスを乗せると面を敷く。
-     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする。
+     左の帯で並ぶ ChatList の行と、同じ薄さにする */
   @media (hover: hover) {
     &:hover {
-      background-color: color-mix(in srgb, currentColor 10%, transparent);
+      background-color: color-mix(in srgb, currentColor 5%, transparent);
     }
   }
 
