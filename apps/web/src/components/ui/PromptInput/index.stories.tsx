@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { PaperclipIcon } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps } from "react";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
@@ -8,6 +8,8 @@ import { ChatMessage } from "~/components/ui/ChatMessage";
 import { IconButton } from "~/components/ui/IconButton";
 
 import * as PromptInput from ".";
+
+import styles from "./index.stories.module.css";
 
 const typingText = "TanStack Router で、パスのパラメータを型付きで読むにはどうすればいい？";
 
@@ -24,24 +26,6 @@ const longText = [
   "8. 前の画面に戻ったときのスクロールの位置",
   "9. ルートごとのテストの書き方",
 ].join("\n");
-
-// 置く場所だけを見せる枠
-// TODO: ここに入れる部品（返信先の引用・付けたファイル・モデルの選択）がまだ無いので、代わりに置く
-const renderPlaceholder = (label: string): ReactNode => (
-  <div
-    style={{
-      minInlineSize: 0,
-      padding: "var(--spacing-8) var(--spacing-12)",
-      border: "var(--border-width-frame) dashed var(--color-frame)",
-      borderRadius: "var(--border-radius-8)",
-      fontSize: "var(--font-size-14)",
-    }}
-  >
-    {label}
-  </div>
-);
-
-const textarea = <PromptInput.Textarea aria-label="メッセージ" placeholder="メッセージを書く" />;
 
 const meta = {
   title: "UI/PromptInput",
@@ -69,7 +53,7 @@ const meta = {
     onStop: fn(),
     children: (
       <>
-        {textarea}
+        <PromptInput.Textarea aria-label="メッセージ" placeholder="メッセージを書く" />
         <PromptInput.Footer>
           <PromptInput.Submit />
         </PromptInput.Footer>
@@ -121,18 +105,19 @@ export const WithAllParts: Story = {
     value: typingText,
     children: (
       <>
+        {/* TODO: ここに入れる部品（返信先の引用・付けたファイル・モデルの選択）がまだ無いので、枠だけを置く */}
         <PromptInput.Header>
-          {renderPlaceholder("返信先の引用")}
-          {renderPlaceholder("付けたファイル")}
+          <div className={styles.placeholder}>返信先の引用</div>
+          <div className={styles.placeholder}>付けたファイル</div>
         </PromptInput.Header>
-        {textarea}
+        <PromptInput.Textarea aria-label="メッセージ" placeholder="メッセージを書く" />
         <PromptInput.Footer>
           <PromptInput.Tools>
             <IconButton aria-label="ファイルを付ける">
               <PaperclipIcon />
             </IconButton>
           </PromptInput.Tools>
-          {renderPlaceholder("モデルの選択")}
+          <div className={styles.placeholder}>モデルの選択</div>
           <PromptInput.Submit />
         </PromptInput.Footer>
       </>
