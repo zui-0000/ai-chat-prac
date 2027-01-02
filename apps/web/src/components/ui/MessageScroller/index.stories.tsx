@@ -4,7 +4,7 @@ import { fn } from "storybook/test";
 
 import { ChatMessage } from "~/components/ui/ChatMessage";
 import { Markdown } from "~/components/ui/Markdown";
-import { PromptInput } from "~/components/ui/PromptInput";
+import * as PromptInput from "~/components/ui/PromptInput";
 
 import { MessageScroller } from ".";
 
@@ -199,15 +199,18 @@ export const WithPromptInput: Story = {
             padding: "0 var(--spacing-16) var(--spacing-16)",
           }}
         >
-          <PromptInput
-            aria-label="メッセージ"
-            placeholder="メッセージを書く"
+          <PromptInput.Root
             value=""
             isResponding={false}
             onValueChange={handleValueChange}
             onSubmit={handleSubmit}
             onStop={handleStop}
-          />
+          >
+            <PromptInput.Textarea aria-label="メッセージ" placeholder="メッセージを書く" />
+            <PromptInput.Footer>
+              <PromptInput.Submit />
+            </PromptInput.Footer>
+          </PromptInput.Root>
         </div>
       </div>
     ),
