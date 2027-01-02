@@ -123,7 +123,7 @@ export const Duration = (props: DurationProps) => (
   <span className={styles.duration}>
     {/* 末尾に空白を置く。読み上げで、続く時間とつながらないようにするため */}
     <span className={styles.visuallyHidden}>返答にかかった時間 </span>
-    {toDurationLabel(props.finishedAt.getTime() - props.startedAt.getTime())}
+    {toDurationLabel(props.startedAt, props.finishedAt)}
   </span>
 );
 

@@ -13,6 +13,7 @@ import {
   PencilIcon,
   Trash2Icon,
 } from "lucide-react";
+import { useState } from "react";
 
 import * as ChatList from ".";
 import { IconButton } from "../IconButton";
@@ -49,8 +50,8 @@ type Chat = {
   time: string;
   messageCount: number;
   isDone?: boolean;
-  // 最後の返答。`finishedAt` が無ければ返答中
-  reply: { startedAt: Date; finishedAt?: Date };
+  // 最後の返答。返答中なら、始めてからの秒だけを持つ
+  reply: { respondingSeconds: number } | { startedAt: Date; finishedAt: Date };
 };
 
 // 返答にかかった時間だけを決めた、終わった返答
@@ -59,13 +60,15 @@ const toFinishedReply = (seconds: number) => ({
   finishedAt: new Date(seconds * 1000),
 });
 
-// 始めてから `seconds` 秒たった、返答中の返答
-const toRespondingReply = (seconds: number) => ({
-  startedAt: new Date(Date.now() - seconds * 1000),
-});
+// 始めてから `seconds` 秒たった、返答中の表示。
+// 始めた時刻は描いたときに作る。ファイルを読んだときに作ると、あとで開いた見本ほど時間が進んで出るため
+const RespondingFor = ({ seconds }: { seconds: number }) => {
+  const [startedAt] = useState(() => new Date(Date.now() - seconds * 1000));
+  return <ChatList.Responding startedAt={startedAt} />;
+};
 
 const CHATS: Chat[] = [
-  { name: "週末の旅行の計画", time: "たった今", messageCount: 8, reply: toRespondingReply(17) },
+  { name: "週末の旅行の計画", time: "たった今", messageCount: 8, reply: { respondingSeconds: 17 } },
   { name: "TypeScript の型の質問", time: "1時間前", messageCount: 8, reply: toFinishedReply(42) },
   { name: "1 週間の献立を考える", time: "昨日", messageCount: 3, reply: toFinishedReply(180) },
   { name: "英語のメールを直す", time: "3日前", messageCount: 5, reply: toFinishedReply(28) },
@@ -92,11 +95,11 @@ const MANY_CHATS: Chat[] = Array.from({ length: 40 }, (_, index) => ({
   reply: toFinishedReply((index % 5) * 40 + 20),
 }));
 
-const toDuration = ({ startedAt, finishedAt }: Chat["reply"]) =>
-  finishedAt === undefined ? (
-    <ChatList.Responding startedAt={startedAt} />
+const toDuration = (reply: Chat["reply"]) =>
+  "respondingSeconds" in reply ? (
+    <RespondingFor seconds={reply.respondingSeconds} />
   ) : (
-    <ChatList.Duration startedAt={startedAt} finishedAt={finishedAt} />
+    <ChatList.Duration startedAt={reply.startedAt} finishedAt={reply.finishedAt} />
   );
 
 const ChatMeta = ({ chat }: { chat: Chat }) => (
@@ -208,7 +211,7 @@ export const LongName: Story = {
           name: "とても長い会話の名前は、1 行に収まらないので末尾を切る",
           time: "12分前",
           messageCount: 2,
-          reply: toRespondingReply(3905),
+          reply: { respondingSeconds: 3905 },
         }}
       />
       <ChatItemWithoutRouter

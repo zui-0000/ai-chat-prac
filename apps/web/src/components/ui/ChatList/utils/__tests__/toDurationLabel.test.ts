@@ -16,6 +16,9 @@ describe("toDurationLabel", () => {
     ${"ちょうど 1 時間"}      | ${3_600_000} | ${"1時間"}
     ${"1 時間 5 分"}          | ${3_900_000} | ${"1時間5分"}
   `("「$case」の場合、$expected を返すこと", ({ milliseconds, expected }: ToDurationLabelCase) => {
-    expect(toDurationLabel(milliseconds)).toBe(expected);
+    const startedAt = new Date(10_000);
+    const finishedAt = new Date(startedAt.getTime() + milliseconds);
+
+    expect(toDurationLabel(startedAt, finishedAt)).toBe(expected);
   });
 });
