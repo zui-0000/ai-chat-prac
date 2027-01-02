@@ -65,6 +65,7 @@ export default defineConfig({
       "react/static-components": "error",
       "react/unsupported-syntax": "error",
       "react/use-memo": "error",
+      "typescript/no-deprecated": "error",
       "vite-plus/prefer-vite-plus-imports": "error",
       "vitest/prefer-strict-equal": "error",
       "vitest/prefer-to-be": "error",
