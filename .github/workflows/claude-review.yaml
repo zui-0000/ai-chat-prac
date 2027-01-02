@@ -86,7 +86,7 @@ jobs:
     name: review
     needs: review-start
     runs-on: ubuntu-latest
-    # ジョブの時間切れは取り消しの扱いになり、PR に知らせが出ないので、時間のかかるステップを先に時間切れで落とす
+    # ジョブの時間切れは取り消しの扱いになり、結果が投稿されないので、時間のかかるステップを先に時間切れで落とす
     timeout-minutes: 40
     environment:
       name: claude
@@ -184,7 +184,6 @@ jobs:
     permissions: {}
     outputs:
       reported: ${{ steps.post.outputs.reported }}
-      approved: ${{ steps.post.outputs.approved }}
     steps:
       - name: スクリプトを取り出す
         timeout-minutes: 5
@@ -226,7 +225,7 @@ jobs:
   # App のトークンを作れなかったときにも動くように、GITHUB_TOKEN を使う
   finish:
     name: finish
-    needs: [review-start, review-post]
+    needs: [review-start, review, review-post]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -235,17 +234,23 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      # workflow_dispatch の実行は PR の Checks に出ないので、知らせないと、失敗に気づけない
+      # workflow_dispatch の実行は PR の Checks に出ないので、知らせないと、失敗に気づけない。ジョブの時間切れは結果が cancelled になる
       - name: レビューを終えられなかったことを PR に知らせる
-        if: ${{ contains(needs.*.result, 'failure') && needs.review-post.outputs.reported != 'true' }}
+        if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && needs.review-post.outputs.reported != 'true' }}
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: gh pr comment "$PR" --repo "$REPO" --body "レビューを終えられませんでした。[Actions のログ]($RUN_URL)を確かめてください。"
 
-      # 付いたままのラベルは、貼り直しても labeled のイベントが起きない
-      - name: 承認しなかったときに claude-re-review のラベルを外す
-        if: ${{ always() && env.MODE == 're-review' && needs.review-post.outputs.approved != 'true' }}
-        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/claude-re-review" --silent || echo "::warning::ラベルを外せなかった"
+      # ラベルは依頼の印なので、成功・失敗・時間切れのどれでも外す。付いたままだと、もう一度貼っても labeled のイベントが起きない。
+      # ラベルの名前は claude-review-label.yaml の条件とそろえる。別のラベルを貼って前の実行を取り消すと、前のラベルが残るので、2 つとも見る。
+      # この実行が取り消されたときは、あとから頼んだ分のラベルを消さないように残す
+      - name: ボットを呼ぶラベルを外す
+        if: ${{ !cancelled() }}
+        run: |
+          labels="$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name | select(. == "bot:review" or . == "bot:re-review")')" || echo "::warning::ラベルを読めなかった"
+          for label in $labels; do
+            gh api -X DELETE "repos/$REPO/issues/$PR/labels/$label" --silent || echo "::warning::ラベルを外せなかった"
+          done
 
       - name: レビュー中のコメントを消す
         if: ${{ always() && needs.review-start.outputs.comment-id != '' }}
