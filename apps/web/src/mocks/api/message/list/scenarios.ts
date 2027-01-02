@@ -4,7 +4,10 @@ import { os } from "~/mocks/utils/orpcImplementer";
 
 import type { handler } from "./handler";
 
-// この API のシナリオだけを書ける。別の API の実装を入れると型エラーになる
+/**
+ * message.list のシナリオの一覧。
+ * 別の API の実装を入れると型エラーになる
+ */
 export const scenarios = {
   // 長い一覧の見た目を確かめる
   many: os.message.list.handler(() =>

@@ -19,7 +19,10 @@ const selectedScenario = () => {
   return [scenarios[requested]];
 };
 
-// 画面用の入口。開発サーバーのときだけ main.tsx が動的 import で読むので、本番のバンドルには入らない
+/**
+ * 画面用の Mock を起動する。
+ * 開発サーバーのときだけ main.tsx が動的 import で読むので、本番のバンドルには入らない
+ */
 export const startMocking = async () => {
   network.configure({
     // 上書きを前に置く。MSW は前のハンドラを優先する

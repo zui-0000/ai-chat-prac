@@ -1,4 +1,5 @@
-/* 返事をもらうまで後ろを操作できないことを、後ろを暗く覆って見せる */
+/* 後ろを暗く覆う。
+   返事をもらうまで後ろを操作できないことを見せるため */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -27,7 +28,8 @@
   overscroll-behavior: contain;
 }
 
-/* 重なりは影でなく、重なる面の色と線で見せる。線は、フォームの入力欄と同じ色にする */
+/* ダイアログの面と線。
+   重なりは影でなく、重なる面の色と線で見せる。線は、フォームの入力欄と同じ色にする */
 .popup {
   display: flex;
   flex-direction: column;
@@ -67,6 +69,7 @@
   }
 }
 
+/* ダイアログの外を押したときに、1 回弾ませる */
 @keyframes nudge {
   40% {
     scale: 1.03;
@@ -77,6 +80,7 @@
   }
 }
 
+/* 弾ませる代わりに出す、フォーカスの輪 */
 @keyframes nudgeRing {
   from,
   to {
@@ -85,9 +89,9 @@
   }
 }
 
-/* 暗い面の上の太字は、にじんで実際より太く見えるので、ほかの見出しより一段細くする */
 .title {
   font-size: var(--font-size-18);
+  /* 暗い面の上の太字は、にじんで実際より太く見えるので、ほかの見出しより一段細くする */
   font-weight: var(--font-weight-600);
   line-height: var(--line-height-150);
 }
@@ -97,7 +101,8 @@
   line-height: var(--line-height-body);
 }
 
-/* ボタンの幅は、アイコンの有無で変わる。並べたときにそろって見えるよう、広いほうに合わせる */
+/* ボタンを右に寄せ、同じ幅で並べる。
+   幅はアイコンの有無で変わるので、そろって見えるよう広いほうに合わせる */
 .actions {
   display: grid;
   grid-auto-columns: 1fr;

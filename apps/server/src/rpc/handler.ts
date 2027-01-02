@@ -4,7 +4,8 @@ import { HttpMethod } from "@/contract";
 
 type Router = ConstructorParameters<typeof RPCHandler>[0];
 
-// 契約で使うメソッド。受け口（middleware/01.rpc.ts）にはどのメソッドも届くので、ここで絞る
+// 受け付けるメソッドの一覧。
+// 契約で使うものだけを並べる。受け口（middleware/01.rpc.ts）にはどのメソッドも届くので、ここで絞る
 const ALLOWED_METHODS: readonly string[] = [
   HttpMethod.GET,
   HttpMethod.POST,
@@ -26,8 +27,11 @@ const isCrossSiteWrite = (request: Request) => {
   return origin !== null && origin !== new URL(request.url).origin;
 };
 
-// /rpc に来たリクエストを oRPC に渡す関数を作る。router にない手続きなら undefined を返す。
-// RPCHandler の StrictGetMethodPlugin は最初から入っていて、契約で GET の印を付けた手続きだけを GET で呼べる
+/**
+ * /rpc に来たリクエストを oRPC に渡す関数を作る。
+ * 作った関数は、router にない手続きなら undefined を返す。
+ * RPCHandler の StrictGetMethodPlugin は最初から入っていて、契約で GET の印を付けた手続きだけを GET で呼べる
+ */
 export const createRpcFetch = (router: Router) => {
   const handler = new RPCHandler(router);
 

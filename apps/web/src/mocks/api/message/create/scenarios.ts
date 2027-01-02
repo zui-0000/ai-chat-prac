@@ -4,7 +4,10 @@ import { os } from "~/mocks/utils/orpcImplementer";
 
 import type { handler } from "./handler";
 
-// この API のシナリオだけを書ける。別の API の実装を入れると型エラーになる
+/**
+ * message.create のシナリオの一覧。
+ * 別の API の実装を入れると型エラーになる
+ */
 export const scenarios = {
   error: os.message.create.handler(() => {
     throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "メッセージを保存できませんでした" });

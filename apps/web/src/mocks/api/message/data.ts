@@ -2,7 +2,8 @@ import type { ContractOutputs } from "@/contract";
 
 type Messages = ContractOutputs["message"]["list"];
 
-// message.list と message.create が使う保管。メモリの中に持つので、画面を読み直すと空に戻る
+// message.list と message.create が使う保管。
+// メモリの中に持つので、画面を読み直すと空に戻る
 let messages: Messages = [];
 let nextId = 1;
 
@@ -14,7 +15,7 @@ export const addMessage = (text: string): ContractOutputs["message"]["create"] =
   return message;
 };
 
-// テストごとに空に戻す（api/reset.ts から呼ぶ）
+/** 発言の保管を空に戻す */
 export const resetMessages = () => {
   messages = [];
   nextId = 1;

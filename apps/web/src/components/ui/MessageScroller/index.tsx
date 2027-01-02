@@ -12,6 +12,7 @@ import styles from "./index.module.css";
 
 const SCROLL_TO_END_LABEL = "一番下へ移る";
 
+// MessageScroller の props。
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type MessageScrollerProps = {
   /** スクロール領域の名前（「発言」など）。読み上げで、どのスクロール領域かを伝える */

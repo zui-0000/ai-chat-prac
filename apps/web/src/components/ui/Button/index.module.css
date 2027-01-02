@@ -43,7 +43,10 @@
   }
 }
 
-/* どの種類も、タッチの端末では指を離したあとも hover が残るので、hover の色はマウスのときだけにし、押している間は :active で変える */
+/* 種類ごとの色。
+   タッチの端末では指を離したあとも hover が残るので、どの種類も hover の色はマウスのときだけにし、押している間は :active で変える */
+
+/* 主な操作のボタンの色 */
 .button[data-variant="primary"] {
   background-color: var(--color-ai-chat-primary-fill);
   color: var(--color-ai-chat-primary-fill-foreground);
@@ -59,7 +62,8 @@
   }
 }
 
-/* マウスを乗せたときの面を --color-muted にすると、暗い配色では --color-secondary と同じ色で変わらないので、字の色を重ねて作る。
+/* ふつうのボタンの色。
+   マウスを乗せたときの面を --color-muted にすると、暗い配色では --color-secondary と同じ色で変わらないので、字の色を重ねて作る。
    暗い配色では、線とボタンの面の差が 3:1 に届かないが、ボタンを置く面（土台・card・popover）とは 3:1 以上あるので、形は見える */
 .button[data-variant="default"] {
   border-color: var(--color-outline);
@@ -77,7 +81,8 @@
   }
 }
 
-/* マウスを乗せたときと押している間に敷く赤は、10% にすると明るい配色で字と面の差が 4.5:1 に届かないので、どちらも 8% にする */
+/* 取り消せない操作のボタンの色。
+   マウスを乗せたときと押している間に敷く赤は、10% にすると明るい配色で字と面の差が 4.5:1 に届かないので、どちらも 8% にする */
 .button[data-variant="destructive"] {
   border-color: var(--color-error);
   background-color: transparent;

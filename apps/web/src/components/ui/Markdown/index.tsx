@@ -58,6 +58,7 @@ const components = {
   [STREAMING_MARK_TAG_NAME]: () => <span className={styles.streamingMark} />,
 } satisfies MarkdownComponents;
 
+// Markdown の props。
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type MarkdownProps = {
   /** 描く Markdown の文字（AI の返答など）。流れている途中の文字をそのまま渡してよい。HTML は字のまま出し、画像は代わりの文字にする */

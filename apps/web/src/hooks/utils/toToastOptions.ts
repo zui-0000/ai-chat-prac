@@ -1,4 +1,7 @@
-// エラーは、消えると読み落とすので閉じるまで残し、読み上げも割り込ませる。使う側で変えられないよう、timeout と priority は受け取らない
+/**
+ * トーストを出すときに、呼ぶ側が指定する値。
+ * エラーは、消えると読み落とすので閉じるまで残し、読み上げも割り込ませる。使う側で変えられないよう、timeout と priority は受け取らない
+ */
 export type ToastOptions = {
   /** 同じ id で出し直すと、増やさずに中身を差し替える */
   id?: string;
@@ -12,8 +15,11 @@ export type ToastOptions = {
   action?: { label: string; onClick: () => void };
 };
 
-// 同じ id で出し直すと、Base UI は前の値に重ねるので、省いた値も undefined で渡して前の値を消す。
-// Base UI は操作のボタンを押しても閉じないので、先に閉じてから操作を呼ぶ（あとで閉じると、操作の中で同じ id で出し直したものまで閉じる）
+/**
+ * ToastOptions を、Base UI のトーストに渡す値にする。
+ * 同じ id で出し直すと、Base UI は前の値に重ねるので、省いた値も undefined で渡して前の値を消す。
+ * Base UI は操作のボタンを押しても閉じないので、先に閉じてから操作を呼ぶ（あとで閉じると、操作の中で同じ id で出し直したものまで閉じる）
+ */
 export const toToastOptions = (
   { id, type = "default", title, description, action }: ToastOptions,
   close: () => void,

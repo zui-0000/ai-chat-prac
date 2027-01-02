@@ -3,12 +3,15 @@ import type { ComponentProps, ReactElement } from "react";
 
 import styles from "./index.module.css";
 
+// className・style・render を外した props の型。
+// render で別の要素に替えると、そこから className と style も渡せてしまうので、一緒に外す
 type Without<T> = Omit<T, "className" | "style" | "render">;
 
 export const Provider = BaseTooltip.Provider;
 
 export const Root = BaseTooltip.Root;
 
+// Trigger の props。
 // 省くと Base UI が button を描き、IconButton を中に置くとボタンが入れ子になるので、押す部品を render で必ず渡させる
 type TriggerProps = Without<ComponentProps<typeof BaseTooltip.Trigger>> & {
   /** 押す部品を 1 つ（`<IconButton aria-label="コピーする">` など）。ツールチップと同じ言葉の名前を付けておく */

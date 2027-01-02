@@ -5,6 +5,7 @@ import { os } from "./os";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** 契約のすべての手続きの実装を集める */
 export const router = os.router({
   message: {
     list: os.message.list.handler(async () => db.select().from(messages)),

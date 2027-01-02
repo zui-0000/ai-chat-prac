@@ -41,6 +41,7 @@ type ItemProps = {
 
 export const Item = (props: ItemProps) => <li className={styles.item}>{props.children}</li>;
 
+// Link の props。
 // 画面を移るには、ルーターのリンクで描かないと、ページを読み込み直してしまう。省くと素の a を描くので、render で必ず渡させる
 type LinkProps = {
   /** TanStack Router の `Link` を 1 つ（`<Link to="/chats/$chatId" params={{ chatId }} />`）。開いている会話には、`Link` が `aria-current="page"` を付ける */

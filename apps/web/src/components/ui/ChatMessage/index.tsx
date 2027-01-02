@@ -8,6 +8,7 @@ import { formatHhMm } from "~/utils/formatTime";
 
 import styles from "./index.module.css";
 
+// ChatMessage の props。
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
 type ChatMessageProps = {
   /** 送った日時。時と分だけを出す */

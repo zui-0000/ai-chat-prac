@@ -20,7 +20,7 @@ const SAMPLE_TEXT = "AI チャット Chat 0123";
 const LINE_HEIGHT_TEXT =
   "行の高さの見本。長い文章を折り返したとき、行と行の間がどれくらいあくかを見る。";
 
-// トークンの値（var(--名前)）を、種類ごとに見本のどの性質へ当てるかを決める
+/** トークンの値（var(--名前)）を、種類ごとに見本のどの性質へ当てるかを決める */
 export const toScalePreview = (
   kind: ScaleKind,
   value: string,
