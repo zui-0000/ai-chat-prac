@@ -241,8 +241,10 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: gh pr comment "$PR" --repo "$REPO" --body "レビューを終えられませんでした。[Actions のログ]($RUN_URL)を確かめてください。"
 
-      # ラベルは依頼の印なので、結果に関係なく外す。付いたままだと、もう一度貼っても labeled のイベントが起きない。
-      # 取り消されたときは、あとから頼んだ分のラベルを消さないように残す
+      # ラベルは依頼の印なので、レビューが成功しても失敗しても外す。付いたままだと、もう一度貼っても labeled のイベントが起きない。
+      # ラベルの名前は「bot:」に mode を付けたもの（claude-review-label.yaml の条件とそろえる）。
+      # この実行が取り消されたときは、あとから頼んだ分のラベルを消さないように残す。残ったら、手で外して貼り直す。
+      # cancelled() は実行の取り消しだけを見るので、ジョブの時間切れは needs の結果で見る
       - name: ボットを呼ぶラベルを外す
         if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
         run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/bot:$MODE" --silent || echo "::warning::ラベルを外せなかった"
