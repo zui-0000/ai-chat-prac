@@ -28,11 +28,6 @@
    * TODO: まだ使っている部品があるので残す。新しい部品では使わず、使う部品が無くなったら消す
    * ------------------------------------------------------------ */
 
-  --color-ai-chat-primary: light-dark(
-    var(--color-primitive-red-600),
-    var(--color-primitive-red-500)
-  );
-  --color-ai-chat-secondary: var(--color-primitive-orange-400);
   --color-ai-chat-accent: light-dark(
     var(--color-primitive-green-600),
     var(--color-primitive-green-400)
@@ -55,7 +50,7 @@
   /* TODO: 使う部品がまだ無い。Figma とそろえるために先に置いた */
   --color-sidebar: light-dark(var(--color-primitive-gray-25), var(--color-primitive-gray-975));
 
-  /* ふつうのボタンの面。前の配色の --color-ai-chat-secondary とは別の色 */
+  /* ふつうのボタンの面 */
   --color-secondary: light-dark(var(--color-primitive-white), var(--color-primitive-gray-850));
 
   --color-muted: light-dark(var(--color-primitive-gray-75), var(--color-primitive-gray-850));
