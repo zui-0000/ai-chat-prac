@@ -1,6 +1,6 @@
 import { SendIcon, SquareIcon } from "lucide-react";
 import { createContext, use, useRef } from "react";
-import type { FormEvent, KeyboardEvent, MouseEvent, ReactNode, RefObject } from "react";
+import type { KeyboardEvent, MouseEvent, ReactNode, RefObject, SubmitEvent } from "react";
 
 import { IconButton } from "~/components/ui/IconButton";
 
@@ -61,7 +61,7 @@ export const Root = ({ isResponding = false, ...props }: RootProps) => {
     if (isBlankAreaTarget(event.target)) textareaRef.current?.focus();
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSendable) props.onSubmit();
   };
