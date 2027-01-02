@@ -36,8 +36,8 @@ import * as ChatListStories from "./index.stories";
 ## 返答の時間
 
 - 名前の右（`ChatList.Link` の `duration`）に、最後の返答の時間を出す。まだ返答が無い会話には渡さない
-- 返答を作っている途中の会話は、`ChatList.Responding` を置く。回るアイコンと、始めてからの時間が 1 秒ごとに進み、ほかの行と見分けられる。読み上げは「返答中」だけで、進む時間は読まない
-- 返答が終わった会話（止めた・失敗したときも）は、`ChatList.Duration` を置く。1 分からは分にまとめる
+- 返答を作っている途中の会話は、`ChatList.Responding` を置く。回るアイコンと、1 秒ごとに進む「始めてからの時間」で、ほかの行と見分けられる。読み上げは「返答中」だけで、進む時間は読まない
+- 返答が終わった会話（止めた・失敗したときも）は、`ChatList.Duration` を置く。かかった時間は秒まで読まなくてよいので、1 分からは分にまとめる
 
 <Canvas of={ChatListStories.States} />
 

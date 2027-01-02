@@ -105,7 +105,7 @@ export const Responding = (props: RespondingProps) => {
   return (
     <span className={styles.duration}>
       <LoaderCircleIcon className={styles.spinner} />
-      {/* 進んでいる時間は、変わるたびに読み上げの名前が変わらないように、読ませない */}
+      {/* 進んでいる時間は読ませない。読ませると、1 秒ごとに読み上げの名前が変わるため */}
       <span aria-hidden="true">{toElapsedLabel(elapsedSeconds)}</span>
       <span className={styles.visuallyHidden}>返答中</span>
     </span>
@@ -121,6 +121,7 @@ type DurationProps = {
 
 export const Duration = (props: DurationProps) => (
   <span className={styles.duration}>
+    {/* 末尾に空白を置く。読み上げで、続く時間とつながらないようにするため */}
     <span className={styles.visuallyHidden}>返答にかかった時間 </span>
     {toDurationLabel(props.finishedAt.getTime() - props.startedAt.getTime())}
   </span>
@@ -144,6 +145,7 @@ type TimeProps = {
 export const Time = (props: TimeProps) => (
   <span>
     {props.statusIcon ?? <ClockIcon />}
+    {/* 末尾に空白を置く。読み上げで、続く字とつながらないようにするため */}
     {props.statusLabel !== undefined && (
       <span className={styles.visuallyHidden}>{props.statusLabel} </span>
     )}
