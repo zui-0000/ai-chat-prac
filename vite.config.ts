@@ -65,6 +65,7 @@ export default defineConfig({
       "react/static-components": "error",
       "react/unsupported-syntax": "error",
       "react/use-memo": "error",
+      // 型の情報で非推奨を見分けるので、下の options の typeAware が要る
       "typescript/no-deprecated": "error",
       "vite-plus/prefer-vite-plus-imports": "error",
       "vitest/prefer-strict-equal": "error",
