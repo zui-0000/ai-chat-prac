@@ -184,7 +184,6 @@ jobs:
     permissions: {}
     outputs:
       reported: ${{ steps.post.outputs.reported }}
-      approved: ${{ steps.post.outputs.approved }}
     steps:
       - name: スクリプトを取り出す
         timeout-minutes: 5
@@ -226,7 +225,7 @@ jobs:
   # App のトークンを作れなかったときにも動くように、GITHUB_TOKEN を使う
   finish:
     name: finish
-    needs: [review-start, review-post]
+    needs: [review-start, review, review-post]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
@@ -242,10 +241,11 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: gh pr comment "$PR" --repo "$REPO" --body "レビューを終えられませんでした。[Actions のログ]($RUN_URL)を確かめてください。"
 
-      # 付いたままのラベルは、貼り直しても labeled のイベントが起きない
-      - name: 承認しなかったときに claude-re-review のラベルを外す
-        if: ${{ always() && env.MODE == 're-review' && needs.review-post.outputs.approved != 'true' }}
-        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/claude-re-review" --silent || echo "::warning::ラベルを外せなかった"
+      # ラベルは依頼の印なので、結果に関係なく外す。付いたままだと、もう一度貼っても labeled のイベントが起きない。
+      # 取り消されたときは、あとから頼んだ分のラベルを消さないように残す
+      - name: ボットを呼ぶラベルを外す
+        if: ${{ !cancelled() && !contains(needs.*.result, 'cancelled') }}
+        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/bot:$MODE" --silent || echo "::warning::ラベルを外せなかった"
 
       - name: レビュー中のコメントを消す
         if: ${{ always() && needs.review-start.outputs.comment-id != '' }}
