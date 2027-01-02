@@ -13,12 +13,23 @@ import * as PromptInputStories from "./index.stories";
 ## いつ使うか
 
 - チャットの画面で、メッセージを書く欄として 1 つだけ置く
-- フォームの複数行の入力欄には使わない。この部品は Enter で送り、画面で 1 つだけ光るため
+- フォームの複数行の入力欄には使わない。この部品は Enter で送るため
 - 1 行の入力欄は Input を使う
+
+## 組み立て
+
+- `import * as PromptInput` で読み、`PromptInput.Root` の中に `PromptInput.Textarea` と `PromptInput.Footer` を置く。`PromptInput.Footer` には `PromptInput.Submit` を最後に置く
+- 書く欄の上に置くものは `PromptInput.Header` に入れる。返信先の引用、付けたファイルの順に渡す
+- 下の段の左に置く操作（ファイルを付けるなど）は `PromptInput.Tools` に入れる。右に置くもの（モデルの選択など）は、`PromptInput.Submit` の前にそのまま置く
+- 狭いときも並びは変えない。右に置く部品は、幅が足りないときに縮むように作る
+
+次の見本の点線の枠は、まだ無い部品の置き場所を見せる仮のもの。
+
+<Canvas of={PromptInputStories.WithAllParts} />
 
 ## 名前
 
-- 読み上げる名前を `aria-label` で必ず付ける（「メッセージ」など）
+- 読み上げる名前を `PromptInput.Textarea` の `aria-label` で必ず付ける（「メッセージ」など）
 - 案内の文字（`placeholder`）を、名前の代わりにしない。書き始めると消える
 
 ## 送る
@@ -27,7 +38,7 @@ import * as PromptInputStories from "./index.stories";
 - 日本語などの変換を確定する Enter では送らない
 - 送るボタンでも送れる。キーボードを使わない人のために、ボタンは外さない
 - 空白だけのときは、送るボタンを押せない見た目にし、Enter でも送らない
-- 書いた文は使う側が持つ（`value` と `onValueChange`）。送ったあとに空へ戻すのも、使う側が決める
+- 書いた文は使う側が持つ（`PromptInput.Root` の `value` と `onValueChange`）。送ったあとに空へ戻すのも、使う側が決める
 
 ## 返答の途中
 
@@ -39,9 +50,9 @@ import * as PromptInputStories from "./index.stories";
 
 ## 伸び方
 
-- 書く欄は入力欄の幅いっぱいに広がり、ボタンはその下の段の右に置く
+- 書く欄は入力欄の幅いっぱいに広がり、送るボタンはその下の段の右に置く
 - 書く欄は 2 行ぶんの高さから始まり、書いた量に合わせて縦に伸び、8 行で止まる。それより長いと、欄の中でスクロールする
-- 入力欄の余白や下の段の空きを押しても、書く欄に入る
+- 入力欄の余白や下の段の空きを押しても、書く欄に入る。中に置いた部品を押したときは、その部品の動きのままになる
 - 幅は、置いた親いっぱいに広がる
 
 <Canvas of={PromptInputStories.LongText} />

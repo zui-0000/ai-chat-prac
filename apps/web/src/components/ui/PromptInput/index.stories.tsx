@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { ComponentProps } from "react";
+import { PaperclipIcon } from "lucide-react";
+import type { ComponentProps, ReactNode } from "react";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
 import { ChatMessage } from "~/components/ui/ChatMessage";
+import { IconButton } from "~/components/ui/IconButton";
 
-import { PromptInput } from ".";
+import * as PromptInput from ".";
 
 const typingText = "TanStack Router で、パスのパラメータを型付きで読むにはどうすればいい？";
 
@@ -23,10 +25,35 @@ const longText = [
   "9. ルートごとのテストの書き方",
 ].join("\n");
 
+// 置く場所だけを見せる枠
+// TODO: ここに入れる部品（返信先の引用・付けたファイル・モデルの選択）がまだ無いので、代わりに置く
+const renderPlaceholder = (label: string): ReactNode => (
+  <div
+    style={{
+      minInlineSize: 0,
+      padding: "var(--spacing-8) var(--spacing-12)",
+      border: "var(--border-width-frame) dashed var(--color-frame)",
+      borderRadius: "var(--border-radius-8)",
+      fontSize: "var(--font-size-14)",
+    }}
+  >
+    {label}
+  </div>
+);
+
+const textarea = <PromptInput.Textarea aria-label="メッセージ" placeholder="メッセージを書く" />;
+
 const meta = {
   title: "UI/PromptInput",
   tags: ["autodocs"],
-  component: PromptInput,
+  component: PromptInput.Root,
+  subcomponents: {
+    "PromptInput.Header": PromptInput.Header,
+    "PromptInput.Textarea": PromptInput.Textarea,
+    "PromptInput.Footer": PromptInput.Footer,
+    "PromptInput.Tools": PromptInput.Tools,
+    "PromptInput.Submit": PromptInput.Submit,
+  },
   decorators: [
     (Story) => (
       <div style={{ maxInlineSize: "var(--size-message-column)" }}>
@@ -35,18 +62,25 @@ const meta = {
     ),
   ],
   args: {
-    "aria-label": "メッセージ",
-    placeholder: "メッセージを書く",
     value: "",
     isResponding: false,
     onValueChange: fn(),
     onSubmit: fn(),
     onStop: fn(),
+    children: (
+      <>
+        {textarea}
+        <PromptInput.Footer>
+          <PromptInput.Submit />
+        </PromptInput.Footer>
+      </>
+    ),
   },
+  argTypes: { children: { control: false } },
   render: function RenderControlled(args) {
-    const [, updateArgs] = useArgs<ComponentProps<typeof PromptInput>>();
+    const [, updateArgs] = useArgs<ComponentProps<typeof PromptInput.Root>>();
     return (
-      <PromptInput
+      <PromptInput.Root
         {...args}
         onValueChange={(value) => {
           args.onValueChange(value);
@@ -63,7 +97,7 @@ const meta = {
       />
     );
   },
-} satisfies Meta<typeof PromptInput>;
+} satisfies Meta<typeof PromptInput.Root>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -80,6 +114,30 @@ export const Responding: Story = {
 
 export const LongText: Story = {
   args: { value: longText },
+};
+
+export const WithAllParts: Story = {
+  args: {
+    value: typingText,
+    children: (
+      <>
+        <PromptInput.Header>
+          {renderPlaceholder("返信先の引用")}
+          {renderPlaceholder("付けたファイル")}
+        </PromptInput.Header>
+        {textarea}
+        <PromptInput.Footer>
+          <PromptInput.Tools>
+            <IconButton aria-label="ファイルを付ける">
+              <PaperclipIcon />
+            </IconButton>
+          </PromptInput.Tools>
+          {renderPlaceholder("モデルの選択")}
+          <PromptInput.Submit />
+        </PromptInput.Footer>
+      </>
+    ),
+  },
 };
 
 const sentAt = new Date(2026, 11, 7, 6, 8);

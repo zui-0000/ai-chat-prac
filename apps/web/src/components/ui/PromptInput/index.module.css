@@ -1,4 +1,4 @@
-.promptInput {
+.root {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-8);
@@ -7,38 +7,31 @@
   padding: var(--spacing-12);
   padding-block-start: var(--spacing-20);
   padding-inline-start: var(--spacing-20);
-  border: var(--border-width-frame) solid var(--color-frame);
-  border-block-start-width: var(--border-width-edge);
+  border: var(--border-width-frame) solid var(--color-outline);
   border-radius: var(--border-radius-12);
-  /* 裏を発言が流れても透けないように、混ぜた色も不透明にする */
-  background: linear-gradient(
-    color-mix(in srgb, var(--color-ai-chat-primary) 8%, var(--color-card)),
-    var(--color-card) 60%
-  );
-  --edge-highlight: inset 0 var(--border-width-frame) 0
-    color-mix(in srgb, var(--color-ai-chat-secondary) 50%, transparent);
-
-  box-shadow: var(--edge-highlight), var(--elevation-glow);
-  transition: box-shadow 150ms ease-out;
+  /* 裏を発言が流れても透けないように、面を塗る */
+  background-color: var(--color-background);
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
   /* 入力欄の余白を押しても、書く欄に入る */
   cursor: text;
 
-  /* 書く欄にフォーカスがある間は、光を強めて見せる。
+  /* 書く欄にフォーカスがある間は、線を濃くし、影を付ける。
      書いている間はずっとフォーカスがあるので、濃い輪にしない */
   &:has(.textarea:focus-visible) {
-    --edge-highlight: inset 0 var(--border-width-frame) 0
-      color-mix(in srgb, var(--color-ai-chat-secondary) 70%, transparent);
-
+    border-color: var(--color-frame);
     /* 強制配色のモードでは影が消え、透明の輪が見える色で描かれる */
     outline: var(--border-width-ring) solid transparent;
     outline-offset: var(--border-width-ring);
-    box-shadow:
-      var(--edge-highlight),
-      0 0 0 var(--border-width-frame)
-        color-mix(in srgb, var(--color-ai-chat-primary) 55%, transparent),
-      0 0 18px color-mix(in srgb, var(--color-ai-chat-primary) 45%, transparent),
-      0 10px 36px color-mix(in srgb, var(--color-ai-chat-primary) 35%, transparent);
+    box-shadow: var(--elevation-focus);
   }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
 }
 
 .textarea {
@@ -62,7 +55,7 @@
     opacity: 1;
   }
 
-  /* フォーカスは、入力欄の全体に輪を出して見せる */
+  /* フォーカスは、入力欄の全体の線と影で見せる */
   &:focus-visible {
     outline: none;
   }
@@ -70,5 +63,15 @@
 
 .footer {
   display: flex;
+  gap: var(--spacing-4);
+  align-items: center;
   justify-content: flex-end;
+}
+
+.tools {
+  display: flex;
+  gap: var(--spacing-4);
+  flex: none;
+  align-items: center;
+  margin-inline-end: auto;
 }
