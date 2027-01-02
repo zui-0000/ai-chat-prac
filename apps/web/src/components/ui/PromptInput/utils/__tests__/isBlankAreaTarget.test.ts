@@ -9,7 +9,7 @@ describe("isBlankAreaTarget", () => {
     ${"印を付けた要素の中の文"}     | ${"<div data-blank-area><p data-target></p></div>"} | ${false}
     ${"印を付けた要素の中のリンク"} | ${"<div data-blank-area><a data-target></a></div>"} | ${false}
     ${"印の無いポップアップ"}       | ${"<div role='menuitem' data-target></div>"}        | ${false}
-    ${"書く欄"}                     | ${"<textarea data-target></textarea>"}              | ${false}
+    ${"PromptInput.Textarea"}       | ${"<textarea data-target></textarea>"}              | ${false}
   `("「$case」を押した場合、$expected を返すこと", ({ html, expected }: BlankAreaCase) => {
     const form = document.createElement("form");
     form.innerHTML = html;

@@ -1,5 +1,5 @@
 /* 影のトークン。
-   面の重なりは線と面の明るさで見せるので、影はチャットの入力欄にフォーカスがあるときだけ付ける */
+   面の重なりは線と面の明るさで見せるので、影は PromptInput にフォーカスがあるときだけ付ける */
 :root {
   --elevation-focus:
     0 0 0 3px color-mix(in srgb, var(--color-foreground) 7%, transparent),

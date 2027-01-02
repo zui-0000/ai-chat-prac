@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--spacing-8);
   inline-size: 100%;
-  /* 書き始めの上と左は広めに取る。右と下は、送るボタンの押せる範囲が余白を持つので詰める */
+  /* 書き始めの上と左は広めに取る。右と下は、PromptInput.Submit の押せる範囲が余白を持つので詰める */
   padding: var(--spacing-12);
   padding-block-start: var(--spacing-20);
   padding-inline-start: var(--spacing-20);
@@ -14,10 +14,10 @@
   transition:
     border-color 150ms ease-out,
     box-shadow 150ms ease-out;
-  /* 入力欄の余白を押しても、書く欄に入る */
+  /* Root の余白を押しても、PromptInput.Textarea にフォーカスが移る */
   cursor: text;
 
-  /* 書く欄にフォーカスがある間は、線を濃くし、影を付ける。
+  /* PromptInput.Textarea にフォーカスがある間は、線を濃くし、影を付ける。
      書いている間はずっとフォーカスがあるので、濃い輪にしない */
   &:has(.textarea:focus-visible) {
     border-color: var(--color-frame);
@@ -36,10 +36,10 @@
 
 .textarea {
   padding: 0;
-  /* 短いあいだも書く場所と分かる高さを取り、2 行目に入ったときに入力欄が伸びないようにする */
+  /* 短いあいだも書く場所と分かる高さを取り、2 行目に入ったときに PromptInput が伸びないようにする */
   min-block-size: 2lh;
   max-block-size: 8lh;
-  /* 入力欄の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 8 行の上限がずれる */
+  /* PromptInput.Root の線が強制配色のモードでも形を見せるので、中の線は要らない。残すと 8 行の上限がずれる */
   border-width: 0;
   background-color: transparent;
   color: var(--color-foreground);
@@ -55,7 +55,7 @@
     opacity: 1;
   }
 
-  /* フォーカスは、入力欄の全体の線と影で見せる */
+  /* フォーカスは、PromptInput.Root の線と影で見せる */
   &:focus-visible {
     outline: none;
   }

@@ -12,7 +12,7 @@ import { isSubmitKey } from "./utils/isSubmitKey";
 import styles from "./index.module.css";
 
 // Root が持ち、中のパーツが読む値。
-// 入力欄ごとの値で、画面をまたがないので、atom でなく context で配る
+// PromptInput ごとの値で、画面をまたがないので、atom でなく context で配る
 type PromptInputContextValue = {
   value: string;
   onValueChange: (value: string) => void;
@@ -38,11 +38,11 @@ type RootProps = {
   value: string;
   /** 文が変わったときに、新しい文を受け取る */
   onValueChange: (value: string) => void;
-  /** Enter か送るボタンで送るとき。空白だけのときと、返答の途中は呼ばない */
+  /** Enter か `PromptInput.Submit` で送るとき。空白だけのときと、返答の途中は呼ばない */
   onSubmit: () => void;
   /** 返答の途中に、止めるボタンを押したとき */
   onStop: () => void;
-  /** 返答の途中か。`true` のあいだは、送るボタンの代わりに止めるボタンを出す */
+  /** 返答の途中か。`true` のあいだは、`PromptInput.Submit` が止めるボタンに替わる */
   isResponding?: boolean;
   /** 要るなら `PromptInput.Header`、続けて `PromptInput.Textarea` と `PromptInput.Footer` */
   children: ReactNode;
@@ -52,7 +52,7 @@ export const Root = ({ isResponding = false, ...props }: RootProps) => {
   const isSendable = isSendablePrompt({ value: props.value, isResponding });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // 既定の動きのままだと、書く欄のフォーカスがいったん外れ、フォーカスの線と影が消えてすぐ戻る
+  // 既定の動きのままだと、`PromptInput.Textarea` のフォーカスがいったん外れ、フォーカスの線と影が消えてすぐ戻る
   const handleMouseDown = (event: MouseEvent<HTMLFormElement>) => {
     if (isBlankAreaTarget(event.target)) event.preventDefault();
   };
