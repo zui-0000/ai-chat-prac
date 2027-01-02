@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: var(--spacing-8);
   inline-size: 100%;
-  /* 押せる範囲がすでに余白を持つので、ボタンの側は詰め、書き始めの側を広めに取る */
+  /* 書き始めの上と左は広めに取る。右と下は、送るボタンの押せる範囲が余白を持つので詰める */
   padding: var(--spacing-12);
   padding-block-start: var(--spacing-20);
   padding-inline-start: var(--spacing-20);
