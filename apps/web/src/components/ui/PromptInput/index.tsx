@@ -1,35 +1,16 @@
 import { SendIcon, SquareIcon } from "lucide-react";
-import { createContext, use, useRef } from "react";
-import type { KeyboardEvent, MouseEvent, ReactNode, RefObject, SubmitEvent } from "react";
+import { useRef } from "react";
+import type { KeyboardEvent, MouseEvent, ReactNode, SubmitEvent } from "react";
 
 import { IconButton } from "~/components/ui/IconButton";
 
+import { PromptInputContext, usePromptInput } from "./hooks/usePromptInput";
 import { isBlankAreaTarget } from "./utils/isBlankAreaTarget";
 import { isPlainEnterKey } from "./utils/isPlainEnterKey";
 import { isSendablePrompt } from "./utils/isSendablePrompt";
 import { isSubmitKey } from "./utils/isSubmitKey";
 
 import styles from "./index.module.css";
-
-// Root が持ち、中のパーツが読む値。
-// PromptInput ごとの値で、画面をまたがないので、atom でなく context で配る
-type PromptInputContextValue = {
-  value: string;
-  onValueChange: (value: string) => void;
-  onStop: () => void;
-  isResponding: boolean;
-  isSendable: boolean;
-  textareaRef: RefObject<HTMLTextAreaElement | null>;
-};
-
-const PromptInputContext = createContext<PromptInputContextValue | null>(null);
-
-/** Root が配る値を読み、Textarea と Submit に渡す。Root の外で呼ぶと、エラーを投げる */
-const usePromptInput = () => {
-  const context = use(PromptInputContext);
-  if (context === null) throw new Error("PromptInput のパーツは PromptInput.Root の中に置く");
-  return context;
-};
 
 // Root の props。
 // 置く位置や間隔は使う側の親が決めるので、className と style は受け付けない
@@ -156,6 +137,13 @@ export const Tools = (props: ToolsProps) => (
 export const Submit = () => {
   const { onStop, isResponding, isSendable } = usePromptInput();
 
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (!isResponding) return;
+    // 止めると描き直しで type が submit に替わり、そのあとのクリックの既定の動きで、書きかけの文が送られる
+    event.preventDefault();
+    onStop();
+  };
+
   return (
     // フォーカス中のボタンを消すか disabled にすると、ブラウザがフォーカスを外すので、1 つのボタンを入れ替え、focusableWhenDisabled にする
     <IconButton
@@ -164,12 +152,7 @@ export const Submit = () => {
       aria-label={isResponding ? "止める" : "送る"}
       disabled={!isResponding && !isSendable}
       focusableWhenDisabled
-      onClick={(event) => {
-        if (!isResponding) return;
-        // 止めると描き直しで type が submit に替わり、そのあとのクリックの既定の動きで、書きかけの文が送られる
-        event.preventDefault();
-        onStop();
-      }}
+      onClick={handleClick}
     >
       {isResponding ? <SquareIcon /> : <SendIcon />}
     </IconButton>
