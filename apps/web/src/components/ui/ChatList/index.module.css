@@ -53,10 +53,11 @@
   transition: background-color 150ms ease-out;
 
   /* 開いていない会話の行は、マウスを乗せると面を敷く。
-     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする */
+     タッチの端末では指を離したあとも hover が残るので、マウスのときだけにする。
+     開いている行の面より濃くならない薄さにする */
   @media (hover: hover) {
     &:hover:not(:has(> .link[aria-current="page"])) {
-      background-color: color-mix(in srgb, currentColor 10%, transparent);
+      background-color: color-mix(in srgb, currentColor 5%, transparent);
     }
   }
 
@@ -76,13 +77,16 @@
     }
   }
 
-  /* 開いている会話の行。
-     面だけでは、まわりとの差が 3:1 に届かないので、線でも囲む */
+  /* 開いている会話の行 */
   &:has(> .link[aria-current="page"]) {
-    outline: var(--border-width-frame) solid var(--color-frame);
-    outline-offset: calc(var(--border-width-frame) * -1);
     background-color: var(--color-selected);
     color: var(--color-selected-foreground);
+
+    /* 強制配色のモードでは面の色が消えるので、線で囲んで見分ける */
+    @media (forced-colors: active) {
+      outline: var(--border-width-frame) solid;
+      outline-offset: calc(var(--border-width-frame) * -1);
+    }
   }
 }
 
@@ -113,14 +117,40 @@
   }
 }
 
+.heading {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  justify-content: space-between;
+  min-inline-size: 0;
+}
+
 .name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 
-  /* 開いている会話の名前は、少し太くする */
-  .link[aria-current="page"] > & {
-    font-weight: var(--font-weight-500);
+  /* 開いている会話の名前は、太くする。
+     面の色だけではまわりとの差が 3:1 に届かず、線も付けないので、太さで見分ける */
+  .link[aria-current="page"] & {
+    font-weight: var(--font-weight-700);
+  }
+}
+
+/* 名前の右の、返答の時間。名前が長くても縮めない */
+.duration {
+  display: inline-flex;
+  flex: none;
+  gap: var(--spacing-4);
+  align-items: center;
+  color: var(--color-muted-foreground);
+  font-size: var(--font-size-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  & svg {
+    inline-size: var(--size-icon);
+    block-size: var(--size-icon);
   }
 }
 
@@ -148,14 +178,21 @@
   }
 }
 
-/* 返答中の印のアイコンを、緑で染めて回す。
-   字は緑だと小さい字で読める差がとれないので、アイコンだけを染める */
-.responding svg {
-  color: var(--color-ai-chat-accent);
-
+.spinner {
   @media (prefers-reduced-motion: no-preference) {
     animation: spin 1s linear infinite;
   }
+}
+
+/* 字を、画面には出さず、読み上げにだけ残す。
+   display: none や visibility: hidden では、読み上げソフトに読まれない。 */
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @keyframes spin {

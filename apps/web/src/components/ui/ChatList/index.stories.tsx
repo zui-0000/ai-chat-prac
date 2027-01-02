@@ -8,7 +8,6 @@ import {
 } from "@tanstack/react-router";
 import {
   CircleCheckIcon,
-  ClockIcon,
   EllipsisIcon,
   MessageSquareIcon,
   PencilIcon,
@@ -37,8 +36,8 @@ const withSidebar: Decorator = (Story) => (
       inlineSize: "var(--size-sidebar)",
       blockSize: "32rem",
       paddingBlock: "var(--spacing-8)",
-      backgroundColor: "var(--color-card)",
-      color: "var(--color-card-foreground)",
+      backgroundColor: "var(--color-sidebar)",
+      color: "var(--color-foreground)",
     }}
   >
     <Story />
@@ -49,37 +48,70 @@ type Chat = {
   name: string;
   time: string;
   messageCount: number;
-  isResponding?: boolean;
+  isDone?: boolean;
+  // 最後の返答。`finishedAt` が無ければ返答中
+  reply: { startedAt: Date; finishedAt?: Date };
 };
 
+// 返答にかかった時間だけを決めた、終わった返答
+const toFinishedReply = (seconds: number) => ({
+  startedAt: new Date(0),
+  finishedAt: new Date(seconds * 1000),
+});
+
+// 始めてから `seconds` 秒たった、返答中の返答
+const toRespondingReply = (seconds: number) => ({
+  startedAt: new Date(Date.now() - seconds * 1000),
+});
+
 const CHATS: Chat[] = [
-  { name: "週末の旅行の計画", time: "12分前", messageCount: 4, isResponding: true },
-  { name: "TypeScript の型の質問", time: "1時間前", messageCount: 8 },
-  { name: "1 週間の献立を考える", time: "昨日", messageCount: 3 },
-  { name: "英語のメールを直す", time: "3日前", messageCount: 5 },
-  { name: "Solid 2.0 のリアクティビティを調べる", time: "5日前", messageCount: 15 },
+  { name: "週末の旅行の計画", time: "たった今", messageCount: 8, reply: toRespondingReply(17) },
+  { name: "TypeScript の型の質問", time: "1時間前", messageCount: 8, reply: toFinishedReply(42) },
+  { name: "1 週間の献立を考える", time: "昨日", messageCount: 3, reply: toFinishedReply(180) },
+  { name: "英語のメールを直す", time: "3日前", messageCount: 5, reply: toFinishedReply(28) },
+  {
+    name: "Solid 2.0 のリアクティビティを調べる",
+    time: "5日前",
+    messageCount: 15,
+    reply: toFinishedReply(120),
+  },
 ];
+
+const DONE_CHAT: Chat = {
+  name: "旅行の持ち物リスト",
+  time: "先月",
+  messageCount: 8,
+  isDone: true,
+  reply: toFinishedReply(120),
+};
 
 const MANY_CHATS: Chat[] = Array.from({ length: 40 }, (_, index) => ({
   name: `${CHATS[index % CHATS.length].name}（${index + 1}）`,
   time: index === 0 ? "12分前" : `${index}日前`,
   messageCount: (index % 9) + 1,
+  reply: toFinishedReply((index % 5) * 40 + 20),
 }));
+
+const toDuration = ({ startedAt, finishedAt }: Chat["reply"]) =>
+  finishedAt === undefined ? (
+    <ChatList.Responding startedAt={startedAt} />
+  ) : (
+    <ChatList.Duration startedAt={startedAt} finishedAt={finishedAt} />
+  );
 
 const ChatMeta = ({ chat }: { chat: Chat }) => (
   <>
-    <span>
-      <ClockIcon />
-      {chat.time}
-    </span>
-    {chat.isResponding === true ? (
-      <ChatList.Responding>返答中</ChatList.Responding>
+    {chat.isDone === true ? (
+      <ChatList.Time statusIcon={<CircleCheckIcon />} statusLabel="対応済み">
+        {chat.time}
+      </ChatList.Time>
     ) : (
-      <span>
-        <MessageSquareIcon />
-        {chat.messageCount} 件
-      </span>
+      <ChatList.Time>{chat.time}</ChatList.Time>
     )}
+    <span>
+      <MessageSquareIcon />
+      {chat.messageCount} 件
+    </span>
   </>
 );
 
@@ -122,6 +154,7 @@ const ChatItemWithoutRouter = ({
   <ChatList.Item>
     <ChatList.Link
       render={<a href="#chat" aria-current={isCurrent ? "page" : undefined} />}
+      duration={toDuration(chat.reply)}
       meta={<ChatMeta chat={chat} />}
     >
       {chat.name}
@@ -137,6 +170,20 @@ export const Default: Story = {
       {CHATS.map((chat, index) => (
         <ChatItemWithoutRouter key={chat.name} chat={chat} isCurrent={index === 1} />
       ))}
+    </ChatList.Root>
+  ),
+};
+
+export const States: Story = {
+  decorators: [withSidebar],
+  render: (args) => (
+    <ChatList.Root aria-label={args["aria-label"]}>
+      <ChatItemWithoutRouter chat={{ ...CHATS[2], name: "ふつうの会話" }} />
+      <ChatItemWithoutRouter chat={{ ...CHATS[1], name: "開いている会話" }} isCurrent />
+      <ChatItemWithoutRouter chat={{ ...CHATS[0], name: "返答中の会話" }} />
+      {/* 開いている行は画面で 1 つだが、返答中との組み合わせを見比べるために 2 つ置く */}
+      <ChatItemWithoutRouter chat={{ ...CHATS[0], name: "開いていて返答中の会話" }} isCurrent />
+      <ChatItemWithoutRouter chat={{ ...DONE_CHAT, name: "対応済みの会話" }} />
     </ChatList.Root>
   ),
 };
@@ -161,6 +208,7 @@ export const LongName: Story = {
           name: "とても長い会話の名前は、1 行に収まらないので末尾を切る",
           time: "12分前",
           messageCount: 2,
+          reply: toRespondingReply(3905),
         }}
       />
       <ChatItemWithoutRouter
@@ -168,10 +216,13 @@ export const LongName: Story = {
           name: "開いている会話も、長い名前は同じように末尾を切る",
           time: "1時間前",
           messageCount: 6,
+          reply: toFinishedReply(3900),
         }}
         isCurrent
       />
-      <ChatItemWithoutRouter chat={{ name: "短い名前", time: "昨日", messageCount: 1 }} />
+      <ChatItemWithoutRouter
+        chat={{ name: "短い名前", time: "昨日", messageCount: 1, reply: toFinishedReply(8) }}
+      />
     </ChatList.Root>
   ),
 };
@@ -182,7 +233,11 @@ export const ActionOpen: Story = {
     <ChatList.Root aria-label={args["aria-label"]}>
       {MANY_CHATS.map((chat, index) => (
         <ChatList.Item key={chat.name}>
-          <ChatList.Link render={<a href="#chat" />} meta={<ChatMeta chat={chat} />}>
+          <ChatList.Link
+            render={<a href="#chat" />}
+            duration={toDuration(chat.reply)}
+            meta={<ChatMeta chat={chat} />}
+          >
             {chat.name}
           </ChatList.Link>
           <ChatAction chatName={chat.name} isOpen={index === 2} />
@@ -213,13 +268,21 @@ export const RouterLink: Story = {
   render: (args) => (
     <ChatList.Root aria-label={args["aria-label"]}>
       <ChatList.Item>
-        <ChatList.Link render={<Link to="/" />} meta={<ChatMeta chat={CHATS[1]} />}>
+        <ChatList.Link
+          render={<Link to="/" />}
+          duration={toDuration(CHATS[1].reply)}
+          meta={<ChatMeta chat={CHATS[1]} />}
+        >
           今の URL の会話
         </ChatList.Link>
         <ChatAction chatName="今の URL の会話" />
       </ChatList.Item>
       <ChatList.Item>
-        <ChatList.Link render={<Link to="/about" />} meta={<ChatMeta chat={CHATS[2]} />}>
+        <ChatList.Link
+          render={<Link to="/about" />}
+          duration={toDuration(CHATS[2].reply)}
+          meta={<ChatMeta chat={CHATS[2]} />}
+        >
           ほかの URL の会話
         </ChatList.Link>
         <ChatAction chatName="ほかの URL の会話" />

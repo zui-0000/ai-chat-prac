@@ -1,12 +1,15 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { ScrollArea } from "@base-ui/react/scroll-area";
 import { useRender } from "@base-ui/react/use-render";
-import { LoaderCircleIcon } from "lucide-react";
+import { ClockIcon, LoaderCircleIcon } from "lucide-react";
 import { useRef, type ReactElement, type ReactNode } from "react";
 
 import * as Tooltip from "~/components/ui/Tooltip";
 
+import { useElapsedSeconds } from "./hooks/useElapsedSeconds";
 import { isTruncated } from "./utils/isTruncated";
+import { toDurationLabel } from "./utils/toDurationLabel";
+import { toElapsedLabel } from "./utils/toElapsedLabel";
 
 import styles from "./index.module.css";
 
@@ -48,7 +51,9 @@ type LinkProps = {
   render: ReactElement;
   /** 会話の名前。1 行に収まらなければ末尾を切り、乗せたときに全部をツールチップで出す */
   children: string;
-  /** 名前の下の段に小さく出す補足。左に最後に話した時刻（「12分前」など）、要るなら右に状態（返答中なら `ChatList.Responding`、ほかは発言の数など）の 2 つまでを、要素に分けて渡す。読み上げでは名前に続けて読むので、アイコンだけにせず字を添える */
+  /** 名前の右に小さく出す返答の時間。返答中は `ChatList.Responding`、終わったあとは `ChatList.Duration` */
+  duration?: ReactElement;
+  /** 名前の下の段に小さく出す補足。左に `ChatList.Time`、要るなら右に発言の数などを 1 つ、要素に分けて渡す。読み上げでは名前に続けて読むので、アイコンだけにせず字を添える */
   meta?: ReactNode;
 };
 
@@ -62,8 +67,11 @@ export const Link = (props: LinkProps) => {
       {
         children: (
           <>
-            <span ref={nameRef} className={styles.name}>
-              {props.children}
+            <span className={styles.heading}>
+              <span ref={nameRef} className={styles.name}>
+                {props.children}
+              </span>
+              {props.duration}
             </span>
             {props.meta !== undefined && <span className={styles.meta}>{props.meta}</span>}
           </>
@@ -88,13 +96,57 @@ export const Link = (props: LinkProps) => {
 };
 
 type RespondingProps = {
-  /** 返答を作っている途中であることを伝える字（「返答中」など） */
-  children: string;
+  /** 返答を作り始めた時刻。ここからの時間を、1 秒ごとに進めて出す */
+  startedAt: Date;
 };
 
-export const Responding = (props: RespondingProps) => (
-  <span className={styles.responding}>
-    <LoaderCircleIcon />
+export const Responding = (props: RespondingProps) => {
+  const elapsedSeconds = useElapsedSeconds(props.startedAt);
+  return (
+    <span className={styles.duration}>
+      <LoaderCircleIcon className={styles.spinner} />
+      {/* 進んでいる時間は、変わるたびに読み上げの名前が変わらないように、読ませない */}
+      <span aria-hidden="true">{toElapsedLabel(elapsedSeconds)}</span>
+      <span className={styles.visuallyHidden}>返答中</span>
+    </span>
+  );
+};
+
+type DurationProps = {
+  /** 返答を作り始めた時刻 */
+  startedAt: Date;
+  /** 返答が終わった・止めた・失敗した時刻 */
+  finishedAt: Date;
+};
+
+export const Duration = (props: DurationProps) => (
+  <span className={styles.duration}>
+    <span className={styles.visuallyHidden}>返答にかかった時間 </span>
+    {toDurationLabel(props.finishedAt.getTime() - props.startedAt.getTime())}
+  </span>
+);
+
+// Time の props。
+// アイコンは読み上げられないので、時計から替えるときは、何のアイコンかを読み上げる字も必ず渡させる
+type TimeProps = {
+  /** 最後に話した時刻（「12分前」など） */
+  children: string;
+} & (
+  | { statusIcon?: undefined; statusLabel?: undefined }
+  | {
+      /** 時計の代わりに出すアイコン（対応済みならチェック） */
+      statusIcon: ReactElement;
+      /** アイコンの代わりに読み上げる字（「対応済み」など） */
+      statusLabel: string;
+    }
+);
+
+export const Time = (props: TimeProps) => (
+  <span>
+    {props.statusIcon ?? <ClockIcon />}
+    {props.statusLabel !== undefined && (
+      <span className={styles.visuallyHidden}>{props.statusLabel} </span>
+    )}
     {props.children}
   </span>
 );
