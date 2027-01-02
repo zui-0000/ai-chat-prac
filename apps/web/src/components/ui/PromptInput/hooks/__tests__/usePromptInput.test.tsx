@@ -24,7 +24,7 @@ describe("usePromptInput", () => {
 
   test("Root の外で呼んだ場合、エラーを投げること", () => {
     expect(() => renderHook(() => usePromptInput())).toThrow(
-      "PromptInput のパーツは PromptInput.Root の中に置く",
+      "PromptInput のパーツは PromptInput.Root の中に置いてください",
     );
   });
 });

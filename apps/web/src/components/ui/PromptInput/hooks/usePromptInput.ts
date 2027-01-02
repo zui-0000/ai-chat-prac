@@ -17,6 +17,7 @@ export const PromptInputContext = createContext<PromptInputContextValue | null>(
 /** Root が配る値を読み、Textarea と Submit に渡す。Root の外で呼ぶと、エラーを投げる */
 export const usePromptInput = () => {
   const context = use(PromptInputContext);
-  if (context === null) throw new Error("PromptInput のパーツは PromptInput.Root の中に置く");
+  if (context === null)
+    throw new Error("PromptInput のパーツは PromptInput.Root の中に置いてください");
   return context;
 };
