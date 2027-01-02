@@ -18,6 +18,7 @@ describe("isSubmitKey", () => {
   `(
     "「$case」の場合、$expected を返すこと",
     ({ key, shiftKey, isComposing, keyCode, expected }: KeyCase) => {
+      // oxlint-disable-next-line typescript/no-deprecated -- Safari で変換を確定する Enter を確かめるには、非推奨の keyCode を渡す必要がある
       expect(isSubmitKey({ key, shiftKey, isComposing, keyCode })).toBe(expected);
     },
   );
